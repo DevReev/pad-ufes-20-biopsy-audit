@@ -1,0 +1,280 @@
+{
+  "accelerator": "T4",
+  "aggregate_only_assertion": [],
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "batch_size": 32,
+  "columns_read": [
+    "img_id"
+  ],
+  "dataset": {
+    "anonymous_http_status": 403,
+    "anonymous_refused": true,
+    "files_exactly_expected": true,
+    "files_listed": [
+      "features_convnext.npz",
+      "p0r2_manifest.json"
+    ],
+    "metadata_is_private": true,
+    "metadata_sha256": "13638b1f2490cdffd2571bf51db154d6d394e9d23c5540e24bd7cc5224d8626a",
+    "private": true,
+    "slug": "p0author/p0-rob-feat-convnext",
+    "status": "ready",
+    "verified_on": "colab_vm",
+    "version": 1
+  },
+  "device": "cuda:0",
+  "device_count": 1,
+  "dim": 1024,
+  "embed_dtype": "float32",
+  "embed_shape": [
+    2298,
+    1024
+  ],
+  "feature_call": "model.forward_head(model.forward_features(x), pre_logits=True) -> (B, 1024) global-pooled pre-classifier embedding",
+  "feature_file": {
+    "bytes": 9423586,
+    "name": "features_convnext.npz",
+    "sha256": "568c4839cd63d368ca7982a40c2fec7640c7c2e5b0be09c3672267a6c0114f09"
+  },
+  "feature_npz_members": [
+    "embed",
+    "n_done",
+    "n_failed",
+    "dim",
+    "n_images",
+    "model_id",
+    "model_name",
+    "hf_revision",
+    "weight_sha256",
+    "pooling",
+    "feature_call",
+    "row_order",
+    "preprocessing",
+    "library_versions",
+    "gpu_type",
+    "banner",
+    "stamp",
+    "task"
+  ],
+  "finished_utc": "2026-12-20T14:27:05Z",
+  "finite": true,
+  "gpu_type": "Tesla T4",
+  "hf_revision": "67758fcbcf9f007ec7630bf8636b74a8f24e52a0",
+  "hf_revision_source": "huggingface_hub.HfApi().model_info('timm/convnext_base.fb_in22k_ft_in1k', revision='main').sha",
+  "labels_read": false,
+  "library_versions": {
+    "huggingface_hub": "1.33.0",
+    "kaggle": "2.2.5",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "python": "3.13.18",
+    "safetensors": "0.8.0",
+    "timm": "1.0.32",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130"
+  },
+  "metadata_bytes": 316209,
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "model_id": "timm/convnext_base.fb_in22k_ft_in1k",
+  "model_licence": "apache-2.0",
+  "model_name": "convnext_base.fb_in22k_ft_in1k",
+  "model_pretrained_cfg": {
+    "architecture": "convnext_base",
+    "classifier": "head.fc",
+    "crop_pct": 0.875,
+    "hf_hub_id": "timm/convnext_base.fb_in22k_ft_in1k",
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "bicubic",
+    "license": "apache-2.0",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "num_classes": 1000,
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "url": "https://dl.fbaipublicfiles.com/convnext/convnext_base_22k_1k_224.pth"
+  },
+  "n_batches": 72,
+  "n_batches_computed": 72,
+  "n_batches_resumed": 0,
+  "n_done": 2298,
+  "n_duplicate_image_keys": 0,
+  "n_failed": 0,
+  "n_image_files": 2298,
+  "n_images": 2298,
+  "n_metadata_rows": 2298,
+  "n_unjoined": 0,
+  "platform": "Colab",
+  "pooling": "global average pool then flatten; pre-classifier (pre_logits=True)",
+  "preprocessing": {
+    "crop_mode": "center",
+    "crop_pct": 0.875,
+    "data_config_verbatim": {
+      "crop_mode": "center",
+      "crop_pct": 0.875,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "bicubic",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "source": "timm.data.resolve_model_data_config(model) -> timm.data.create_transform(**data_config, is_training=False)",
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "transform_class": "Compose",
+    "transform_steps": [
+      {
+        "repr": "Resize(size=256, interpolation=bicubic, max_size=None, antialias=True)",
+        "type": "Resize"
+      },
+      {
+        "repr": "CenterCrop(size=(224, 224))",
+        "type": "CenterCrop"
+      },
+      {
+        "repr": "MaybeToTensor()",
+        "type": "MaybeToTensor"
+      },
+      {
+        "repr": "Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))",
+        "type": "Normalize"
+      }
+    ]
+  },
+  "publish": {
+    "anonymous_http_status": 403,
+    "anonymous_refused": true,
+    "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+    "cli_version": "2.2.5",
+    "create_args": [
+      "datasets",
+      "create",
+      "-p",
+      "/tmp/p0r2_pub_xymtpiqz/stage",
+      "--dir-mode",
+      "zip",
+      "-q"
+    ],
+    "create_rc": 0,
+    "create_tail": "Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/p0author/p0-rob-feat-convnext\n\n",
+    "dataset_ref": "p0author/p0-rob-feat-convnext",
+    "failure_reason": null,
+    "files_exactly_expected": true,
+    "files_listed": [
+      "features_convnext.npz",
+      "p0r2_manifest.json"
+    ],
+    "files_rc": 0,
+    "is_private": true,
+    "metadata_downloaded": true,
+    "metadata_is_private": true,
+    "metadata_sha256": "13638b1f2490cdffd2571bf51db154d6d394e9d23c5540e24bd7cc5224d8626a",
+    "published": true,
+    "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+    "status": "ready",
+    "version": 1
+  },
+  "published_manifest_sha256": "2b38a26e78c881ebf8abbf9f930bf1c85b410d48799aa0b0a575950fda3e74c4",
+  "row_order": "metadata.csv data-row order (blank rows skipped); feature row i = metadata.csv data row i",
+  "session_name": "p0-rob-t2",
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "status": "OK",
+  "synthetic_resume_proof": {
+    "batch_size": 2,
+    "child_clean_rc": 0,
+    "child_killed_rc": 137,
+    "child_resume_rc": 0,
+    "dim": 1024,
+    "embed_sha256_clean": "6af36e1e0c94fe40de6c91c59b1270425faa6c3e86c6b6ed72bbb4b6a23578fb",
+    "embed_sha256_resumed": "6af36e1e0c94fe40de6c91c59b1270425faa6c3e86c6b6ed72bbb4b6a23578fb",
+    "identical": true,
+    "n_batch_files_after_kill": 1,
+    "n_done_clean": 10,
+    "n_done_resumed": 10,
+    "n_items": 10,
+    "ok": true,
+    "resumed_computed_batches": 4,
+    "resumed_skipped_batches": 1
+  },
+  "task": "p0-rob-t2",
+  "timing": {
+    "cap_s": 1080.0,
+    "cap_t4_h": 0.3,
+    "download_bytes": 3606850607,
+    "download_mb_per_s": 57.62,
+    "download_s": 62.592,
+    "download_timeout_s": 600.0,
+    "encode_s": 141.579,
+    "finalize_finished_utc": "2026-12-20T14:27:05Z",
+    "finalize_reserve_s": 60.0,
+    "finalize_s": 14.286,
+    "finalize_started_utc": "2026-12-20T14:26:50Z",
+    "job_wall_s": 242.072,
+    "model_setup_s": 20.371,
+    "publish_s": 14.16,
+    "session_start_utc": "2026-12-20T14:22:21Z",
+    "session_wall_s": 284.103,
+    "started_utc": "2026-12-20T14:23:03Z",
+    "within_cap": true
+  },
+  "timm_info": {
+    "hf_download_mode": "anonymous (HF_HUB_DISABLE_IMPLICIT_TOKEN=1)",
+    "hf_token_env_present": false,
+    "timm_installed": false,
+    "timm_pin": "1.0.32",
+    "timm_version": "1.0.32",
+    "torch_version": "2.14.1+cu130",
+    "torchvision_version": "0.29.1+cu130"
+  },
+  "token_file": {
+    "consumed": true,
+    "deleted_after_download": true,
+    "deleted_utc": "2026-12-20T14:24:07Z",
+    "existed_before_delete": true,
+    "path_sha256": "de69fa7688d66b1a89be1ca42e17c15897de6ec6201b4b0e1f8d49d563fa7e31",
+    "present": true
+  },
+  "weight_file_primary": "model.safetensors",
+  "weight_files": [
+    {
+      "bytes": 354400320,
+      "name": "model.safetensors",
+      "sha256": "4853efc8d5dd3ed9b0f888a9c601d7556373599f944f9ac79af8b8ec81aa7381"
+    }
+  ],
+  "weight_sha256": "4853efc8d5dd3ed9b0f888a9c601d7556373599f944f9ac79af8b8ec81aa7381"
+}

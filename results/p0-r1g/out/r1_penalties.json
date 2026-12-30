@@ -1,0 +1,855 @@
+{
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "checks": {
+    "cohort_counts_asserted": true,
+    "n_shards": 30,
+    "penalty_grid": [
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "shard_hashes_and_bytes_match_p0_r1b_record": true,
+    "totals_match_10x5_and_10x5x10": true
+  },
+  "created_utc": "2026-12-30T01:28:00Z",
+  "description": "Chosen penalties (lambda) of outer-fold fits recorded in the 30 p0-r1b shards, plus primary-cell gap split by single vs mixed penalties; aggregates only",
+  "elapsed_s": 2.62,
+  "header": "REPLICATION ON ISIC 2020 (PROTOCOL-R1, locked 2026-12-29 before scoring; not registered)",
+  "inputs": {
+    "cohort": {
+      "bytes": 7165893,
+      "sha256": "ff577f8279df4bff17337f2897a91d604d868de584c5a8b60f0eb24459fb20b7"
+    },
+    "n_shards": 30,
+    "shard_pins": {
+      "shard-clip-p0-r1-split-01.npz": {
+        "bytes": 724881,
+        "encoder": "clip",
+        "partition": "p0-r1-split-01",
+        "sha256": "a1a2dc1d82c660ab8bf248015568f88d4c02312df8c86e4c22e5b795be7b2dff"
+      },
+      "shard-clip-p0-r1-split-02.npz": {
+        "bytes": 725018,
+        "encoder": "clip",
+        "partition": "p0-r1-split-02",
+        "sha256": "7c9833e01c777b8b7c37fd590eb170432c76b8da8745fedb7899033078cc2164"
+      },
+      "shard-clip-p0-r1-split-03.npz": {
+        "bytes": 724542,
+        "encoder": "clip",
+        "partition": "p0-r1-split-03",
+        "sha256": "1b3b295d129d61a97d0d538329e269507c2a64e4c6081e65908aafc2bf24452c"
+      },
+      "shard-clip-p0-r1-split-04.npz": {
+        "bytes": 724453,
+        "encoder": "clip",
+        "partition": "p0-r1-split-04",
+        "sha256": "e6092808b52b82a8fe377e8e7da13fd654700d2f715597b21e9488c034f9b08e"
+      },
+      "shard-clip-p0-r1-split-05.npz": {
+        "bytes": 724506,
+        "encoder": "clip",
+        "partition": "p0-r1-split-05",
+        "sha256": "72b78e81cf8491677c6fef88e217e9069b5db7942bfdff73056d66477c2933bb"
+      },
+      "shard-clip-p0-r1-split-06.npz": {
+        "bytes": 724922,
+        "encoder": "clip",
+        "partition": "p0-r1-split-06",
+        "sha256": "eca0f7141a1ee04746ece112204e64f36fe353deb75ec69009be635b7954496d"
+      },
+      "shard-clip-p0-r1-split-07.npz": {
+        "bytes": 723948,
+        "encoder": "clip",
+        "partition": "p0-r1-split-07",
+        "sha256": "cef98fd9df392308eddbb5c9fa83dcb4a2dcc1587ac47fa87fac0a47d10a158c"
+      },
+      "shard-clip-p0-r1-split-08.npz": {
+        "bytes": 724890,
+        "encoder": "clip",
+        "partition": "p0-r1-split-08",
+        "sha256": "15dfb1b0e661e19ae26aa67ce32976cabb794e664b3319bf8c49707b70dbdb44"
+      },
+      "shard-clip-p0-r1-split-09.npz": {
+        "bytes": 724928,
+        "encoder": "clip",
+        "partition": "p0-r1-split-09",
+        "sha256": "bd30ca08f5f93b5e4eeac3fc818645fd816316339e3b388234dd1345109c3323"
+      },
+      "shard-clip-p0-r1-split-10.npz": {
+        "bytes": 724384,
+        "encoder": "clip",
+        "partition": "p0-r1-split-10",
+        "sha256": "a14245dea6090c13ca0082ce3b57ced692bb26122277039696d36e463da7656f"
+      },
+      "shard-convnext-p0-r1-split-01.npz": {
+        "bytes": 724711,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-01",
+        "sha256": "732a79286a0841b5efcb7c29147098febfa9d8d4297c4bc66e6c13c6ed6db545"
+      },
+      "shard-convnext-p0-r1-split-02.npz": {
+        "bytes": 724600,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-02",
+        "sha256": "261dbc5ce3284e8c2bf85429da9d3320724f912e6c930f60ed92c8a41ded18be"
+      },
+      "shard-convnext-p0-r1-split-03.npz": {
+        "bytes": 726643,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-03",
+        "sha256": "1a8b3756f4201a0842b898f49fbdee8e07be129b7c0c91d886d5da65c985360b"
+      },
+      "shard-convnext-p0-r1-split-04.npz": {
+        "bytes": 725910,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-04",
+        "sha256": "3face342a355e346bd9f1a3337e4f6534bce974fefb7c10d6ba8bf42423d97c2"
+      },
+      "shard-convnext-p0-r1-split-05.npz": {
+        "bytes": 725248,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-05",
+        "sha256": "8411864a11ea068006a4a736f890574159b3777b770d7283df86e648059d02ff"
+      },
+      "shard-convnext-p0-r1-split-06.npz": {
+        "bytes": 724548,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-06",
+        "sha256": "2c6f818e3e16f81d6c7d87d7d5e114dfa4d5513076a7d24209dab42c21dfd8ff"
+      },
+      "shard-convnext-p0-r1-split-07.npz": {
+        "bytes": 725373,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-07",
+        "sha256": "c2a65c832dc2e1218405587b873068170e1c0e94ebfebfa288abdfe26939ab4c"
+      },
+      "shard-convnext-p0-r1-split-08.npz": {
+        "bytes": 725129,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-08",
+        "sha256": "1ebca70cf16ee5ef6bad11aa150a94e735119003363a49b7424c079fc00462bb"
+      },
+      "shard-convnext-p0-r1-split-09.npz": {
+        "bytes": 723250,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-09",
+        "sha256": "fccb704a2a9898068d6139f2b5e8521344c235db2b13f3a91b111978333c6a38"
+      },
+      "shard-convnext-p0-r1-split-10.npz": {
+        "bytes": 725813,
+        "encoder": "convnext",
+        "partition": "p0-r1-split-10",
+        "sha256": "8b6e6bbd2f31176fcd07cd4e5a970cf605711b069889991e5de9c9f5eacc20a2"
+      },
+      "shard-dinov2-p0-r1-split-01.npz": {
+        "bytes": 725221,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-01",
+        "sha256": "ed5f7170fd621c9a5a82e9f8123c0d30371ff346368d2f029c7272b4873d86a0"
+      },
+      "shard-dinov2-p0-r1-split-02.npz": {
+        "bytes": 724762,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-02",
+        "sha256": "f001636a40f54d260aa78efd12e57328aa68f1be99d449ac99fc19e153d4cd12"
+      },
+      "shard-dinov2-p0-r1-split-03.npz": {
+        "bytes": 727182,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-03",
+        "sha256": "a46543e230095060737e3431280909324e6c9c0fd9537cfc548e1db60dd5777d"
+      },
+      "shard-dinov2-p0-r1-split-04.npz": {
+        "bytes": 725969,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-04",
+        "sha256": "fb8adbe1f371458244b12fb7cf18be1e9848a0bb246d8cfa0bbeb9a8453cc619"
+      },
+      "shard-dinov2-p0-r1-split-05.npz": {
+        "bytes": 725391,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-05",
+        "sha256": "786537c84bee10531e03996b471841c0fbe289e325df5e173fd28a3477045f47"
+      },
+      "shard-dinov2-p0-r1-split-06.npz": {
+        "bytes": 725183,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-06",
+        "sha256": "f248f1fdc486b52c10ebd1947d58ced5a2dc9cba5bd767d333c6b15eaea5211b"
+      },
+      "shard-dinov2-p0-r1-split-07.npz": {
+        "bytes": 725370,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-07",
+        "sha256": "75af475ac80ba4060b9f5a68e8e849afa975f8ede68bd0a266a70ece8ff3f05e"
+      },
+      "shard-dinov2-p0-r1-split-08.npz": {
+        "bytes": 725452,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-08",
+        "sha256": "7d535a5ceb0f657e0048cf416af5c91334f4630c53b1cf4268ce644467d454e7"
+      },
+      "shard-dinov2-p0-r1-split-09.npz": {
+        "bytes": 725326,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-09",
+        "sha256": "53302b1ed36b791a1b778d8f85d66c250a2a10b577e56629098db773eceb184a"
+      },
+      "shard-dinov2-p0-r1-split-10.npz": {
+        "bytes": 726623,
+        "encoder": "dinov2",
+        "partition": "p0-r1-split-10",
+        "sha256": "b33f5fbb5b8d17287e9b8af3021a03fba38a312d0f53a770846567277c348e40"
+      }
+    }
+  },
+  "penalties": {
+    "clip": {
+      "max": {
+        "A": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 1,
+            "0.01": 49,
+            "0.1": 0,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 1,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "C": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 9,
+            "1": 41,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 8,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "S": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 140,
+            "0.1": 360,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 82,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        },
+        "Simg": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 376,
+            "1": 124,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 78,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        }
+      },
+      "mean": {
+        "A": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 44,
+            "0.01": 6,
+            "0.1": 0,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 5,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "C": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 8,
+            "1": 42,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 7,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "S": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 67,
+            "0.1": 433,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 52,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        },
+        "Simg": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 439,
+            "1": 61,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 46,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        }
+      }
+    },
+    "convnext": {
+      "max": {
+        "A": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 50,
+            "0.1": 0,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 0,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "C": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 14,
+            "1": 36,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 9,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "S": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 33,
+            "0.1": 467,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 28,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        },
+        "Simg": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 331,
+            "1": 169,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 90,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        }
+      },
+      "mean": {
+        "A": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 41,
+            "0.01": 9,
+            "0.1": 0,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 6,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "C": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 7,
+            "1": 43,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 6,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "S": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 6,
+            "0.1": 494,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 6,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        },
+        "Simg": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 326,
+            "1": 174,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 91,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        }
+      }
+    },
+    "dinov2": {
+      "max": {
+        "A": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 3,
+            "0.01": 47,
+            "0.1": 0,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 3,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "C": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 15,
+            "1": 35,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 9,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "S": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 137,
+            "0.1": 363,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 81,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        },
+        "Simg": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 475,
+            "1": 25,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 22,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        }
+      },
+      "mean": {
+        "A": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 48,
+            "0.01": 2,
+            "0.1": 0,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 2,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "C": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 19,
+            "1": 31,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 50,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 10,
+          "n_fits": 50,
+          "partitions_with_more_than_one_penalty": 10,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 50
+        },
+        "S": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 108,
+            "0.1": 392,
+            "1": 0,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 73,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        },
+        "Simg": {
+          "distribution": {
+            "0.0001": 0,
+            "0.001": 0,
+            "0.01": 0,
+            "0.1": 491,
+            "1": 9,
+            "10": 0,
+            "100": 0,
+            "1000": 0,
+            "10000": 0,
+            "1e-05": 0,
+            "1e-06": 0
+          },
+          "expected_total": 500,
+          "largest_count": 0,
+          "largest_penalty": 10000.0,
+          "mixed_denominator": 100,
+          "n_fits": 500,
+          "partition_draw_pairs_with_more_than_one_penalty": 9,
+          "smallest_count": 0,
+          "smallest_penalty": 1e-06,
+          "total_matches": true,
+          "total_outer_fold_fits": 500
+        }
+      }
+    }
+  },
+  "primary_gap_split": {
+    "A": {
+      "arm": "A",
+      "cell": "dinov2__max",
+      "mean_gap_mixed_penalty_partitions": 0.07434645897903547,
+      "mean_gap_single_penalty_partitions": 0.0725007297444783,
+      "n_partitions_mixed_penalties": 3,
+      "n_partitions_single_penalty": 7
+    },
+    "C": {
+      "arm": "C",
+      "cell": "dinov2__max",
+      "mean_gap_mixed_penalty_partitions": -0.061887266547854175,
+      "mean_gap_single_penalty_partitions": -0.07554377865481021,
+      "n_partitions_mixed_penalties": 9,
+      "n_partitions_single_penalty": 1
+    }
+  },
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL",
+  "task": "p0-r1g"
+}

@@ -1,0 +1,5 @@
+# PROTOCOL-R1, amendment 1 (2026-12-29T15:24:17Z)
+Written after the cohort counts were seen and before any classifier was fitted or scored on ISIC 2020 in this study. It adds one analysis and changes nothing else.
+**Reason.** Retained negatives have more images per patient (mean 22.5) than removed negatives (13.0) and positives (15.9). With maximum pooling, more images can raise a patient's score, so part of a selection gap could come from image count.
+**Added: same-count analysis.** For Arms A, C, S and S-img: AUROC over positive-negative pairs in which both patients fall in the same band of total images (2-5, 6-10, 11-20, 21-40, 41 or more), all pairs pooled; full cohort, retained cohort, and the gap; the same bootstrap. Also the S-img minus C difference. Also the same for pairs matched on both band and source.
+**Reading.** As for source: if a count-matched result loses its sign, or its interval includes 0 where the plain one did not, the paper says the plain result may be due to the number of images per patient. The two replication rules of PROTOCOL-R1 stay as they are and are reported beside this one.

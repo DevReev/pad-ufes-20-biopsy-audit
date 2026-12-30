@@ -1,0 +1,2 @@
+2026-12-29T14:45:06Z PROTOCOL-R1.md sha256 dd6d01a7522ef837273d5c8db2fa66c080b36aa7c66203e4f5891b18b1291b1b (locked before any Paper 0 model was scored on ISIC 2020; not registered externally)
+2026-12-29T15:24:17Z PROTOCOL-R1-AMENDMENT-1.md sha256 0c7288a9a3c19ff5e4a89c92d25e2ae34c9badce6da42d900af9cbcc66d33205 (after cohort counts, before any fit or score on ISIC 2020 in this study)

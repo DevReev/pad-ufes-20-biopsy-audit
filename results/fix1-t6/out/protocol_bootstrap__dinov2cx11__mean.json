@@ -1,0 +1,119 @@
+{
+  "alpha": 0.05,
+  "backbone": "dinov2cx11",
+  "banner": "Paper 0, frozen protocol v1.0; pre-specified analysis",
+  "draw_spec": {
+    "auroc": "existing auroc (average ranks; sklearn.metrics.roc_auc_score)",
+    "ci": "np.percentile linear at 2.5 and 97.5",
+    "draw_order": "sequential d=1..n_draws",
+    "drop_rule": "per estimand: drop and count a draw if any AUROC it needs lacks a class in the resampled set; never substitute",
+    "estimand_defs": "delta_select=AUROC_A_full-AUROC_A_restricted; delta_images=AUROC_A_restricted-AUROC_B; delta_train=AUROC_B-AUROC_C",
+    "index_call": "rng.integers(0, n_patients_full, size=n_patients_full)",
+    "n_draws": 5000,
+    "partitions": [
+      "p0-split-01",
+      "p0-split-02",
+      "p0-split-03",
+      "p0-split-04",
+      "p0-split-05",
+      "p0-split-06",
+      "p0-split-07",
+      "p0-split-08",
+      "p0-split-09",
+      "p0-split-10"
+    ],
+    "patient_order": "canonical: patient_id strings sorted ascending; the restricted subset in the same relative order",
+    "per_draw_estimate": "mean over the 10 p0-split partitions",
+    "rng": "numpy.random.default_rng(20261220) (PCG64 default)",
+    "seed": 20261220,
+    "shared_index": "one index vector per draw applied to every partition and every estimand; multiplicity preserved"
+  },
+  "estimands": {
+    "delta_images": {
+      "ci": [
+        -0.014311388200178816,
+        0.015064799899041175
+      ],
+      "n_dropped": 0,
+      "n_used": 5000,
+      "per_partition_point": {
+        "p0-split-01": -0.0016996223061540583,
+        "p0-split-02": -0.0017884914463451862,
+        "p0-split-03": 0.0027771606309708874,
+        "p0-split-04": 0.0005665407687179824,
+        "p0-split-05": -0.0020662075094423082,
+        "p0-split-06": 5.554321261946882e-05,
+        "p0-split-07": -0.00016662963785829543,
+        "p0-split-08": -0.0013996889580093486,
+        "p0-split-09": -0.00036658520328813893,
+        "p0-split-10": -0.0010553210397687973
+      },
+      "point": -0.0005143301488557794
+    },
+    "delta_select": {
+      "ci": [
+        0.07846558966854043,
+        0.1457247724816725
+      ],
+      "n_dropped": 0,
+      "n_used": 5000,
+      "per_partition_point": {
+        "p0-split-01": 0.11791869691057999,
+        "p0-split-02": 0.11351039190682144,
+        "p0-split-03": 0.10811965681903257,
+        "p0-split-04": 0.10930630331767988,
+        "p0-split-05": 0.10702614030976376,
+        "p0-split-06": 0.1084806116144661,
+        "p0-split-07": 0.1129001774339341,
+        "p0-split-08": 0.10586916758224196,
+        "p0-split-09": 0.11476688589750217,
+        "p0-split-10": 0.11362269571754213
+      },
+      "point": 0.11115207275095643
+    },
+    "delta_train": {
+      "ci": [
+        -0.0279942866398101,
+        0.03594415913053722
+      ],
+      "n_dropped": 0,
+      "n_used": 5000,
+      "per_partition_point": {
+        "p0-split-01": 0.014941124194623345,
+        "p0-split-02": 0.0037547211730727392,
+        "p0-split-03": 0.004521217507220565,
+        "p0-split-04": -0.003754721173072628,
+        "p0-split-05": 0.002399466785158677,
+        "p0-split-06": -0.009153521439680179,
+        "p0-split-07": 0.004921128638080363,
+        "p0-split-08": 0.012530548766940708,
+        "p0-split-09": -0.0029660075538769926,
+        "p0-split-10": 0.01140857587202837
+      },
+      "point": 0.0038602532770494967
+    }
+  },
+  "n_draws": 5000,
+  "n_patients_full": 1373,
+  "n_patients_restricted": 783,
+  "partition_salts": [
+    "p0-split-01",
+    "p0-split-02",
+    "p0-split-03",
+    "p0-split-04",
+    "p0-split-05",
+    "p0-split-06",
+    "p0-split-07",
+    "p0-split-08",
+    "p0-split-09",
+    "p0-split-10"
+  ],
+  "point_definition": "mean over the 10 p0-split partitions of the unresampled per-partition delta",
+  "pooling": "mean",
+  "seed": 20261220,
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "supersedes": "per-config nested/paired bootstrap is superseded; this file is the only protocol CI",
+  "supplementary_seen_pipeline": true,
+  "task": "p0-fix1-t6",
+  "tier_x_banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE"
+}

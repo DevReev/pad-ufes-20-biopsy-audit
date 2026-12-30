@@ -1,0 +1,2020 @@
+{
+  "accelerator": "CPU",
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "cohort": {
+    "class_counts": {
+      "ACK": 730,
+      "BCC": 845,
+      "MEL": 52,
+      "NEV": 244,
+      "SCC": 192,
+      "SEK": 235
+    },
+    "n_biopsied_images": 1342,
+    "n_biopsied_negative_patients": 140,
+    "n_biopsied_patients": 783,
+    "n_biopsied_positive_patients": 643,
+    "n_images": 2298,
+    "n_kept_negative_patients": 140,
+    "n_kept_positive_patients": 643,
+    "n_label_disagreements_biopsied_vs_all": 0,
+    "n_negative_kept_plus_removed": 730,
+    "n_negative_patients": 730,
+    "n_non_biopsied_images": 956,
+    "n_patients": 1373,
+    "n_positive_patients": 643,
+    "n_removed_negative_patients": 590
+  },
+  "definitions": {
+    "age_band": "Age band (patient-level): age from `age`; bins `<40`, 40\u201349, 50\u201359, 60\u201369, 70\u201379, >=80, plus `missing/invalid` (blank/unparseable) and `inconsistent` (values differ across the patient's rows). Rule: one value per patient if all rows agree, else `inconsistent`.  No imputation: inconsistent patients are never resolved to a single age and are counted separately in `inconsistent_count` (n, denominator patients, pct) per group.",
+    "fitzpatrick": "Fitzpatrick (patient-level): metadata column `fitspatrick` (verbatim spelling). Accepted values: roman strings I\u2013VI (case-insensitive); numeric integer/float-integral codes 1\u2192I, 2\u2192II, 3\u2192III, 4\u2192IV, 5\u2192V, 6\u2192VI (e.g. `2.0`\u2192II). Blank, non-integral or other codes \u2192 `unknown`; differing mapped values across a patient's rows \u2192 `inconsistent`.  Raw-code counts are reported in `raw_code_counts` (aggregate only).",
+    "image_size_device": "Image size/device fields: candidate device/size/camera metadata columns (existing schema detection tokens) are listed with names and non-null counts; if none exist this is stated explicitly (`device_fields.statement`).",
+    "image_size_per_patient": "Image size per patient (kept vs removed negative patients): size is the (width, height) pixel pair in `WxH` form.  Derivation: if metadata.csv carries a numeric width and height column pair, the size comes from those columns; otherwise the image headers (PNG IHDR / JPEG SOF / BMP) are read on the VM (no pixel decoding, `images_opened` counts header-only file opens).  Reported per group: distribution of distinct-size counts per patient (1, 2, \u2026), patients with one size vs mixed sizes, image size distribution (width, height, area px: min/median/mean/max) and the most common sizes (`common_sizes.top`).",
+    "images_per_patient": "Images per patient: exact min/median/mean/max and bins `1`, `2`, `3`, `4`, `5\u20139`, `>=10`.",
+    "negative_patient": "Negative patient = patient with \u22651 image and no image with diagnostic \u2208 {BCC,SCC,MEL}. Kept = negative patients in the 783-patient biopsied-image panel (expected 140). Removed = negative patients in arm A not kept (expected 590). Report kept + removed = 730 check.",
+    "patient_class_overlap": "Patient-level class presence uses the audit t2 overlap rule: counted per class if the patient has \u22651 image of that class; counts may overlap and do not sum to n_patients.",
+    "region": "Region (image-level): metadata column `region`; counts by observed value for images of kept vs removed negative patients; blank \u2192 `missing`."
+  },
+  "elapsed_s": 216.38,
+  "finished_utc": "2026-12-20T17:34:40Z",
+  "freeze_gate": {
+    "freeze_sha256": "0e16f5752cee049391017d39cc040305e0a5e1835a6cf0443cac9db86287634c",
+    "n_recorded_sha256": 1,
+    "ok": true,
+    "protocol_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+    "synthetic": false
+  },
+  "freeze_sha256": "0e16f5752cee049391017d39cc040305e0a5e1835a6cf0443cac9db86287634c",
+  "groups_order": [
+    "kept",
+    "removed",
+    "all_negatives"
+  ],
+  "image_header_bytes_read": 73536,
+  "image_size_derivation": {
+    "description": "No width/height column pair in metadata.csv; image size read from image headers on the VM (PNG IHDR / JPEG SOF / BMP); no pixel data decoded.",
+    "height_column": null,
+    "image_header_bytes_read": 73536,
+    "images_opened_for_headers": 2298,
+    "n_duplicate_image_keys": 0,
+    "source": "image_headers",
+    "width_column": null
+  },
+  "image_size_derivation_source": "image_headers",
+  "images_decoded": 0,
+  "images_opened": 2298,
+  "kept_plus_removed_equals_n_negative": true,
+  "kernel_slug": "p0author/wf-step0",
+  "kernel_title": "wf-step0",
+  "kernel_version": 32,
+  "metadata_bytes": 316209,
+  "metadata_bytes_expected": 316209,
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "metadata_sha256_expected": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "pixels_read": 0,
+  "platform": "kaggle_cpu",
+  "protocol_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+  "schema_summary": {
+    "image_size_device_candidate_tokens": [
+      "width",
+      "height",
+      "image_size",
+      "img_size",
+      "size",
+      "filesize",
+      "file_size",
+      "resolution",
+      "megapixel",
+      "device",
+      "camera",
+      "make",
+      "model",
+      "format",
+      "mime",
+      "dpi",
+      "pixel"
+    ],
+    "image_size_device_columns_matched": [],
+    "image_size_device_present": false,
+    "n_metadata_columns": 26
+  },
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "started_utc": "2026-12-20T17:31:04Z",
+  "status": "OK",
+  "synthetic": false,
+  "tables": {
+    "age_band": {
+      "groups": {
+        "all_negatives": {
+          "by_band": {
+            "40-49": {
+              "n": 94,
+              "pct": 12.8767
+            },
+            "50-59": {
+              "n": 150,
+              "pct": 20.5479
+            },
+            "60-69": {
+              "n": 167,
+              "pct": 22.8767
+            },
+            "70-79": {
+              "n": 118,
+              "pct": 16.1644
+            },
+            "<40": {
+              "n": 140,
+              "pct": 19.1781
+            },
+            ">=80": {
+              "n": 37,
+              "pct": 5.0685
+            },
+            "inconsistent": {
+              "n": 24,
+              "pct": 3.2877
+            },
+            "missing/invalid": {
+              "n": 0,
+              "pct": 0.0
+            }
+          },
+          "counts_sum": 730,
+          "denominator": 730,
+          "inconsistent_count": {
+            "denominator": 730,
+            "n": 24,
+            "pct": 3.2877
+          },
+          "n_patients": 730,
+          "pct_sum": 100.0
+        },
+        "kept": {
+          "by_band": {
+            "40-49": {
+              "n": 7,
+              "pct": 5.0
+            },
+            "50-59": {
+              "n": 24,
+              "pct": 17.1429
+            },
+            "60-69": {
+              "n": 34,
+              "pct": 24.2857
+            },
+            "70-79": {
+              "n": 29,
+              "pct": 20.7143
+            },
+            "<40": {
+              "n": 30,
+              "pct": 21.4286
+            },
+            ">=80": {
+              "n": 8,
+              "pct": 5.7143
+            },
+            "inconsistent": {
+              "n": 8,
+              "pct": 5.7143
+            },
+            "missing/invalid": {
+              "n": 0,
+              "pct": 0.0
+            }
+          },
+          "counts_sum": 140,
+          "denominator": 140,
+          "inconsistent_count": {
+            "denominator": 140,
+            "n": 8,
+            "pct": 5.7143
+          },
+          "n_patients": 140,
+          "pct_sum": 100.0001
+        },
+        "removed": {
+          "by_band": {
+            "40-49": {
+              "n": 87,
+              "pct": 14.7458
+            },
+            "50-59": {
+              "n": 126,
+              "pct": 21.3559
+            },
+            "60-69": {
+              "n": 133,
+              "pct": 22.5424
+            },
+            "70-79": {
+              "n": 89,
+              "pct": 15.0847
+            },
+            "<40": {
+              "n": 110,
+              "pct": 18.6441
+            },
+            ">=80": {
+              "n": 29,
+              "pct": 4.9153
+            },
+            "inconsistent": {
+              "n": 16,
+              "pct": 2.7119
+            },
+            "missing/invalid": {
+              "n": 0,
+              "pct": 0.0
+            }
+          },
+          "counts_sum": 590,
+          "denominator": 590,
+          "inconsistent_count": {
+            "denominator": 590,
+            "n": 16,
+            "pct": 2.7119
+          },
+          "n_patients": 590,
+          "pct_sum": 100.0001
+        }
+      }
+    },
+    "diagnosis_mix": {
+      "image_level": {
+        "groups": {
+          "all_negatives": {
+            "all": {
+              "by_class": {
+                "ACK": {
+                  "n": 602,
+                  "pct": 57.8846
+                },
+                "NEV": {
+                  "n": 230,
+                  "pct": 22.1154
+                },
+                "SEK": {
+                  "n": 208,
+                  "pct": 20.0
+                }
+              },
+              "counts_sum": 1040,
+              "denominator": 1040,
+              "n_images": 1040,
+              "pct_sum": 100.0
+            },
+            "biopsied": {
+              "by_class": {
+                "ACK": {
+                  "n": 118,
+                  "pct": 63.7838
+                },
+                "NEV": {
+                  "n": 52,
+                  "pct": 28.1081
+                },
+                "SEK": {
+                  "n": 15,
+                  "pct": 8.1081
+                }
+              },
+              "counts_sum": 185,
+              "denominator": 185,
+              "n_images": 185,
+              "pct_sum": 100.0
+            },
+            "non_biopsied": {
+              "by_class": {
+                "ACK": {
+                  "n": 484,
+                  "pct": 56.6082
+                },
+                "NEV": {
+                  "n": 178,
+                  "pct": 20.8187
+                },
+                "SEK": {
+                  "n": 193,
+                  "pct": 22.5731
+                }
+              },
+              "counts_sum": 855,
+              "denominator": 855,
+              "n_images": 855,
+              "pct_sum": 100.0
+            }
+          },
+          "kept": {
+            "all": {
+              "by_class": {
+                "ACK": {
+                  "n": 146,
+                  "pct": 66.3636
+                },
+                "NEV": {
+                  "n": 57,
+                  "pct": 25.9091
+                },
+                "SEK": {
+                  "n": 17,
+                  "pct": 7.7273
+                }
+              },
+              "counts_sum": 220,
+              "denominator": 220,
+              "n_images": 220,
+              "pct_sum": 100.0
+            },
+            "biopsied": {
+              "by_class": {
+                "ACK": {
+                  "n": 118,
+                  "pct": 63.7838
+                },
+                "NEV": {
+                  "n": 52,
+                  "pct": 28.1081
+                },
+                "SEK": {
+                  "n": 15,
+                  "pct": 8.1081
+                }
+              },
+              "counts_sum": 185,
+              "denominator": 185,
+              "n_images": 185,
+              "pct_sum": 100.0
+            },
+            "non_biopsied": {
+              "by_class": {
+                "ACK": {
+                  "n": 28,
+                  "pct": 80.0
+                },
+                "NEV": {
+                  "n": 5,
+                  "pct": 14.2857
+                },
+                "SEK": {
+                  "n": 2,
+                  "pct": 5.7143
+                }
+              },
+              "counts_sum": 35,
+              "denominator": 35,
+              "n_images": 35,
+              "pct_sum": 100.0
+            }
+          },
+          "removed": {
+            "all": {
+              "by_class": {
+                "ACK": {
+                  "n": 456,
+                  "pct": 55.6098
+                },
+                "NEV": {
+                  "n": 173,
+                  "pct": 21.0976
+                },
+                "SEK": {
+                  "n": 191,
+                  "pct": 23.2927
+                }
+              },
+              "counts_sum": 820,
+              "denominator": 820,
+              "n_images": 820,
+              "pct_sum": 100.0001
+            },
+            "biopsied": {
+              "by_class": {
+                "ACK": {
+                  "n": 0,
+                  "pct": null
+                },
+                "NEV": {
+                  "n": 0,
+                  "pct": null
+                },
+                "SEK": {
+                  "n": 0,
+                  "pct": null
+                }
+              },
+              "counts_sum": 0,
+              "denominator": 0,
+              "n_images": 0,
+              "pct_sum": 0.0
+            },
+            "non_biopsied": {
+              "by_class": {
+                "ACK": {
+                  "n": 456,
+                  "pct": 55.6098
+                },
+                "NEV": {
+                  "n": 173,
+                  "pct": 21.0976
+                },
+                "SEK": {
+                  "n": 191,
+                  "pct": 23.2927
+                }
+              },
+              "counts_sum": 820,
+              "denominator": 820,
+              "n_images": 820,
+              "pct_sum": 100.0001
+            }
+          }
+        },
+        "split_note": "all / biopsied / non_biopsied image split; percentages use the split's denominator"
+      },
+      "patient_level": {
+        "groups": {
+          "all_negatives": {
+            "by_class": {
+              "ACK": {
+                "n": 437,
+                "pct": 59.863
+              },
+              "NEV": {
+                "n": 174,
+                "pct": 23.8356
+              },
+              "SEK": {
+                "n": 159,
+                "pct": 21.7808
+              }
+            },
+            "counts_sum_may_overlap": 770,
+            "denominator": 730,
+            "n_patients": 730,
+            "overlap_rule": "Patient-level class presence uses the audit t2 overlap rule: counted per class if the patient has \u22651 image of that class; counts may overlap and do not sum to n_patients."
+          },
+          "kept": {
+            "by_class": {
+              "ACK": {
+                "n": 93,
+                "pct": 66.4286
+              },
+              "NEV": {
+                "n": 37,
+                "pct": 26.4286
+              },
+              "SEK": {
+                "n": 14,
+                "pct": 10.0
+              }
+            },
+            "counts_sum_may_overlap": 144,
+            "denominator": 140,
+            "n_patients": 140,
+            "overlap_rule": "Patient-level class presence uses the audit t2 overlap rule: counted per class if the patient has \u22651 image of that class; counts may overlap and do not sum to n_patients."
+          },
+          "removed": {
+            "by_class": {
+              "ACK": {
+                "n": 344,
+                "pct": 58.3051
+              },
+              "NEV": {
+                "n": 137,
+                "pct": 23.2203
+              },
+              "SEK": {
+                "n": 145,
+                "pct": 24.5763
+              }
+            },
+            "counts_sum_may_overlap": 626,
+            "denominator": 590,
+            "n_patients": 590,
+            "overlap_rule": "Patient-level class presence uses the audit t2 overlap rule: counted per class if the patient has \u22651 image of that class; counts may overlap and do not sum to n_patients."
+          }
+        },
+        "overlap_rule": "Patient-level class presence uses the audit t2 overlap rule: counted per class if the patient has \u22651 image of that class; counts may overlap and do not sum to n_patients."
+      }
+    },
+    "fitzpatrick": {
+      "groups": {
+        "all_negatives": {
+          "by_category": {
+            "I": {
+              "n": 7,
+              "pct": 0.9589
+            },
+            "II": {
+              "n": 75,
+              "pct": 10.274
+            },
+            "III": {
+              "n": 49,
+              "pct": 6.7123
+            },
+            "IV": {
+              "n": 15,
+              "pct": 2.0548
+            },
+            "V": {
+              "n": 4,
+              "pct": 0.5479
+            },
+            "VI": {
+              "n": 1,
+              "pct": 0.137
+            },
+            "inconsistent": {
+              "n": 0,
+              "pct": 0.0
+            },
+            "unknown": {
+              "n": 579,
+              "pct": 79.3151
+            }
+          },
+          "counts_sum": 730,
+          "denominator": 730,
+          "mapping": {
+            "blank_or_other": "unknown",
+            "conflict_across_rows": "inconsistent",
+            "numeric_integral_to_roman": {
+              "1": "I",
+              "2": "II",
+              "3": "III",
+              "4": "IV",
+              "5": "V",
+              "6": "VI"
+            },
+            "roman_accepted": [
+              "I",
+              "II",
+              "III",
+              "IV",
+              "V",
+              "VI"
+            ],
+            "rule": "Fitzpatrick (patient-level): metadata column `fitspatrick` (verbatim spelling). Accepted values: roman strings I\u2013VI (case-insensitive); numeric integer/float-integral codes 1\u2192I, 2\u2192II, 3\u2192III, 4\u2192IV, 5\u2192V, 6\u2192VI (e.g. `2.0`\u2192II). Blank, non-integral or other codes \u2192 `unknown`; differing mapped values across a patient's rows \u2192 `inconsistent`.  Raw-code counts are reported in `raw_code_counts` (aggregate only)."
+          },
+          "n_patients": 730,
+          "pct_sum": 100.0
+        },
+        "kept": {
+          "by_category": {
+            "I": {
+              "n": 6,
+              "pct": 4.2857
+            },
+            "II": {
+              "n": 70,
+              "pct": 50.0
+            },
+            "III": {
+              "n": 44,
+              "pct": 31.4286
+            },
+            "IV": {
+              "n": 15,
+              "pct": 10.7143
+            },
+            "V": {
+              "n": 4,
+              "pct": 2.8571
+            },
+            "VI": {
+              "n": 1,
+              "pct": 0.7143
+            },
+            "inconsistent": {
+              "n": 0,
+              "pct": 0.0
+            },
+            "unknown": {
+              "n": 0,
+              "pct": 0.0
+            }
+          },
+          "counts_sum": 140,
+          "denominator": 140,
+          "mapping": {
+            "blank_or_other": "unknown",
+            "conflict_across_rows": "inconsistent",
+            "numeric_integral_to_roman": {
+              "1": "I",
+              "2": "II",
+              "3": "III",
+              "4": "IV",
+              "5": "V",
+              "6": "VI"
+            },
+            "roman_accepted": [
+              "I",
+              "II",
+              "III",
+              "IV",
+              "V",
+              "VI"
+            ],
+            "rule": "Fitzpatrick (patient-level): metadata column `fitspatrick` (verbatim spelling). Accepted values: roman strings I\u2013VI (case-insensitive); numeric integer/float-integral codes 1\u2192I, 2\u2192II, 3\u2192III, 4\u2192IV, 5\u2192V, 6\u2192VI (e.g. `2.0`\u2192II). Blank, non-integral or other codes \u2192 `unknown`; differing mapped values across a patient's rows \u2192 `inconsistent`.  Raw-code counts are reported in `raw_code_counts` (aggregate only)."
+          },
+          "n_patients": 140,
+          "pct_sum": 100.0
+        },
+        "removed": {
+          "by_category": {
+            "I": {
+              "n": 1,
+              "pct": 0.1695
+            },
+            "II": {
+              "n": 5,
+              "pct": 0.8475
+            },
+            "III": {
+              "n": 5,
+              "pct": 0.8475
+            },
+            "IV": {
+              "n": 0,
+              "pct": 0.0
+            },
+            "V": {
+              "n": 0,
+              "pct": 0.0
+            },
+            "VI": {
+              "n": 0,
+              "pct": 0.0
+            },
+            "inconsistent": {
+              "n": 0,
+              "pct": 0.0
+            },
+            "unknown": {
+              "n": 579,
+              "pct": 98.1356
+            }
+          },
+          "counts_sum": 590,
+          "denominator": 590,
+          "mapping": {
+            "blank_or_other": "unknown",
+            "conflict_across_rows": "inconsistent",
+            "numeric_integral_to_roman": {
+              "1": "I",
+              "2": "II",
+              "3": "III",
+              "4": "IV",
+              "5": "V",
+              "6": "VI"
+            },
+            "roman_accepted": [
+              "I",
+              "II",
+              "III",
+              "IV",
+              "V",
+              "VI"
+            ],
+            "rule": "Fitzpatrick (patient-level): metadata column `fitspatrick` (verbatim spelling). Accepted values: roman strings I\u2013VI (case-insensitive); numeric integer/float-integral codes 1\u2192I, 2\u2192II, 3\u2192III, 4\u2192IV, 5\u2192V, 6\u2192VI (e.g. `2.0`\u2192II). Blank, non-integral or other codes \u2192 `unknown`; differing mapped values across a patient's rows \u2192 `inconsistent`.  Raw-code counts are reported in `raw_code_counts` (aggregate only)."
+          },
+          "n_patients": 590,
+          "pct_sum": 100.0001
+        }
+      },
+      "raw_code_counts": {
+        "all_images": {
+          "counts": {
+            "1.0": {
+              "n": 153,
+              "pct": 6.658
+            },
+            "2.0": {
+              "n": 876,
+              "pct": 38.1201
+            },
+            "3.0": {
+              "n": 392,
+              "pct": 17.0583
+            },
+            "4.0": {
+              "n": 62,
+              "pct": 2.698
+            },
+            "5.0": {
+              "n": 10,
+              "pct": 0.4352
+            },
+            "6.0": {
+              "n": 1,
+              "pct": 0.0435
+            },
+            "blank": {
+              "n": 804,
+              "pct": 34.9869
+            }
+          },
+          "counts_sum": 2298,
+          "denominator": 2298,
+          "pct_sum": 100.0
+        },
+        "groups": {
+          "all_negatives": {
+            "counts": {
+              "1.0": {
+                "n": 10,
+                "pct": 0.9615
+              },
+              "2.0": {
+                "n": 117,
+                "pct": 11.25
+              },
+              "3.0": {
+                "n": 80,
+                "pct": 7.6923
+              },
+              "4.0": {
+                "n": 23,
+                "pct": 2.2115
+              },
+              "5.0": {
+                "n": 5,
+                "pct": 0.4808
+              },
+              "6.0": {
+                "n": 1,
+                "pct": 0.0962
+              },
+              "blank": {
+                "n": 804,
+                "pct": 77.3077
+              }
+            },
+            "counts_sum": 1040,
+            "denominator": 1040,
+            "pct_sum": 100.0
+          },
+          "kept": {
+            "counts": {
+              "1.0": {
+                "n": 9,
+                "pct": 4.0909
+              },
+              "2.0": {
+                "n": 110,
+                "pct": 50.0
+              },
+              "3.0": {
+                "n": 72,
+                "pct": 32.7273
+              },
+              "4.0": {
+                "n": 23,
+                "pct": 10.4545
+              },
+              "5.0": {
+                "n": 5,
+                "pct": 2.2727
+              },
+              "6.0": {
+                "n": 1,
+                "pct": 0.4545
+              }
+            },
+            "counts_sum": 220,
+            "denominator": 220,
+            "pct_sum": 99.9999
+          },
+          "removed": {
+            "counts": {
+              "1.0": {
+                "n": 1,
+                "pct": 0.122
+              },
+              "2.0": {
+                "n": 7,
+                "pct": 0.8537
+              },
+              "3.0": {
+                "n": 8,
+                "pct": 0.9756
+              },
+              "blank": {
+                "n": 804,
+                "pct": 98.0488
+              }
+            },
+            "counts_sum": 820,
+            "denominator": 820,
+            "pct_sum": 100.0001
+          }
+        },
+        "rule": "Fitzpatrick (patient-level): metadata column `fitspatrick` (verbatim spelling). Accepted values: roman strings I\u2013VI (case-insensitive); numeric integer/float-integral codes 1\u2192I, 2\u2192II, 3\u2192III, 4\u2192IV, 5\u2192V, 6\u2192VI (e.g. `2.0`\u2192II). Blank, non-integral or other codes \u2192 `unknown`; differing mapped values across a patient's rows \u2192 `inconsistent`.  Raw-code counts are reported in `raw_code_counts` (aggregate only)."
+      }
+    },
+    "image_size_device": {
+      "aggregates": null,
+      "candidate_tokens_checked": [
+        "width",
+        "height",
+        "image_size",
+        "img_size",
+        "size",
+        "filesize",
+        "file_size",
+        "resolution",
+        "megapixel",
+        "device",
+        "camera",
+        "make",
+        "model",
+        "format",
+        "mime",
+        "dpi",
+        "pixel"
+      ],
+      "denominator": 1040,
+      "device_fields": {
+        "denominator_all_images": 2298,
+        "matched_column_non_null_counts": {},
+        "matched_columns": [],
+        "n_matched_columns": 0,
+        "present": false,
+        "statement": "No device/size/camera columns exist in metadata.csv: 26 metadata columns checked against 17 candidate tokens, 0 matched."
+      },
+      "matched_columns": [],
+      "n_metadata_columns": 26,
+      "present": false,
+      "status": "absent"
+    },
+    "image_size_per_patient": {
+      "derivation": {
+        "description": "No width/height column pair in metadata.csv; image size read from image headers on the VM (PNG IHDR / JPEG SOF / BMP); no pixel data decoded.",
+        "height_column": null,
+        "image_header_bytes_read": 73536,
+        "images_opened_for_headers": 2298,
+        "n_duplicate_image_keys": 0,
+        "source": "image_headers",
+        "width_column": null
+      },
+      "groups": {
+        "all_negatives": {
+          "common_sizes": {
+            "n_distinct_sizes": 768,
+            "n_images_covered": 1040,
+            "n_images_other_sizes": 927,
+            "n_other_sizes": 758,
+            "top": [
+              {
+                "height": 750,
+                "n": 41,
+                "pct": 3.9423,
+                "size": "750x750",
+                "width": 750
+              },
+              {
+                "height": 640,
+                "n": 35,
+                "pct": 3.3654,
+                "size": "640x640",
+                "width": 640
+              },
+              {
+                "height": 1125,
+                "n": 8,
+                "pct": 0.7692,
+                "size": "1125x1125",
+                "width": 1125
+              },
+              {
+                "height": 1242,
+                "n": 8,
+                "pct": 0.7692,
+                "size": "1242x1242",
+                "width": 1242
+              },
+              {
+                "height": 2322,
+                "n": 4,
+                "pct": 0.3846,
+                "size": "2322x2322",
+                "width": 2322
+              },
+              {
+                "height": 3120,
+                "n": 4,
+                "pct": 0.3846,
+                "size": "3120x3120",
+                "width": 3120
+              },
+              {
+                "height": 433,
+                "n": 4,
+                "pct": 0.3846,
+                "size": "433x433",
+                "width": 433
+              },
+              {
+                "height": 1021,
+                "n": 3,
+                "pct": 0.2885,
+                "size": "1021x1021",
+                "width": 1021
+              },
+              {
+                "height": 1133,
+                "n": 3,
+                "pct": 0.2885,
+                "size": "1133x1133",
+                "width": 1133
+              },
+              {
+                "height": 1152,
+                "n": 3,
+                "pct": 0.2885,
+                "size": "1152x1152",
+                "width": 1152
+              }
+            ],
+            "top_k": 10
+          },
+          "denominator": 730,
+          "denominator_images": 1040,
+          "distinct_sizes_per_patient": {
+            "by_distinct_count": {
+              "1": {
+                "n": 542,
+                "pct": 74.2466
+              },
+              "2": {
+                "n": 125,
+                "pct": 17.1233
+              },
+              "3": {
+                "n": 45,
+                "pct": 6.1644
+              },
+              "4": {
+                "n": 13,
+                "pct": 1.7808
+              },
+              "5": {
+                "n": 4,
+                "pct": 0.5479
+              },
+              "6": {
+                "n": 1,
+                "pct": 0.137
+              }
+            },
+            "counts_sum": 730,
+            "max": 6,
+            "mean": 1.3767,
+            "median": 1.0,
+            "min": 1,
+            "n_patients": 730,
+            "pct_sum": 100.0
+          },
+          "n_images": 1040,
+          "n_patients": 730,
+          "patients_mixed_sizes": {
+            "n": 188,
+            "pct": 25.7534
+          },
+          "patients_one_size": {
+            "n": 542,
+            "pct": 74.2466
+          },
+          "size_distribution": {
+            "area_px": {
+              "max": 12075624,
+              "mean": 1201009.7529,
+              "median": 564000.5,
+              "min": 21609,
+              "n": 1040
+            },
+            "height": {
+              "max": 3476,
+              "mean": 937.6654,
+              "median": 751.0,
+              "min": 147,
+              "n": 1040
+            },
+            "width": {
+              "max": 3474,
+              "mean": 937.9202,
+              "median": 751.0,
+              "min": 147,
+              "n": 1040
+            }
+          }
+        },
+        "kept": {
+          "common_sizes": {
+            "n_distinct_sizes": 200,
+            "n_images_covered": 220,
+            "n_images_other_sizes": 192,
+            "n_other_sizes": 190,
+            "top": [
+              {
+                "height": 1242,
+                "n": 5,
+                "pct": 2.2727,
+                "size": "1242x1242",
+                "width": 1242
+              },
+              {
+                "height": 750,
+                "n": 5,
+                "pct": 2.2727,
+                "size": "750x750",
+                "width": 750
+              },
+              {
+                "height": 2608,
+                "n": 3,
+                "pct": 1.3636,
+                "size": "2608x2608",
+                "width": 2608
+              },
+              {
+                "height": 932,
+                "n": 3,
+                "pct": 1.3636,
+                "size": "932x932",
+                "width": 932
+              },
+              {
+                "height": 1025,
+                "n": 2,
+                "pct": 0.9091,
+                "size": "1025x1025",
+                "width": 1025
+              },
+              {
+                "height": 189,
+                "n": 2,
+                "pct": 0.9091,
+                "size": "189x189",
+                "width": 189
+              },
+              {
+                "height": 528,
+                "n": 2,
+                "pct": 0.9091,
+                "size": "528x528",
+                "width": 528
+              },
+              {
+                "height": 536,
+                "n": 2,
+                "pct": 0.9091,
+                "size": "536x536",
+                "width": 536
+              },
+              {
+                "height": 674,
+                "n": 2,
+                "pct": 0.9091,
+                "size": "674x674",
+                "width": 674
+              },
+              {
+                "height": 681,
+                "n": 2,
+                "pct": 0.9091,
+                "size": "681x681",
+                "width": 681
+              }
+            ],
+            "top_k": 10
+          },
+          "denominator": 140,
+          "denominator_images": 220,
+          "distinct_sizes_per_patient": {
+            "by_distinct_count": {
+              "1": {
+                "n": 94,
+                "pct": 67.1429
+              },
+              "2": {
+                "n": 26,
+                "pct": 18.5714
+              },
+              "3": {
+                "n": 14,
+                "pct": 10.0
+              },
+              "4": {
+                "n": 4,
+                "pct": 2.8571
+              },
+              "5": {
+                "n": 2,
+                "pct": 1.4286
+              }
+            },
+            "counts_sum": 140,
+            "max": 5,
+            "mean": 1.5286,
+            "median": 1.0,
+            "min": 1,
+            "n_patients": 140,
+            "pct_sum": 100.0
+          },
+          "n_images": 220,
+          "n_patients": 140,
+          "patients_mixed_sizes": {
+            "n": 46,
+            "pct": 32.8571
+          },
+          "patients_one_size": {
+            "n": 94,
+            "pct": 67.1429
+          },
+          "size_distribution": {
+            "area_px": {
+              "max": 6801664,
+              "mean": 950360.0682,
+              "median": 563250.0,
+              "min": 21609,
+              "n": 220
+            },
+            "height": {
+              "max": 2608,
+              "mean": 851.0909,
+              "median": 750.5,
+              "min": 147,
+              "n": 220
+            },
+            "width": {
+              "max": 2608,
+              "mean": 851.05,
+              "median": 750.5,
+              "min": 147,
+              "n": 220
+            }
+          }
+        },
+        "removed": {
+          "common_sizes": {
+            "n_distinct_sizes": 623,
+            "n_images_covered": 820,
+            "n_images_other_sizes": 720,
+            "n_other_sizes": 613,
+            "top": [
+              {
+                "height": 750,
+                "n": 36,
+                "pct": 4.3902,
+                "size": "750x750",
+                "width": 750
+              },
+              {
+                "height": 640,
+                "n": 34,
+                "pct": 4.1463,
+                "size": "640x640",
+                "width": 640
+              },
+              {
+                "height": 1125,
+                "n": 7,
+                "pct": 0.8537,
+                "size": "1125x1125",
+                "width": 1125
+              },
+              {
+                "height": 2322,
+                "n": 4,
+                "pct": 0.4878,
+                "size": "2322x2322",
+                "width": 2322
+              },
+              {
+                "height": 3120,
+                "n": 4,
+                "pct": 0.4878,
+                "size": "3120x3120",
+                "width": 3120
+              },
+              {
+                "height": 1021,
+                "n": 3,
+                "pct": 0.3659,
+                "size": "1021x1021",
+                "width": 1021
+              },
+              {
+                "height": 1152,
+                "n": 3,
+                "pct": 0.3659,
+                "size": "1152x1152",
+                "width": 1152
+              },
+              {
+                "height": 1193,
+                "n": 3,
+                "pct": 0.3659,
+                "size": "1193x1193",
+                "width": 1193
+              },
+              {
+                "height": 1232,
+                "n": 3,
+                "pct": 0.3659,
+                "size": "1232x1232",
+                "width": 1232
+              },
+              {
+                "height": 1242,
+                "n": 3,
+                "pct": 0.3659,
+                "size": "1242x1242",
+                "width": 1242
+              }
+            ],
+            "top_k": 10
+          },
+          "denominator": 590,
+          "denominator_images": 820,
+          "distinct_sizes_per_patient": {
+            "by_distinct_count": {
+              "1": {
+                "n": 448,
+                "pct": 75.9322
+              },
+              "2": {
+                "n": 99,
+                "pct": 16.7797
+              },
+              "3": {
+                "n": 31,
+                "pct": 5.2542
+              },
+              "4": {
+                "n": 9,
+                "pct": 1.5254
+              },
+              "5": {
+                "n": 2,
+                "pct": 0.339
+              },
+              "6": {
+                "n": 1,
+                "pct": 0.1695
+              }
+            },
+            "counts_sum": 590,
+            "max": 6,
+            "mean": 1.3407,
+            "median": 1.0,
+            "min": 1,
+            "n_patients": 590,
+            "pct_sum": 100.0
+          },
+          "n_images": 820,
+          "n_patients": 590,
+          "patients_mixed_sizes": {
+            "n": 142,
+            "pct": 24.0678
+          },
+          "patients_one_size": {
+            "n": 448,
+            "pct": 75.9322
+          },
+          "size_distribution": {
+            "area_px": {
+              "max": 12075624,
+              "mean": 1268257.2293,
+              "median": 568140.5,
+              "min": 29584,
+              "n": 820
+            },
+            "height": {
+              "max": 3476,
+              "mean": 960.8927,
+              "median": 753.5,
+              "min": 172,
+              "n": 820
+            },
+            "width": {
+              "max": 3474,
+              "mean": 961.2268,
+              "median": 754.0,
+              "min": 172,
+              "n": 820
+            }
+          }
+        }
+      },
+      "groups_order": [
+        "kept",
+        "removed",
+        "all_negatives"
+      ]
+    },
+    "images_per_patient": {
+      "groups": {
+        "all_negatives": {
+          "bins": {
+            "1": {
+              "n": 528,
+              "pct": 72.3288
+            },
+            "2": {
+              "n": 128,
+              "pct": 17.5342
+            },
+            "3": {
+              "n": 51,
+              "pct": 6.9863
+            },
+            "4": {
+              "n": 15,
+              "pct": 2.0548
+            },
+            "5-9": {
+              "n": 8,
+              "pct": 1.0959
+            },
+            ">=10": {
+              "n": 0,
+              "pct": 0.0
+            }
+          },
+          "counts_sum": 730,
+          "denominator": 730,
+          "max": 7,
+          "mean": 1.4247,
+          "median": 1.0,
+          "min": 1,
+          "n_images_biopsied_total": 185,
+          "n_images_non_biopsied_total": 855,
+          "n_images_total": 1040,
+          "n_patients": 730,
+          "pct_sum": 100.0
+        },
+        "kept": {
+          "bins": {
+            "1": {
+              "n": 90,
+              "pct": 64.2857
+            },
+            "2": {
+              "n": 28,
+              "pct": 20.0
+            },
+            "3": {
+              "n": 16,
+              "pct": 11.4286
+            },
+            "4": {
+              "n": 4,
+              "pct": 2.8571
+            },
+            "5-9": {
+              "n": 2,
+              "pct": 1.4286
+            },
+            ">=10": {
+              "n": 0,
+              "pct": 0.0
+            }
+          },
+          "counts_sum": 140,
+          "denominator": 140,
+          "max": 5,
+          "mean": 1.5714,
+          "median": 1.0,
+          "min": 1,
+          "n_images_biopsied_total": 185,
+          "n_images_non_biopsied_total": 35,
+          "n_images_total": 220,
+          "n_patients": 140,
+          "pct_sum": 100.0
+        },
+        "removed": {
+          "bins": {
+            "1": {
+              "n": 438,
+              "pct": 74.2373
+            },
+            "2": {
+              "n": 100,
+              "pct": 16.9492
+            },
+            "3": {
+              "n": 35,
+              "pct": 5.9322
+            },
+            "4": {
+              "n": 11,
+              "pct": 1.8644
+            },
+            "5-9": {
+              "n": 6,
+              "pct": 1.0169
+            },
+            ">=10": {
+              "n": 0,
+              "pct": 0.0
+            }
+          },
+          "counts_sum": 590,
+          "denominator": 590,
+          "max": 7,
+          "mean": 1.3898,
+          "median": 1.0,
+          "min": 1,
+          "n_images_biopsied_total": 0,
+          "n_images_non_biopsied_total": 820,
+          "n_images_total": 820,
+          "n_patients": 590,
+          "pct_sum": 100.0
+        }
+      }
+    },
+    "region": {
+      "image_level": {
+        "groups": {
+          "all_negatives": {
+            "all": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 30,
+                  "pct": 2.8846
+                },
+                "ARM": {
+                  "n": 105,
+                  "pct": 10.0962
+                },
+                "BACK": {
+                  "n": 107,
+                  "pct": 10.2885
+                },
+                "CHEST": {
+                  "n": 112,
+                  "pct": 10.7692
+                },
+                "EAR": {
+                  "n": 18,
+                  "pct": 1.7308
+                },
+                "FACE": {
+                  "n": 244,
+                  "pct": 23.4615
+                },
+                "FOOT": {
+                  "n": 8,
+                  "pct": 0.7692
+                },
+                "FOREARM": {
+                  "n": 236,
+                  "pct": 22.6923
+                },
+                "HAND": {
+                  "n": 71,
+                  "pct": 6.8269
+                },
+                "LIP": {
+                  "n": 5,
+                  "pct": 0.4808
+                },
+                "NECK": {
+                  "n": 29,
+                  "pct": 2.7885
+                },
+                "NOSE": {
+                  "n": 23,
+                  "pct": 2.2115
+                },
+                "SCALP": {
+                  "n": 15,
+                  "pct": 1.4423
+                },
+                "THIGH": {
+                  "n": 37,
+                  "pct": 3.5577
+                }
+              },
+              "counts_sum": 1040,
+              "denominator": 1040,
+              "n_images": 1040,
+              "pct_sum": 100.0
+            },
+            "biopsied": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 8,
+                  "pct": 4.3243
+                },
+                "ARM": {
+                  "n": 22,
+                  "pct": 11.8919
+                },
+                "BACK": {
+                  "n": 22,
+                  "pct": 11.8919
+                },
+                "CHEST": {
+                  "n": 19,
+                  "pct": 10.2703
+                },
+                "EAR": {
+                  "n": 3,
+                  "pct": 1.6216
+                },
+                "FACE": {
+                  "n": 36,
+                  "pct": 19.4595
+                },
+                "FOOT": {
+                  "n": 6,
+                  "pct": 3.2432
+                },
+                "FOREARM": {
+                  "n": 24,
+                  "pct": 12.973
+                },
+                "HAND": {
+                  "n": 13,
+                  "pct": 7.027
+                },
+                "LIP": {
+                  "n": 2,
+                  "pct": 1.0811
+                },
+                "NECK": {
+                  "n": 8,
+                  "pct": 4.3243
+                },
+                "NOSE": {
+                  "n": 6,
+                  "pct": 3.2432
+                },
+                "SCALP": {
+                  "n": 2,
+                  "pct": 1.0811
+                },
+                "THIGH": {
+                  "n": 14,
+                  "pct": 7.5676
+                }
+              },
+              "counts_sum": 185,
+              "denominator": 185,
+              "n_images": 185,
+              "pct_sum": 100.0
+            },
+            "non_biopsied": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 22,
+                  "pct": 2.5731
+                },
+                "ARM": {
+                  "n": 83,
+                  "pct": 9.7076
+                },
+                "BACK": {
+                  "n": 85,
+                  "pct": 9.9415
+                },
+                "CHEST": {
+                  "n": 93,
+                  "pct": 10.8772
+                },
+                "EAR": {
+                  "n": 15,
+                  "pct": 1.7544
+                },
+                "FACE": {
+                  "n": 208,
+                  "pct": 24.3275
+                },
+                "FOOT": {
+                  "n": 2,
+                  "pct": 0.2339
+                },
+                "FOREARM": {
+                  "n": 212,
+                  "pct": 24.7953
+                },
+                "HAND": {
+                  "n": 58,
+                  "pct": 6.7836
+                },
+                "LIP": {
+                  "n": 3,
+                  "pct": 0.3509
+                },
+                "NECK": {
+                  "n": 21,
+                  "pct": 2.4561
+                },
+                "NOSE": {
+                  "n": 17,
+                  "pct": 1.9883
+                },
+                "SCALP": {
+                  "n": 13,
+                  "pct": 1.5205
+                },
+                "THIGH": {
+                  "n": 23,
+                  "pct": 2.6901
+                }
+              },
+              "counts_sum": 855,
+              "denominator": 855,
+              "n_images": 855,
+              "pct_sum": 100.0
+            }
+          },
+          "kept": {
+            "all": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 10,
+                  "pct": 4.5455
+                },
+                "ARM": {
+                  "n": 23,
+                  "pct": 10.4545
+                },
+                "BACK": {
+                  "n": 24,
+                  "pct": 10.9091
+                },
+                "CHEST": {
+                  "n": 25,
+                  "pct": 11.3636
+                },
+                "EAR": {
+                  "n": 3,
+                  "pct": 1.3636
+                },
+                "FACE": {
+                  "n": 42,
+                  "pct": 19.0909
+                },
+                "FOOT": {
+                  "n": 6,
+                  "pct": 2.7273
+                },
+                "FOREARM": {
+                  "n": 36,
+                  "pct": 16.3636
+                },
+                "HAND": {
+                  "n": 17,
+                  "pct": 7.7273
+                },
+                "LIP": {
+                  "n": 2,
+                  "pct": 0.9091
+                },
+                "NECK": {
+                  "n": 9,
+                  "pct": 4.0909
+                },
+                "NOSE": {
+                  "n": 6,
+                  "pct": 2.7273
+                },
+                "SCALP": {
+                  "n": 2,
+                  "pct": 0.9091
+                },
+                "THIGH": {
+                  "n": 15,
+                  "pct": 6.8182
+                }
+              },
+              "counts_sum": 220,
+              "denominator": 220,
+              "n_images": 220,
+              "pct_sum": 100.0
+            },
+            "biopsied": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 8,
+                  "pct": 4.3243
+                },
+                "ARM": {
+                  "n": 22,
+                  "pct": 11.8919
+                },
+                "BACK": {
+                  "n": 22,
+                  "pct": 11.8919
+                },
+                "CHEST": {
+                  "n": 19,
+                  "pct": 10.2703
+                },
+                "EAR": {
+                  "n": 3,
+                  "pct": 1.6216
+                },
+                "FACE": {
+                  "n": 36,
+                  "pct": 19.4595
+                },
+                "FOOT": {
+                  "n": 6,
+                  "pct": 3.2432
+                },
+                "FOREARM": {
+                  "n": 24,
+                  "pct": 12.973
+                },
+                "HAND": {
+                  "n": 13,
+                  "pct": 7.027
+                },
+                "LIP": {
+                  "n": 2,
+                  "pct": 1.0811
+                },
+                "NECK": {
+                  "n": 8,
+                  "pct": 4.3243
+                },
+                "NOSE": {
+                  "n": 6,
+                  "pct": 3.2432
+                },
+                "SCALP": {
+                  "n": 2,
+                  "pct": 1.0811
+                },
+                "THIGH": {
+                  "n": 14,
+                  "pct": 7.5676
+                }
+              },
+              "counts_sum": 185,
+              "denominator": 185,
+              "n_images": 185,
+              "pct_sum": 100.0
+            },
+            "non_biopsied": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 2,
+                  "pct": 5.7143
+                },
+                "ARM": {
+                  "n": 1,
+                  "pct": 2.8571
+                },
+                "BACK": {
+                  "n": 2,
+                  "pct": 5.7143
+                },
+                "CHEST": {
+                  "n": 6,
+                  "pct": 17.1429
+                },
+                "FACE": {
+                  "n": 6,
+                  "pct": 17.1429
+                },
+                "FOREARM": {
+                  "n": 12,
+                  "pct": 34.2857
+                },
+                "HAND": {
+                  "n": 4,
+                  "pct": 11.4286
+                },
+                "NECK": {
+                  "n": 1,
+                  "pct": 2.8571
+                },
+                "THIGH": {
+                  "n": 1,
+                  "pct": 2.8571
+                }
+              },
+              "counts_sum": 35,
+              "denominator": 35,
+              "n_images": 35,
+              "pct_sum": 100.0
+            }
+          },
+          "removed": {
+            "all": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 20,
+                  "pct": 2.439
+                },
+                "ARM": {
+                  "n": 82,
+                  "pct": 10.0
+                },
+                "BACK": {
+                  "n": 83,
+                  "pct": 10.122
+                },
+                "CHEST": {
+                  "n": 87,
+                  "pct": 10.6098
+                },
+                "EAR": {
+                  "n": 15,
+                  "pct": 1.8293
+                },
+                "FACE": {
+                  "n": 202,
+                  "pct": 24.6341
+                },
+                "FOOT": {
+                  "n": 2,
+                  "pct": 0.2439
+                },
+                "FOREARM": {
+                  "n": 200,
+                  "pct": 24.3902
+                },
+                "HAND": {
+                  "n": 54,
+                  "pct": 6.5854
+                },
+                "LIP": {
+                  "n": 3,
+                  "pct": 0.3659
+                },
+                "NECK": {
+                  "n": 20,
+                  "pct": 2.439
+                },
+                "NOSE": {
+                  "n": 17,
+                  "pct": 2.0732
+                },
+                "SCALP": {
+                  "n": 13,
+                  "pct": 1.5854
+                },
+                "THIGH": {
+                  "n": 22,
+                  "pct": 2.6829
+                }
+              },
+              "counts_sum": 820,
+              "denominator": 820,
+              "n_images": 820,
+              "pct_sum": 100.0001
+            },
+            "biopsied": {
+              "by_region": {},
+              "counts_sum": 0,
+              "denominator": 0,
+              "n_images": 0,
+              "pct_sum": 0
+            },
+            "non_biopsied": {
+              "by_region": {
+                "ABDOMEN": {
+                  "n": 20,
+                  "pct": 2.439
+                },
+                "ARM": {
+                  "n": 82,
+                  "pct": 10.0
+                },
+                "BACK": {
+                  "n": 83,
+                  "pct": 10.122
+                },
+                "CHEST": {
+                  "n": 87,
+                  "pct": 10.6098
+                },
+                "EAR": {
+                  "n": 15,
+                  "pct": 1.8293
+                },
+                "FACE": {
+                  "n": 202,
+                  "pct": 24.6341
+                },
+                "FOOT": {
+                  "n": 2,
+                  "pct": 0.2439
+                },
+                "FOREARM": {
+                  "n": 200,
+                  "pct": 24.3902
+                },
+                "HAND": {
+                  "n": 54,
+                  "pct": 6.5854
+                },
+                "LIP": {
+                  "n": 3,
+                  "pct": 0.3659
+                },
+                "NECK": {
+                  "n": 20,
+                  "pct": 2.439
+                },
+                "NOSE": {
+                  "n": 17,
+                  "pct": 2.0732
+                },
+                "SCALP": {
+                  "n": 13,
+                  "pct": 1.5854
+                },
+                "THIGH": {
+                  "n": 22,
+                  "pct": 2.6829
+                }
+              },
+              "counts_sum": 820,
+              "denominator": 820,
+              "n_images": 820,
+              "pct_sum": 100.0001
+            }
+          }
+        },
+        "split_note": "all / biopsied / non_biopsied image split; percentages use the split's denominator"
+      }
+    }
+  },
+  "tables_present": [
+    "diagnosis_mix",
+    "age_band",
+    "fitzpatrick",
+    "region",
+    "images_per_patient",
+    "image_size_per_patient",
+    "image_size_device"
+  ],
+  "task": "p0-fix1-t8",
+  "verification": {
+    "class_counts_match": true,
+    "counts_match": true,
+    "counts_mismatches": [],
+    "expected": {
+      "n_biopsied_images": 1342,
+      "n_biopsied_negative_patients": 140,
+      "n_biopsied_patients": 783,
+      "n_biopsied_positive_patients": 643,
+      "n_images": 2298,
+      "n_kept_negative_patients": 140,
+      "n_kept_positive_patients": 643,
+      "n_negative_kept_plus_removed": 730,
+      "n_negative_patients": 730,
+      "n_non_biopsied_images": 956,
+      "n_patients": 1373,
+      "n_positive_patients": 643,
+      "n_removed_negative_patients": 590
+    },
+    "expected_class_counts": {
+      "ACK": 730,
+      "BCC": 845,
+      "MEL": 52,
+      "NEV": 244,
+      "SCC": 192,
+      "SEK": 235
+    },
+    "kept_plus_removed_equals_730": true,
+    "observed": {
+      "n_biopsied_images": 1342,
+      "n_biopsied_negative_patients": 140,
+      "n_biopsied_patients": 783,
+      "n_biopsied_positive_patients": 643,
+      "n_images": 2298,
+      "n_kept_negative_patients": 140,
+      "n_kept_positive_patients": 643,
+      "n_negative_kept_plus_removed": 730,
+      "n_negative_patients": 730,
+      "n_non_biopsied_images": 956,
+      "n_patients": 1373,
+      "n_positive_patients": 643,
+      "n_removed_negative_patients": 590
+    },
+    "observed_class_counts": {
+      "ACK": 730,
+      "BCC": 845,
+      "MEL": 52,
+      "NEV": 244,
+      "SCC": 192,
+      "SEK": 235
+    },
+    "table_problems": []
+  },
+  "wall_cap_s": 360.0,
+  "wall_over_cap": false
+}

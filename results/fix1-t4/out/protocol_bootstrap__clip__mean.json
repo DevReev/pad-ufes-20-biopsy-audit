@@ -1,0 +1,117 @@
+{
+  "alpha": 0.05,
+  "backbone": "clip",
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "draw_spec": {
+    "auroc": "existing auroc (average ranks; sklearn.metrics.roc_auc_score)",
+    "ci": "np.percentile linear at 2.5 and 97.5",
+    "draw_order": "sequential d=1..n_draws",
+    "drop_rule": "per estimand: drop and count a draw if any AUROC it needs lacks a class in the resampled set; never substitute",
+    "estimand_defs": "delta_select=AUROC_A_full-AUROC_A_restricted; delta_images=AUROC_A_restricted-AUROC_B; delta_train=AUROC_B-AUROC_C",
+    "index_call": "rng.integers(0, n_patients_full, size=n_patients_full)",
+    "n_draws": 5000,
+    "partitions": [
+      "p0-split-01",
+      "p0-split-02",
+      "p0-split-03",
+      "p0-split-04",
+      "p0-split-05",
+      "p0-split-06",
+      "p0-split-07",
+      "p0-split-08",
+      "p0-split-09",
+      "p0-split-10"
+    ],
+    "patient_order": "canonical: patient_id strings sorted ascending; the restricted subset in the same relative order",
+    "per_draw_estimate": "mean over the 10 p0-split partitions",
+    "rng": "numpy.random.default_rng(20261220) (PCG64 default)",
+    "seed": 20261220,
+    "shared_index": "one index vector per draw applied to every partition and every estimand; multiplicity preserved"
+  },
+  "estimands": {
+    "delta_images": {
+      "ci": [
+        -0.010810290408707048,
+        0.018966529032620878
+      ],
+      "n_dropped": 0,
+      "n_used": 5000,
+      "per_partition_point": {
+        "p0-split-01": 0.0045323261497445255,
+        "p0-split-02": 0.0005998666962896415,
+        "p0-split-03": 0.004354587869362381,
+        "p0-split-04": 0.0032437236169738926,
+        "p0-split-05": 0.002921572983781373,
+        "p0-split-06": 0.0032992668295934724,
+        "p0-split-07": 0.001932903799155783,
+        "p0-split-08": 0.0033881359697844893,
+        "p0-split-09": 0.0024439013552544075,
+        "p0-split-10": 0.0032992668295934724
+      },
+      "point": 0.0030015552099533437
+    },
+    "delta_select": {
+      "ci": [
+        0.0904002050221729,
+        0.15537228132921088
+      ],
+      "n_dropped": 0,
+      "n_used": 5000,
+      "per_partition_point": {
+        "p0-split-01": 0.12501209776822808,
+        "p0-split-02": 0.11920288642097798,
+        "p0-split-03": 0.12315832402540694,
+        "p0-split-04": 0.12032075063988834,
+        "p0-split-05": 0.12094313896759623,
+        "p0-split-06": 0.11971479701618803,
+        "p0-split-07": 0.12112148594071936,
+        "p0-split-08": 0.12249621849634629,
+        "p0-split-09": 0.11709102695595819,
+        "p0-split-10": 0.1301172037872862
+      },
+      "point": 0.12191779300185956
+    },
+    "delta_train": {
+      "ci": [
+        -0.035586672939815385,
+        0.02239255049943355
+      ],
+      "n_dropped": 0,
+      "n_used": 5000,
+      "per_partition_point": {
+        "p0-split-01": -0.0049322372806043235,
+        "p0-split-02": -0.013852477227282667,
+        "p0-split-03": 0.0025105532103976147,
+        "p0-split-04": -0.015174405687624959,
+        "p0-split-05": -0.014652299489002374,
+        "p0-split-06": -0.007687180626527401,
+        "p0-split-07": 0.012363919129082523,
+        "p0-split-08": -0.005909797822706064,
+        "p0-split-09": -0.015929793379249046,
+        "p0-split-10": -0.007209508998000547
+      },
+      "point": -0.007047322817151725
+    }
+  },
+  "n_draws": 5000,
+  "n_patients_full": 1373,
+  "n_patients_restricted": 783,
+  "partition_salts": [
+    "p0-split-01",
+    "p0-split-02",
+    "p0-split-03",
+    "p0-split-04",
+    "p0-split-05",
+    "p0-split-06",
+    "p0-split-07",
+    "p0-split-08",
+    "p0-split-09",
+    "p0-split-10"
+  ],
+  "point_definition": "mean over the 10 p0-split partitions of the unresampled per-partition delta",
+  "pooling": "mean",
+  "seed": 20261220,
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "supersedes": "per-config nested/paired bootstrap is superseded; this file is the only protocol CI",
+  "task": "p0-fix1-t4"
+}

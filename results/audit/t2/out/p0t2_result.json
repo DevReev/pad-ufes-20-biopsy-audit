@@ -1,0 +1,185 @@
+{
+  "accelerator": "CPU",
+  "arm_counts": {
+    "A": {
+      "n_images": 2298,
+      "n_negative_patients": 730,
+      "n_patients": 1373,
+      "n_positive_patients": 643
+    },
+    "A_restricted": {
+      "n_images": 1478,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643
+    },
+    "B": {
+      "n_images": 1342,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643
+    },
+    "C": {
+      "n_images": 1342,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643
+    }
+  },
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "class_image_counts": {
+    "ACK": 730,
+    "BCC": 845,
+    "MEL": 52,
+    "NEV": 244,
+    "SCC": 192,
+    "SEK": 235
+  },
+  "cx11_counts_match": true,
+  "cx11_counts_mismatches": [],
+  "diagnostic_biopsed_image_counts": {
+    "ACK": {
+      "n_images": 730,
+      "n_images_biopsied_false": 552,
+      "n_images_biopsied_true": 178
+    },
+    "BCC": {
+      "n_images": 845,
+      "n_images_biopsied_false": 0,
+      "n_images_biopsied_true": 845
+    },
+    "MEL": {
+      "n_images": 52,
+      "n_images_biopsied_false": 0,
+      "n_images_biopsied_true": 52
+    },
+    "NEV": {
+      "n_images": 244,
+      "n_images_biopsied_false": 184,
+      "n_images_biopsied_true": 60
+    },
+    "SCC": {
+      "n_images": 192,
+      "n_images_biopsied_false": 0,
+      "n_images_biopsied_true": 192
+    },
+    "SEK": {
+      "n_images": 235,
+      "n_images_biopsied_false": 220,
+      "n_images_biopsied_true": 15
+    }
+  },
+  "diagnostic_biopsed_patient_counts": {
+    "ACK": {
+      "n_patients_with_any_biopsied_image_of_class": 134,
+      "n_patients_with_any_image_of_class": 525
+    },
+    "BCC": {
+      "n_patients_with_any_biopsied_image_of_class": 513,
+      "n_patients_with_any_image_of_class": 513
+    },
+    "MEL": {
+      "n_patients_with_any_biopsied_image_of_class": 36,
+      "n_patients_with_any_image_of_class": 36
+    },
+    "NEV": {
+      "n_patients_with_any_biopsied_image_of_class": 43,
+      "n_patients_with_any_image_of_class": 185
+    },
+    "SCC": {
+      "n_patients_with_any_biopsied_image_of_class": 133,
+      "n_patients_with_any_image_of_class": 133
+    },
+    "SEK": {
+      "n_patients_with_any_biopsied_image_of_class": 13,
+      "n_patients_with_any_image_of_class": 176
+    }
+  },
+  "elapsed_s": 0.5,
+  "finished_utc": "2026-12-20T12:30:19Z",
+  "image_label_rule": "label = 1 if diagnostic in {BCC, SCC, MEL} else 0",
+  "images_opened": 0,
+  "kernel_slug": "p0author/wed4-pn4-smoke",
+  "kernel_title": "wed4-pn4-smoke",
+  "kernel_version": 7,
+  "mapping_citation": {
+    "citations": [
+      {
+        "file": "scripts/sandbox/cx/cx10_b3_pooling.py",
+        "file_sha256": "fa549ab9763ca88aa31994e6a6f0ae0c851179ccb0d396c8ad56a9127f3932b1",
+        "line_range": "65-68",
+        "states": "EXPECTED_CLASS_COUNTS, MALIGNANT_CLASSES=(BCC,SCC,MEL), BENIGN_CLASSES=(ACK,NEV,SEK)"
+      },
+      {
+        "file": "scripts/sandbox/cx/cx10_b3_pooling.py",
+        "file_sha256": "fa549ab9763ca88aa31994e6a6f0ae0c851179ccb0d396c8ad56a9127f3932b1",
+        "line_range": "74-75",
+        "states": "REQUIRED_COLUMNS tuple (5 columns, including biopsed)"
+      },
+      {
+        "file": "scripts/sandbox/cx/cx10_b3_pooling.py",
+        "file_sha256": "fa549ab9763ca88aa31994e6a6f0ae0c851179ccb0d396c8ad56a9127f3932b1",
+        "line_range": "781",
+        "states": "image label = 1 if diagnostic in MALIGNANT_CLASSES else 0"
+      },
+      {
+        "file": "scripts/sandbox/cx/cx11_biopsy_arms.py",
+        "file_sha256": "7c695a595c7c50971967682ae91a70624bb7865a809da75ce4d82569d2d19687",
+        "line_range": "129-145",
+        "states": "stated arm sets EXPECTED_ALL and EXPECTED_BIOPSY (stop line)"
+      },
+      {
+        "file": "scripts/sandbox/cx/cx11_biopsy_arms.py",
+        "file_sha256": "7c695a595c7c50971967682ae91a70624bb7865a809da75ce4d82569d2d19687",
+        "line_range": "441",
+        "states": "patient rule: score = max image probability; label positive iff any included image is malignant {BCC,SCC,MEL}"
+      }
+    ],
+    "image_label_rule": "label = 1 if diagnostic in {BCC, SCC, MEL} else 0",
+    "negative_classes": [
+      "ACK",
+      "NEV",
+      "SEK"
+    ],
+    "patient_rule": "score = max image probability; label positive iff any included image is malignant {BCC,SCC,MEL}",
+    "positive_classes": [
+      "BCC",
+      "SCC",
+      "MEL"
+    ]
+  },
+  "metadata_bytes": 316209,
+  "metadata_bytes_expected": 316209,
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "metadata_sha256_expected": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "n_benign_images": 1209,
+  "n_biopsied_images": 1342,
+  "n_biopsied_patients": 783,
+  "n_images": 2298,
+  "n_label_disagreements_B_vs_A_restricted": 0,
+  "n_malignant_images": 1089,
+  "n_mixed_patients": 110,
+  "n_negative_patients": 730,
+  "n_patients": 1373,
+  "n_positive_patients": 643,
+  "negative_classes": [
+    "ACK",
+    "NEV",
+    "SEK"
+  ],
+  "patient_class_overlap_rule": "Counts may overlap across classes and do not sum to n_patients: a patient is counted in class c when the patient has at least one image of class c; the biopsied count requires at least one class-c image with biopsied true.",
+  "patient_rule": "score = max image probability; label positive iff any included image is malignant {BCC,SCC,MEL}",
+  "pixels_read": 0,
+  "platform": "kaggle_cpu",
+  "positive_classes": [
+    "BCC",
+    "SCC",
+    "MEL"
+  ],
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "started_utc": "2026-12-20T12:30:19Z",
+  "status": "OK",
+  "task": "p0-audit-t2",
+  "wall_cap_s": 72.0,
+  "wall_over_cap": false
+}

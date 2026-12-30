@@ -1,0 +1,1404 @@
+{
+  "all_cells_ok": true,
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "checks": {
+    "all_cells_ok": true,
+    "all_identities_ok": true,
+    "all_inner_grouped_no_cross": true,
+    "n_cells_12": true
+  },
+  "component_stats": {
+    "10": {
+      "all_duplicate_groups_same_fold": true,
+      "all_patients_one_fold": true,
+      "component_size_distribution": {
+        "1": 1272,
+        "2": 12,
+        "3": 1,
+        "67": 1,
+        "7": 1
+      },
+      "fold_rule": "connected components of the patient graph (patients sharing any duplicate group at the cell threshold are joined); component fold = int(sha256('p0-split-01|' + min patient_id in component by Unicode code point).hexdigest(), 16) % 5; every duplicate group and every patient stays in one fold",
+      "fold_sizes_biopsied_images": [
+        215,
+        308,
+        232,
+        366,
+        221
+      ],
+      "fold_sizes_biopsied_patients": [
+        133,
+        171,
+        135,
+        202,
+        142
+      ],
+      "fold_sizes_images": [
+        391,
+        495,
+        398,
+        606,
+        408
+      ],
+      "fold_sizes_negative_patients": [
+        133,
+        136,
+        133,
+        182,
+        146
+      ],
+      "fold_sizes_patients": [
+        241,
+        284,
+        251,
+        339,
+        258
+      ],
+      "fold_sizes_positive_patients": [
+        108,
+        148,
+        118,
+        157,
+        112
+      ],
+      "n_components": 1287,
+      "n_duplicate_groups_crossing_folds": 0,
+      "n_folds": 5,
+      "n_images_in_cross_fold_duplicate_groups": 0,
+      "n_multi_patient_components": 15,
+      "n_patients": 1373,
+      "n_patients_fold_changed_vs_sha_rule": 67,
+      "n_patients_in_multi_patient_components": 101,
+      "patients_crossing_outer_folds": 0,
+      "salt": "p0-split-01"
+    },
+    "8": {
+      "all_duplicate_groups_same_fold": true,
+      "all_patients_one_fold": true,
+      "component_size_distribution": {
+        "1": 1342,
+        "11": 1,
+        "2": 5,
+        "3": 1,
+        "7": 1
+      },
+      "fold_rule": "connected components of the patient graph (patients sharing any duplicate group at the cell threshold are joined); component fold = int(sha256('p0-split-01|' + min patient_id in component by Unicode code point).hexdigest(), 16) % 5; every duplicate group and every patient stays in one fold",
+      "fold_sizes_biopsied_images": [
+        233,
+        329,
+        242,
+        297,
+        241
+      ],
+      "fold_sizes_biopsied_patients": [
+        140,
+        178,
+        141,
+        175,
+        149
+      ],
+      "fold_sizes_images": [
+        422,
+        518,
+        428,
+        492,
+        438
+      ],
+      "fold_sizes_negative_patients": [
+        140,
+        140,
+        144,
+        154,
+        152
+      ],
+      "fold_sizes_patients": [
+        254,
+        294,
+        264,
+        291,
+        270
+      ],
+      "fold_sizes_positive_patients": [
+        114,
+        154,
+        120,
+        137,
+        118
+      ],
+      "n_components": 1350,
+      "n_duplicate_groups_crossing_folds": 0,
+      "n_folds": 5,
+      "n_images_in_cross_fold_duplicate_groups": 0,
+      "n_multi_patient_components": 8,
+      "n_patients": 1373,
+      "n_patients_fold_changed_vs_sha_rule": 19,
+      "n_patients_in_multi_patient_components": 31,
+      "patients_crossing_outer_folds": 0,
+      "salt": "p0-split-01"
+    }
+  },
+  "inner_grouped_cv_rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold.",
+  "items": "Item 2: group_aware duplicate sensitivity cells rerun with INNER CV folds also grouped by duplicate component",
+  "n_cells": 12,
+  "outer_group_aware_fold_rule": "connected components of the patient graph (patients sharing any duplicate group at the cell threshold are joined); component fold = int(sha256('p0-split-01|' + min patient_id in component by Unicode code point).hexdigest(), 16) % 5; every duplicate group and every patient stays in one fold",
+  "post_protocol_header": "POST-PROTOCOL ANALYSIS (added 2026-12-21 after external review; results seen; DEVIATIONS rows 7-8)",
+  "rows": [
+    {
+      "backbone": "clip",
+      "cell_id": "group_aware_innergrouped__clip__t8__max",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.0,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": 0.0,
+        "sensitivity_A": -0.0015552099533436836,
+        "specificity_A": 0.005479452054794498
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9177805236583652,
+        "A_restricted_auroc": 0.7942012886025327,
+        "B_auroc": 0.7961008664741169,
+        "C_auroc": 0.8054765607642747,
+        "delta_images": -0.0018995778715842349,
+        "delta_select": 0.12357923505583246,
+        "delta_train": -0.009375694290157721,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7776049766718507,
+        "specificity_A": 0.8972602739726028
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 0,
+      "new": {
+        "A_auroc": 0.9177805236583652,
+        "A_restricted_auroc": 0.7942012886025327,
+        "B_auroc": 0.7961008664741169,
+        "C_auroc": 0.8054765607642747,
+        "delta_images": -0.0018995778715842349,
+        "delta_select": 0.12357923505583246,
+        "delta_train": -0.009375694290157721,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8508,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 36,
+          "n_mixed_label_components_checked_total": 36,
+          "n_multi_patient_components_checked_total": 44,
+          "n_patients_inner_fold_changed_vs_ungrouped": 5998,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.776049766718507,
+        "specificity_A": 0.9027397260273973
+      },
+      "pooling": "max",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t8__max.json",
+          "sha256": "1d924c2f897f6aad0e72f6e5c80f822f9037712ff3ed09be566f3d6fdd5badc8"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t8__max.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t8__max.json",
+          "sha256": "39cc790bb7048fbded5252acefb886dad5f24d0cd75b93d2f7ad3d3c1927364e"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 8
+    },
+    {
+      "backbone": "clip",
+      "cell_id": "group_aware_innergrouped__clip__t8__mean",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.0,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": 0.0,
+        "sensitivity_A": 0.004665629860031051,
+        "specificity_A": -0.00273972602739736
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9070090969130147,
+        "A_restricted_auroc": 0.7821595201066429,
+        "B_auroc": 0.7778493668073763,
+        "C_auroc": 0.7853477005109977,
+        "delta_images": 0.00431015329926665,
+        "delta_select": 0.12484957680637176,
+        "delta_train": -0.007498333703621407,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7433903576982893,
+        "specificity_A": 0.9068493150684932
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 0,
+      "new": {
+        "A_auroc": 0.9070090969130147,
+        "A_restricted_auroc": 0.7821595201066429,
+        "B_auroc": 0.7778493668073763,
+        "C_auroc": 0.7853477005109977,
+        "delta_images": 0.00431015329926665,
+        "delta_select": 0.12484957680637176,
+        "delta_train": -0.007498333703621407,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8508,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 36,
+          "n_mixed_label_components_checked_total": 36,
+          "n_multi_patient_components_checked_total": 44,
+          "n_patients_inner_fold_changed_vs_ungrouped": 5998,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7480559875583204,
+        "specificity_A": 0.9041095890410958
+      },
+      "pooling": "mean",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t8__mean.json",
+          "sha256": "0ded85cb220bffccaaedbefe583c56b18ffc476007f47d0eae5e053427a52bb1"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t8__mean.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t8__mean.json",
+          "sha256": "8eec892faec9fdb85c399d8ad100251f23da67f35c00650c13a10ada5531f04d"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 8
+    },
+    {
+      "backbone": "convnext",
+      "cell_id": "group_aware_innergrouped__convnext__t8__max",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.0,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": 0.0,
+        "sensitivity_A": 0.007776049766718418,
+        "specificity_A": -0.004109589041095929
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9155584908072179,
+        "A_restricted_auroc": 0.7981670739835592,
+        "B_auroc": 0.7991779604532326,
+        "C_auroc": 0.8124527882692735,
+        "delta_images": -0.0010108864696734,
+        "delta_select": 0.11739141682365861,
+        "delta_train": -0.013274827816040835,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7729393468118196,
+        "specificity_A": 0.9
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 0,
+      "new": {
+        "A_auroc": 0.9155584908072179,
+        "A_restricted_auroc": 0.7981670739835592,
+        "B_auroc": 0.7991779604532326,
+        "C_auroc": 0.8124527882692735,
+        "delta_images": -0.0010108864696734,
+        "delta_select": 0.11739141682365861,
+        "delta_train": -0.013274827816040835,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8508,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 36,
+          "n_mixed_label_components_checked_total": 36,
+          "n_multi_patient_components_checked_total": 44,
+          "n_patients_inner_fold_changed_vs_ungrouped": 5998,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7807153965785381,
+        "specificity_A": 0.8958904109589041
+      },
+      "pooling": "max",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t8__max.json",
+          "sha256": "bd051ffa050e82df503cf57d3bdc749e3a84854cbe2b3555f15fc306e76d6d96"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t8__max.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t8__max.json",
+          "sha256": "227cf9a4bdcf9692a13c9e85ebb5bd57c3913bf7ce69e7cda2efac3ae3ceab8b"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 8
+    },
+    {
+      "backbone": "convnext",
+      "cell_id": "group_aware_innergrouped__convnext__t8__mean",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.0,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": 0.0,
+        "sensitivity_A": 0.015552099533437058,
+        "specificity_A": -0.005479452054794498
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9045825433008801,
+        "A_restricted_auroc": 0.7807376138635859,
+        "B_auroc": 0.7768051544101312,
+        "C_auroc": 0.7925572095089981,
+        "delta_images": 0.003932459453454662,
+        "delta_select": 0.1238449294372942,
+        "delta_train": -0.0157520550988669,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.6936236391912908,
+        "specificity_A": 0.9027397260273973
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 0,
+      "new": {
+        "A_auroc": 0.9045825433008801,
+        "A_restricted_auroc": 0.7807376138635859,
+        "B_auroc": 0.7768051544101312,
+        "C_auroc": 0.7925572095089981,
+        "delta_images": 0.003932459453454662,
+        "delta_select": 0.1238449294372942,
+        "delta_train": -0.0157520550988669,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8508,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 36,
+          "n_mixed_label_components_checked_total": 36,
+          "n_multi_patient_components_checked_total": 44,
+          "n_patients_inner_fold_changed_vs_ungrouped": 5998,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7091757387247278,
+        "specificity_A": 0.8972602739726028
+      },
+      "pooling": "mean",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t8__mean.json",
+          "sha256": "b2a694aceff7449cee0ba7747e3684ddfe1fe13576821c856da08cd1a75330e9"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t8__mean.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t8__mean.json",
+          "sha256": "c98cb9dcb3783081c8061a270d2597471c85054a122ee2cf6c706b6b91777ffd"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 8
+    },
+    {
+      "backbone": "dinov2ref",
+      "cell_id": "group_aware_innergrouped__dinov2ref__t8__max",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.01247500555432135,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": -0.01247500555432135,
+        "sensitivity_A": -0.007776049766718529,
+        "specificity_A": 0.00136986301369868
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9122350284411684,
+        "A_restricted_auroc": 0.8081981781826261,
+        "B_auroc": 0.8190735392135081,
+        "C_auroc": 0.8019217951566319,
+        "delta_images": -0.010875361030882047,
+        "delta_select": 0.10403685025854237,
+        "delta_train": 0.01715174405687625,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "sensitivity_A": 0.7200622083981337,
+        "specificity_A": 0.9041095890410958
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 2,
+      "new": {
+        "A_auroc": 0.9122350284411684,
+        "A_restricted_auroc": 0.8081981781826261,
+        "B_auroc": 0.8190735392135081,
+        "C_auroc": 0.8143968007109532,
+        "delta_images": -0.010875361030882047,
+        "delta_select": 0.10403685025854237,
+        "delta_train": 0.0046767385025549,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8508,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 36,
+          "n_mixed_label_components_checked_total": 36,
+          "n_multi_patient_components_checked_total": 44,
+          "n_patients_inner_fold_changed_vs_ungrouped": 5998,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.1
+        ],
+        "sensitivity_A": 0.7122861586314152,
+        "specificity_A": 0.9054794520547945
+      },
+      "pooling": "max",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t8__max.json",
+          "sha256": "a9a324ab550d2cec646031548e0d5f0d95b1c0d5de1fd894dbd0112ce4290c75"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t8__max.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t8__max.json",
+          "sha256": "5914badfa1efd4b312ad3123150f86d0e077886644c2f3bb2d44e6b27f423d51"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 8
+    },
+    {
+      "backbone": "dinov2ref",
+      "cell_id": "group_aware_innergrouped__dinov2ref__t8__mean",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": -0.004554543434792335,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": 0.004554543434792335,
+        "sensitivity_A": -0.013996889580093264,
+        "specificity_A": 0.002739726027397249
+      },
+      "fix1_t7": {
+        "A_auroc": 0.902560770361533,
+        "A_restricted_auroc": 0.7971006443012663,
+        "B_auroc": 0.8023661408575872,
+        "C_auroc": 0.8078538102643856,
+        "delta_images": -0.005265496556320914,
+        "delta_select": 0.10546012606026678,
+        "delta_train": -0.005487669406798457,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.6811819595645412,
+        "specificity_A": 0.9068493150684932
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 1,
+      "new": {
+        "A_auroc": 0.902560770361533,
+        "A_restricted_auroc": 0.7971006443012663,
+        "B_auroc": 0.8023661408575872,
+        "C_auroc": 0.8032992668295933,
+        "delta_images": -0.005265496556320914,
+        "delta_select": 0.10546012606026678,
+        "delta_train": -0.0009331259720061214,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8508,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 36,
+          "n_mixed_label_components_checked_total": 36,
+          "n_multi_patient_components_checked_total": 44,
+          "n_patients_inner_fold_changed_vs_ungrouped": 5998,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.1
+        ],
+        "sensitivity_A": 0.6671850699844479,
+        "specificity_A": 0.9095890410958904
+      },
+      "pooling": "mean",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t8__mean.json",
+          "sha256": "0f7a61a0f0a28aa79d3592ea1c7b7ac0c0ab57e59175e3dd40760323ca6f15b9"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t8__mean.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t8__mean.json",
+          "sha256": "98faad6a29beae11de973013a007a3a52aef53eaeb5e2a6e365eca769625386c"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 8
+    },
+    {
+      "backbone": "clip",
+      "cell_id": "group_aware_innergrouped__clip__t10__max",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.0,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": 0.0,
+        "sensitivity_A": -0.010886469673405896,
+        "specificity_A": 0.006849315068493178
+      },
+      "fix1_t7": {
+        "A_auroc": 0.917944566352074,
+        "A_restricted_auroc": 0.7947567207287269,
+        "B_auroc": 0.7967673850255499,
+        "C_auroc": 0.805620973117085,
+        "delta_images": -0.0020106642968229504,
+        "delta_select": 0.12318784562334706,
+        "delta_train": -0.008853588091535136,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7931570762052877,
+        "specificity_A": 0.8986301369863013
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 0,
+      "new": {
+        "A_auroc": 0.917944566352074,
+        "A_restricted_auroc": 0.7947567207287269,
+        "B_auroc": 0.7967673850255499,
+        "C_auroc": 0.805620973117085,
+        "delta_images": -0.0020106642968229504,
+        "delta_select": 0.12318784562334706,
+        "delta_train": -0.008853588091535136,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8120,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 63,
+          "n_mixed_label_components_checked_total": 44,
+          "n_multi_patient_components_checked_total": 84,
+          "n_patients_inner_fold_changed_vs_ungrouped": 6033,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7822706065318819,
+        "specificity_A": 0.9054794520547945
+      },
+      "pooling": "max",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t10__max.json",
+          "sha256": "eb65fec1cbf124a2e04d138d0324354a2a51e953a159ffcb46e6ccd537d2e6c6"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t10__max.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t10__max.json",
+          "sha256": "0c59771fd2e4550d1bbfc023d111b23d2f0f3e89bca44e07275ce12d92a54b90"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 10
+    },
+    {
+      "backbone": "clip",
+      "cell_id": "group_aware_innergrouped__clip__t10__mean",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.0,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": 0.0,
+        "sensitivity_A": -0.007776049766718529,
+        "specificity_A": -0.00136986301369868
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9066234900615693,
+        "A_restricted_auroc": 0.7812152854921129,
+        "B_auroc": 0.7779493445900911,
+        "C_auroc": 0.7868251499666741,
+        "delta_images": 0.0032659409020218133,
+        "delta_select": 0.12540820456945634,
+        "delta_train": -0.008875805376582946,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7387247278382582,
+        "specificity_A": 0.9068493150684932
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 0,
+      "new": {
+        "A_auroc": 0.9066234900615693,
+        "A_restricted_auroc": 0.7812152854921129,
+        "B_auroc": 0.7779493445900911,
+        "C_auroc": 0.7868251499666741,
+        "delta_images": 0.0032659409020218133,
+        "delta_select": 0.12540820456945634,
+        "delta_train": -0.008875805376582946,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8120,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 63,
+          "n_mixed_label_components_checked_total": 44,
+          "n_multi_patient_components_checked_total": 84,
+          "n_patients_inner_fold_changed_vs_ungrouped": 6033,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7309486780715396,
+        "specificity_A": 0.9054794520547945
+      },
+      "pooling": "mean",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t10__mean.json",
+          "sha256": "907d9db00c042aca6e9d64abc878fd7963d0cdb6a96e660fdc8535ee874c0544"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t10__mean.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__clip__t10__mean.json",
+          "sha256": "32c0406c54a47271805ae029b3cf2c859e210a7ec53fbd263a31cae272fa20ae"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 10
+    },
+    {
+      "backbone": "convnext",
+      "cell_id": "group_aware_innergrouped__convnext__t10__max",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": -0.00426724046102378,
+        "A_restricted_auroc": -0.00809820039991116,
+        "B_auroc": -0.007465007776049859,
+        "C_auroc": 0.0,
+        "delta_images": -0.0006331926238613006,
+        "delta_select": 0.0038309599388873794,
+        "delta_train": -0.007465007776049859,
+        "sensitivity_A": -0.009331259720062213,
+        "specificity_A": 0.004109589041095929
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9155563603826242,
+        "A_restricted_auroc": 0.7997889357920462,
+        "B_auroc": 0.8010997556098646,
+        "C_auroc": 0.8118973561430793,
+        "delta_images": -0.0013108198178183317,
+        "delta_select": 0.11576742459057798,
+        "delta_train": -0.010797600533214768,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7729393468118196,
+        "specificity_A": 0.8958904109589041
+      },
+      "lambda_A_changed_folds": 1,
+      "lambda_C_changed_folds": 0,
+      "new": {
+        "A_auroc": 0.9112891199216004,
+        "A_restricted_auroc": 0.7916907353921351,
+        "B_auroc": 0.7936347478338147,
+        "C_auroc": 0.8118973561430793,
+        "delta_images": -0.0019440124416796323,
+        "delta_select": 0.11959838452946536,
+        "delta_train": -0.018262608309264627,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8120,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 63,
+          "n_mixed_label_components_checked_total": 44,
+          "n_multi_patient_components_checked_total": 84,
+          "n_patients_inner_fold_changed_vs_ungrouped": 6033,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          1.0,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7636080870917574,
+        "specificity_A": 0.9
+      },
+      "pooling": "max",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t10__max.json",
+          "sha256": "83e6875f1583ae10d924c425303e3b99593b5965dc52a1e5c8250fb1af9e66c1"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t10__max.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t10__max.json",
+          "sha256": "1f8486e43d1348e03f039c0c683ebd96f09b7a664e2a9fc2105c8282ff7e0bb4"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 10
+    },
+    {
+      "backbone": "convnext",
+      "cell_id": "group_aware_innergrouped__convnext__t10__mean",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0028505081062656368,
+        "A_restricted_auroc": -8.88691401911279e-05,
+        "B_auroc": 3.3325927571548064e-05,
+        "C_auroc": 0.003999111308598091,
+        "delta_images": -0.00012219506776267597,
+        "delta_select": 0.0029393772464567647,
+        "delta_train": -0.003965785381026543,
+        "sensitivity_A": -0.013996889580093375,
+        "specificity_A": 0.002739726027397249
+      },
+      "fix1_t7": {
+        "A_auroc": 0.901220733292145,
+        "A_restricted_auroc": 0.7814041324150189,
+        "B_auroc": 0.7769384581204177,
+        "C_auroc": 0.7795600977560542,
+        "delta_images": 0.004465674294601207,
+        "delta_select": 0.11981660087712609,
+        "delta_train": -0.0026216396356364413,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          1.0,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          10.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7169517884914464,
+        "specificity_A": 0.8945205479452055
+      },
+      "lambda_A_changed_folds": 1,
+      "lambda_C_changed_folds": 2,
+      "new": {
+        "A_auroc": 0.9040712413984107,
+        "A_restricted_auroc": 0.7813152632748278,
+        "B_auroc": 0.7769717840479893,
+        "C_auroc": 0.7835592090646523,
+        "delta_images": 0.004343479226838531,
+        "delta_select": 0.12275597812358285,
+        "delta_train": -0.006587425016662984,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8120,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 63,
+          "n_mixed_label_components_checked_total": 44,
+          "n_multi_patient_components_checked_total": 84,
+          "n_patients_inner_fold_changed_vs_ungrouped": 6033,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          10.0,
+          1.0
+        ],
+        "sensitivity_A": 0.702954898911353,
+        "specificity_A": 0.8972602739726028
+      },
+      "pooling": "mean",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t10__mean.json",
+          "sha256": "ed41950331d4960d92a9ba8120454e3a261bdbf671169a54b3fddd5b275179cc"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t10__mean.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__convnext__t10__mean.json",
+          "sha256": "bf3fdfff42eb2f08bdffc881d89bc93fdbbc12fb810ebda44af7320a7d2cd4ca"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 10
+    },
+    {
+      "backbone": "dinov2ref",
+      "cell_id": "group_aware_innergrouped__dinov2ref__t10__max",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.02319484558986873,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": -0.02319484558986873,
+        "sensitivity_A": -0.004665629860031051,
+        "specificity_A": -0.00136986301369868
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9128017213830717,
+        "A_restricted_auroc": 0.8096089757831593,
+        "B_auroc": 0.8201066429682293,
+        "C_auroc": 0.7939346811819596,
+        "delta_images": -0.010497667185070059,
+        "delta_select": 0.10319274559991243,
+        "delta_train": 0.026171961786269682,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          0.1,
+          1.0
+        ],
+        "sensitivity_A": 0.7107309486780715,
+        "specificity_A": 0.9095890410958904
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 1,
+      "new": {
+        "A_auroc": 0.9128017213830717,
+        "A_restricted_auroc": 0.8096089757831593,
+        "B_auroc": 0.8201066429682293,
+        "C_auroc": 0.8171295267718284,
+        "delta_images": -0.010497667185070059,
+        "delta_select": 0.10319274559991243,
+        "delta_train": 0.002977116196400953,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8120,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 63,
+          "n_mixed_label_components_checked_total": 44,
+          "n_multi_patient_components_checked_total": 84,
+          "n_patients_inner_fold_changed_vs_ungrouped": 6033,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.7060653188180405,
+        "specificity_A": 0.9082191780821918
+      },
+      "pooling": "max",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t10__max.json",
+          "sha256": "af84d4553fd83cfdcd4dca1ea7ff2c68808f5cede8fa2adb6fca2a51409f350d"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t10__max.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t10__max.json",
+          "sha256": "4c43d6595681755150938620334ffd22f508ce562bb8353d6de8b7438899f09f"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 10
+    },
+    {
+      "backbone": "dinov2ref",
+      "cell_id": "group_aware_innergrouped__dinov2ref__t10__mean",
+      "checks": {
+        "fix1_delta_select_identity": true,
+        "new_delta_select_identity": true
+      },
+      "difference_new_minus_fix1": {
+        "A_auroc": 0.0,
+        "A_restricted_auroc": 0.0,
+        "B_auroc": 0.0,
+        "C_auroc": 0.029526771828482623,
+        "delta_images": 0.0,
+        "delta_select": 0.0,
+        "delta_train": -0.029526771828482623,
+        "sensitivity_A": 0.004665629860031051,
+        "specificity_A": -0.00136986301369868
+      },
+      "fix1_t7": {
+        "A_auroc": 0.9027652911225208,
+        "A_restricted_auroc": 0.7973894690068872,
+        "B_auroc": 0.8035880915352144,
+        "C_auroc": 0.7772383914685626,
+        "delta_images": -0.006198622528327147,
+        "delta_select": 0.10537582211563357,
+        "delta_train": 0.026349700066651827,
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          0.1,
+          1.0
+        ],
+        "sensitivity_A": 0.6687402799377916,
+        "specificity_A": 0.9054794520547945
+      },
+      "lambda_A_changed_folds": 0,
+      "lambda_C_changed_folds": 1,
+      "new": {
+        "A_auroc": 0.9027652911225208,
+        "A_restricted_auroc": 0.7973894690068872,
+        "B_auroc": 0.8035880915352144,
+        "C_auroc": 0.8067651632970452,
+        "delta_images": -0.006198622528327147,
+        "delta_select": 0.10537582211563357,
+        "delta_train": -0.0031770717618307964,
+        "inner_grouped_cv_summary": {
+          "n_calls": 10,
+          "n_components_checked_total": 8120,
+          "n_components_spanning_inner_folds_grouped": 0,
+          "n_components_split_by_ungrouped_assigner": 63,
+          "n_mixed_label_components_checked_total": 44,
+          "n_multi_patient_components_checked_total": 84,
+          "n_patients_inner_fold_changed_vs_ungrouped": 6033,
+          "rule": "Inner-CV folds grouped by duplicate component, keeping the engine's stratified inner assignment: connected components of the patient graph (patients sharing any duplicate group at threshold T are joined, the same components and the same component key = min patient_id in the component by Unicode code point as the fix1-t7 group-aware outer folds). For each outer fold's training patients, components with a single class are assigned whole to the inner fold with the fewest patients of that class so far, in ascending sha256('<inner_seed>:<component_key>') order (identical to rob_engine.assign_inner_folds when all components are singletons); mixed-class components are assigned whole, in the same hash order, to the inner fold with the fewest patients assigned so far (tie: lowest fold index). No duplicate component can span an inner fold."
+        },
+        "lambdas_A": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "lambdas_C": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sensitivity_A": 0.6734059097978227,
+        "specificity_A": 0.9041095890410958
+      },
+      "pooling": "mean",
+      "sources": {
+        "fix1_cell": {
+          "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t10__mean.json",
+          "sha256": "9a5cdd8b4c6b45f8ffcc944d88a725ad3e73eaab958a8eb7a9d3b31ab93ef087"
+        },
+        "new_vm_cell": {
+          "local_path": "runs/paper0/p0-fix5c/out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t10__mean.json",
+          "pulled_path": "out/dup_inner_grouped_cells/group_aware_innergrouped__dinov2ref__t10__mean.json",
+          "sha256": "677c5a630c922e01863dc73dad19aa38bf8ba54fc648678cbdc6f904f3301e86"
+        },
+        "new_vm_summary": {
+          "pulled_path": "out/dup_inner_grouped_vm.json",
+          "sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf"
+        }
+      },
+      "threshold": 10
+    }
+  ],
+  "settings": {
+    "backbones": [
+      "dinov2ref",
+      "clip",
+      "convnext"
+    ],
+    "poolings": [
+      "max",
+      "mean"
+    ],
+    "salt": "p0-split-01",
+    "thresholds": [
+      8,
+      10
+    ]
+  },
+  "sources": {
+    "features": {},
+    "fix1_t7_cells": {
+      "group_aware__clip__t10__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t10__max.json",
+        "sha256": "eb65fec1cbf124a2e04d138d0324354a2a51e953a159ffcb46e6ccd537d2e6c6"
+      },
+      "group_aware__clip__t10__mean": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t10__mean.json",
+        "sha256": "907d9db00c042aca6e9d64abc878fd7963d0cdb6a96e660fdc8535ee874c0544"
+      },
+      "group_aware__clip__t8__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t8__max.json",
+        "sha256": "1d924c2f897f6aad0e72f6e5c80f822f9037712ff3ed09be566f3d6fdd5badc8"
+      },
+      "group_aware__clip__t8__mean": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__clip__t8__mean.json",
+        "sha256": "0ded85cb220bffccaaedbefe583c56b18ffc476007f47d0eae5e053427a52bb1"
+      },
+      "group_aware__convnext__t10__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t10__max.json",
+        "sha256": "83e6875f1583ae10d924c425303e3b99593b5965dc52a1e5c8250fb1af9e66c1"
+      },
+      "group_aware__convnext__t10__mean": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t10__mean.json",
+        "sha256": "ed41950331d4960d92a9ba8120454e3a261bdbf671169a54b3fddd5b275179cc"
+      },
+      "group_aware__convnext__t8__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t8__max.json",
+        "sha256": "bd051ffa050e82df503cf57d3bdc749e3a84854cbe2b3555f15fc306e76d6d96"
+      },
+      "group_aware__convnext__t8__mean": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__convnext__t8__mean.json",
+        "sha256": "b2a694aceff7449cee0ba7747e3684ddfe1fe13576821c856da08cd1a75330e9"
+      },
+      "group_aware__dinov2ref__t10__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t10__max.json",
+        "sha256": "af84d4553fd83cfdcd4dca1ea7ff2c68808f5cede8fa2adb6fca2a51409f350d"
+      },
+      "group_aware__dinov2ref__t10__mean": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t10__mean.json",
+        "sha256": "9a5cdd8b4c6b45f8ffcc944d88a725ad3e73eaab958a8eb7a9d3b31ab93ef087"
+      },
+      "group_aware__dinov2ref__t8__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t8__max.json",
+        "sha256": "a9a324ab550d2cec646031548e0d5f0d95b1c0d5de1fd894dbd0112ce4290c75"
+      },
+      "group_aware__dinov2ref__t8__mean": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/group_aware__dinov2ref__t8__mean.json",
+        "sha256": "0f7a61a0f0a28aa79d3592ea1c7b7ac0c0ab57e59175e3dd40760323ca6f15b9"
+      }
+    },
+    "fix1_t7_dup_summary": {
+      "local_path": "runs/paper0/fix1-t7/out/dup_summary.json",
+      "sha256": "8a06fd78559c6246b226caf8536484f9f05f8b8ed880db9ec2dde3429d864285"
+    },
+    "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+    "vm_collapse_audit_sha256": "cea25aba1bc7b308e64e9f76d5bdbc0d1320b8ace60f8cefa50e6e4bae9c712c",
+    "vm_dup_summary_sha256": "8d0cebc735b0e0569c96cdde792dc47bc71dc8a420ed7ae2ef675c5c62cb9bdf",
+    "vm_subgroups_sha256": "03bf1b24640d2a80967f8b8acbbe00657881f8316f3038a35ace3ac44b5fe442",
+    "vm_summary_sha256": "1145f2a35a573bd5131e7a62282e7750bb7d68394e7ced69380f70bfb854fca8",
+    "vm_t8_groups_sha256": "1675d24bd1115cb5e67abfcc3209bcb6d12d088bb0b7ee6cfb5143e4fca3e519"
+  },
+  "status": "OK",
+  "task": "p0-fix5c"
+}

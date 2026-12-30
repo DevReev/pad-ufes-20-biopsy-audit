@@ -1,0 +1,1467 @@
+{
+  "banner": "Paper 0, frozen protocol v1.0; pre-specified analysis",
+  "checked_utc": "2026-12-20T19:08:29Z",
+  "finalize": {
+    "final_manifest_sha256": "e4bc024883c165b6e265a889bc7e09d0b387786c18b5a61df45655aab7c580f5",
+    "finalize_record_sha256": "77ca675cbd2232b3e8e47bd138730b66924b62fc1e3ab7a3c4955e24ba2c4732",
+    "kernel_slug": "bx-step0",
+    "kernel_version": 14,
+    "manifest_found": true,
+    "n_configs_finalized": 22,
+    "n_protocol_bootstrap_files": 2,
+    "n_score_files_verified": 22,
+    "pulled_manifest_sha256": "e701dfea2894299a38e3679e57b11abccec1f0f830790f13342048d69cbe162e"
+  },
+  "finalize_record_aggregate_only": true,
+  "kernel_slug": "bx-step0",
+  "kernel_version": 14,
+  "ok": true,
+  "problems": [],
+  "pulled_root": "runs/paper0/fix1-t6/pulled",
+  "reference": {
+    "banner": "Paper 0, frozen protocol v1.0; pre-specified analysis",
+    "checked_utc": "2026-12-20T19:08:29Z",
+    "differences": [],
+    "freeze_now": {
+      "all_recorded_match": true,
+      "freeze_path": "paper0/FREEZE.txt",
+      "freeze_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+      "n_recorded_hashes": 1,
+      "ok": true,
+      "protocol_path": "paper0/PROTOCOL.md",
+      "protocol_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa"
+    },
+    "max_abs_diff": 0.0,
+    "missing_reference_files": [],
+    "n_configs": 22,
+    "n_ok": 22,
+    "note": "same features and point metrics as the rob-t5 dinov2 grid; the threshold-percentile change does not move AUROC",
+    "ok": true,
+    "per_config": [
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8892051385841199,
+            "ok": true,
+            "reference": 0.8892051385841199
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7797489446789603,
+            "ok": true,
+            "reference": 0.7797489446789603
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7900244390135525,
+            "ok": true,
+            "reference": 0.7900244390135525
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7832370584314596,
+            "ok": true,
+            "reference": 0.7832370584314596
+          }
+        },
+        "config_id": "dinov2cx11__b3-fold__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__b3-fold__max.json",
+        "reference_sha256": "a187a0a0bdea40c9c4e40dbd83a92679a6bca03be9a7b1825c8f37b53a0fdc8b",
+        "salt": "b3-fold"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8771788917531265,
+            "ok": true,
+            "reference": 0.8771788917531265
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.763074872250611,
+            "ok": true,
+            "reference": 0.763074872250611
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7654076871806266,
+            "ok": true,
+            "reference": 0.7654076871806266
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7701955121084204,
+            "ok": true,
+            "reference": 0.7701955121084204
+          }
+        },
+        "config_id": "dinov2cx11__b3-fold__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__b3-fold__mean.json",
+        "reference_sha256": "0080a0f1d727a9c5f9bcff9a57661d59ffcb3474c90369b713d2421236070735",
+        "salt": "b3-fold"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8897377447325252,
+            "ok": true,
+            "reference": 0.8897377447325252
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7774716729615642,
+            "ok": true,
+            "reference": 0.7774716729615642
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.785580982003999,
+            "ok": true,
+            "reference": 0.785580982003999
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7707287269495668,
+            "ok": true,
+            "reference": 0.7707287269495668
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-01__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-01__max.json",
+        "reference_sha256": "4828058e397080fd244f8ac65469c2cb8c78f4b85c704ef34cc1431e35cc099d",
+        "salt": "p0-split-01"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8766611985768764,
+            "ok": true,
+            "reference": 0.8766611985768764
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7587425016662964,
+            "ok": true,
+            "reference": 0.7587425016662964
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7604421239724505,
+            "ok": true,
+            "reference": 0.7604421239724505
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7455009997778271,
+            "ok": true,
+            "reference": 0.7455009997778271
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-01__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-01__mean.json",
+        "reference_sha256": "9a7b7ae9a512f295c07cbd2d8094d7fbbb2654991032ddc723e3973b766ed267",
+        "salt": "p0-split-01"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8854705042715012,
+            "ok": true,
+            "reference": 0.8854705042715012
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7778938013774717,
+            "ok": true,
+            "reference": 0.7778938013774717
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7855143301488559,
+            "ok": true,
+            "reference": 0.7855143301488559
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7858253721395245,
+            "ok": true,
+            "reference": 0.7858253721395245
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-02__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-02__max.json",
+        "reference_sha256": "5e2d78e2de52226b4ec388aac35dcd63df7f637e766db0c190bc9dc86e495009",
+        "salt": "p0-split-02"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8727305652016448,
+            "ok": true,
+            "reference": 0.8727305652016448
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7592201732948234,
+            "ok": true,
+            "reference": 0.7592201732948234
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7610086647411686,
+            "ok": true,
+            "reference": 0.7610086647411686
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7572539435680958,
+            "ok": true,
+            "reference": 0.7572539435680958
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-02__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-02__mean.json",
+        "reference_sha256": "8bc35a19c7bd3a135b27a716e1229d59130b09c2ffaf9c3669e075b1961480a5",
+        "salt": "p0-split-02"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8879694923198194,
+            "ok": true,
+            "reference": 0.8879694923198194
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7805487669406799,
+            "ok": true,
+            "reference": 0.7805487669406799
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.78950233281493,
+            "ok": true,
+            "reference": 0.78950233281493
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.787980448789158,
+            "ok": true,
+            "reference": 0.787980448789158
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-03__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-03__max.json",
+        "reference_sha256": "ca14cb985e838d33d4edd8af4cccb1df8e0c717844df8fb0c3387298401bf127",
+        "salt": "p0-split-03"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8775708898783527,
+            "ok": true,
+            "reference": 0.8775708898783527
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7694512330593202,
+            "ok": true,
+            "reference": 0.7694512330593202
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7666740724283493,
+            "ok": true,
+            "reference": 0.7666740724283493
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7621528549211287,
+            "ok": true,
+            "reference": 0.7621528549211287
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-03__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-03__mean.json",
+        "reference_sha256": "50a82bfddccd20bc09a7a39419619b7a54cf0f0bc3c0802762c3faa37b6216bf",
+        "salt": "p0-split-03"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8931016851658534,
+            "ok": true,
+            "reference": 0.8931016851658534
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7870695401021995,
+            "ok": true,
+            "reference": 0.7870695401021995
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7954010219951122,
+            "ok": true,
+            "reference": 0.7954010219951122
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7993779160186626,
+            "ok": true,
+            "reference": 0.7993779160186626
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-04__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-04__max.json",
+        "reference_sha256": "444d3a0c572dc561c32994649a53ae72dac8a1e678a8070d25f7e39dd418f096",
+        "salt": "p0-split-04"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8806237883210124,
+            "ok": true,
+            "reference": 0.8806237883210124
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7713174850033325,
+            "ok": true,
+            "reference": 0.7713174850033325
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7707509442346145,
+            "ok": true,
+            "reference": 0.7707509442346145
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7745056654076872,
+            "ok": true,
+            "reference": 0.7745056654076872
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-04__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-04__mean.json",
+        "reference_sha256": "34e3e62b653e485b43afa18628219f007e646f37b705c1835770977ece30c2f9",
+        "salt": "p0-split-04"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8931549457806942,
+            "ok": true,
+            "reference": 0.8931549457806942
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.788258164852255,
+            "ok": true,
+            "reference": 0.788258164852255
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7985447678293713,
+            "ok": true,
+            "reference": 0.7985447678293713
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7952232837147301,
+            "ok": true,
+            "reference": 0.7952232837147301
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-05__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-05__max.json",
+        "reference_sha256": "1ab02e6fb0c89ae51d4d70f8f9c75317e7532df5b1ac2d36ff89bee1b0286b84",
+        "salt": "p0-split-05"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8816762180702614,
+            "ok": true,
+            "reference": 0.8816762180702614
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7746500777604977,
+            "ok": true,
+            "reference": 0.7746500777604977
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.77671628526994,
+            "ok": true,
+            "reference": 0.77671628526994
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7743168184847813,
+            "ok": true,
+            "reference": 0.7743168184847813
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-05__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-05__mean.json",
+        "reference_sha256": "c48e950e21bfdaac0fcf9a470d085d964dd3833e5cc64cd296872d6ca61514f6",
+        "salt": "p0-split-05"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8934212488548969,
+            "ok": true,
+            "reference": 0.8934212488548969
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7858142634970007,
+            "ok": true,
+            "reference": 0.7858142634970007
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7938680293268163,
+            "ok": true,
+            "reference": 0.7938680293268163
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7940457676071982,
+            "ok": true,
+            "reference": 0.7940457676071982
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-06__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-06__max.json",
+        "reference_sha256": "511779a6369694d50b03f2f0332a7ec8812a0d93fa60c13065bbeeace2d400f3",
+        "salt": "p0-split-06"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8805534843094228,
+            "ok": true,
+            "reference": 0.8805534843094228
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7720728726949567,
+            "ok": true,
+            "reference": 0.7720728726949567
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7720173294823373,
+            "ok": true,
+            "reference": 0.7720173294823373
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7811708509220174,
+            "ok": true,
+            "reference": 0.7811708509220174
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-06__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-06__mean.json",
+        "reference_sha256": "50ad2e629960d008acf17460b224565eaf0191d093b5f318ac56f12197e92d33",
+        "salt": "p0-split-06"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.890690044525874,
+            "ok": true,
+            "reference": 0.890690044525874
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7817596089757832,
+            "ok": true,
+            "reference": 0.7817596089757832
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7897689402355033,
+            "ok": true,
+            "reference": 0.7897689402355033
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7919684514552321,
+            "ok": true,
+            "reference": 0.7919684514552321
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-07__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-07__max.json",
+        "reference_sha256": "252d5b227be8243bdc60a28156b7edd2aa144e7f0d2db7979e4893d385a850fa",
+        "salt": "p0-split-07"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8791410128038518,
+            "ok": true,
+            "reference": 0.8791410128038518
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7662408353699177,
+            "ok": true,
+            "reference": 0.7662408353699177
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.766407465007776,
+            "ok": true,
+            "reference": 0.766407465007776
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7614863363696956,
+            "ok": true,
+            "reference": 0.7614863363696956
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-07__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-07__mean.json",
+        "reference_sha256": "a6762dff4267a20bdb32f03a3f87b3aaeb4f0edaac9460dbd1d8816c7c765145",
+        "salt": "p0-split-07"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8928758601589298,
+            "ok": true,
+            "reference": 0.8928758601589298
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7910131081981782,
+            "ok": true,
+            "reference": 0.7910131081981782
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7987336147522772,
+            "ok": true,
+            "reference": 0.7987336147522772
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7799489002443901,
+            "ok": true,
+            "reference": 0.7799489002443901
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-08__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-08__max.json",
+        "reference_sha256": "b590c23693ef3cbb339538b2a44c58ba1ab4eaa9fe9dc31aed42ac22c7b7c981",
+        "salt": "p0-split-08"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.880574788555359,
+            "ok": true,
+            "reference": 0.880574788555359
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.774705620973117,
+            "ok": true,
+            "reference": 0.774705620973117
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7761053099311264,
+            "ok": true,
+            "reference": 0.7761053099311264
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7635747611641857,
+            "ok": true,
+            "reference": 0.7635747611641857
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-08__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-08__mean.json",
+        "reference_sha256": "61912dd251e46c2ea88b42ef787fdfbaa9f1b9b07cc0f93ca2136ff28494ac8c",
+        "salt": "p0-split-08"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8890496175887854,
+            "ok": true,
+            "reference": 0.8890496175887854
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7776494112419463,
+            "ok": true,
+            "reference": 0.7776494112419463
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7872361697400578,
+            "ok": true,
+            "reference": 0.7872361697400578
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7826816263052654,
+            "ok": true,
+            "reference": 0.7826816263052654
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-09__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-09__max.json",
+        "reference_sha256": "06d5afbcf3b4a007508af29e0397116c807d3f0d1e7fb37b9306630271087693",
+        "salt": "p0-split-09"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8771085877415369,
+            "ok": true,
+            "reference": 0.8771085877415369
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7623417018440347,
+            "ok": true,
+            "reference": 0.7623417018440347
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7627082870473229,
+            "ok": true,
+            "reference": 0.7627082870473229
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7656742946011998,
+            "ok": true,
+            "reference": 0.7656742946011998
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-09__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-09__mean.json",
+        "reference_sha256": "3638cf1a42dee22255dabb00b2a1911c61b0557e14b633f3df9020e041eddae3",
+        "salt": "p0-split-09"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8905579582010696,
+            "ok": true,
+            "reference": 0.8905579582010696
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7804487891579648,
+            "ok": true,
+            "reference": 0.7804487891579648
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7897467229504554,
+            "ok": true,
+            "reference": 0.7897467229504554
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7748167073983558,
+            "ok": true,
+            "reference": 0.7748167073983558
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-10__max",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "max",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-10__max.json",
+        "reference_sha256": "866e0f59a8682d1f4466a1ca62f0a4709e618be0a83b3d83000b621e14bd633a",
+        "salt": "p0-split-10"
+      },
+      {
+        "abs_diff": {},
+        "auroc": {
+          "A": {
+            "abs_diff": 0.0,
+            "observed": 0.8785082766995462,
+            "ok": true,
+            "reference": 0.8785082766995462
+          },
+          "A_restricted": {
+            "abs_diff": 0.0,
+            "observed": 0.7648855809820041,
+            "ok": true,
+            "reference": 0.7648855809820041
+          },
+          "B": {
+            "abs_diff": 0.0,
+            "observed": 0.7659409020217729,
+            "ok": true,
+            "reference": 0.7659409020217729
+          },
+          "C": {
+            "abs_diff": 0.0,
+            "observed": 0.7545323261497445,
+            "ok": true,
+            "reference": 0.7545323261497445
+          }
+        },
+        "config_id": "dinov2cx11__p0-split-10__mean",
+        "max_abs_diff": 0.0,
+        "ok": true,
+        "pooling": "mean",
+        "reference_file": "runs/paper0/rob-t5/out/dinov2__p0-split-10__mean.json",
+        "reference_sha256": "b22264100455c035781a4e6cd80767cb4c0ff8eb030097ba3a6cbd867174f11e",
+        "salt": "p0-split-10"
+      }
+    ],
+    "protocol_sha256_now": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+    "reference_backbone": "dinov2",
+    "reference_dir": "runs/paper0/rob-t5/out",
+    "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+    "task": "p0-fix1-t6",
+    "tier_x": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+    "tolerance": 1e-06
+  },
+  "reference_check_sha256": "046138b6679dc011947a1c35f940eb055e0e0a1a7b0ea431de1c316a42bcf427",
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "task": "p0-fix1-t6",
+  "tier_x": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "verify": {
+    "checks": {
+      "all_22_configs_ok": true,
+      "all_22_score_files_ok": true,
+      "allowlist_ok": true,
+      "events_aggregate_only": true,
+      "events_bytes_matches_manifest": true,
+      "events_n_lines": 224,
+      "events_present": true,
+      "events_sha_matches_manifest": true,
+      "manifest_aggregate_only": true,
+      "manifest_all_complete": true,
+      "manifest_backbone": true,
+      "manifest_banner_stamp": true,
+      "manifest_entries_count": true,
+      "manifest_failed_empty": true,
+      "manifest_n_configs": true,
+      "manifest_no_deadline_miss": true,
+      "manifest_present": true,
+      "manifest_sha256": "e701dfea2894299a38e3679e57b11abccec1f0f830790f13342048d69cbe162e",
+      "manifest_supplementary": true,
+      "manifest_task": true,
+      "manifest_unique": true,
+      "manifest_wall_not_over_cap": true,
+      "mechanism_identity_ok": true,
+      "no_extra_json": true,
+      "no_extra_score_files": true,
+      "protocol_bootstrap_ok": true,
+      "supplementary_tags_ok": true
+    },
+    "expected_config_ids": [
+      "dinov2cx11__b3-fold__max",
+      "dinov2cx11__b3-fold__mean",
+      "dinov2cx11__p0-split-01__max",
+      "dinov2cx11__p0-split-01__mean",
+      "dinov2cx11__p0-split-02__max",
+      "dinov2cx11__p0-split-02__mean",
+      "dinov2cx11__p0-split-03__max",
+      "dinov2cx11__p0-split-03__mean",
+      "dinov2cx11__p0-split-04__max",
+      "dinov2cx11__p0-split-04__mean",
+      "dinov2cx11__p0-split-05__max",
+      "dinov2cx11__p0-split-05__mean",
+      "dinov2cx11__p0-split-06__max",
+      "dinov2cx11__p0-split-06__mean",
+      "dinov2cx11__p0-split-07__max",
+      "dinov2cx11__p0-split-07__mean",
+      "dinov2cx11__p0-split-08__max",
+      "dinov2cx11__p0-split-08__mean",
+      "dinov2cx11__p0-split-09__max",
+      "dinov2cx11__p0-split-09__mean",
+      "dinov2cx11__p0-split-10__max",
+      "dinov2cx11__p0-split-10__mean"
+    ],
+    "files": {
+      "bx-step0.log": {
+        "bytes": 817,
+        "manifest_sha256": null,
+        "note": "log or manifest (no manifest sha reference)",
+        "sha256": "87653b4fd00ddacacdaa16e461705a356d8f6d2e1d8a3531011d0c7ce92aebe6",
+        "sha_matches_manifest": null
+      },
+      "out/dinov2cx11__b3-fold__max.json": {
+        "bytes": 28471,
+        "manifest_sha256": "84590b111340a664749cd1b66f28a37f9300524e122ccc8f0e88027c597d4a30",
+        "mechanism_identity_residual": 5.551115123125783e-17,
+        "sha256": "84590b111340a664749cd1b66f28a37f9300524e122ccc8f0e88027c597d4a30",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__b3-fold__mean.json": {
+        "bytes": 28483,
+        "manifest_sha256": "e3f381cd24d3a7ab55933e3d94bbcc37f1a8d2775932521b453c7946c0c00eb7",
+        "mechanism_identity_residual": 8.326672684688674e-17,
+        "sha256": "e3f381cd24d3a7ab55933e3d94bbcc37f1a8d2775932521b453c7946c0c00eb7",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-01__max.json": {
+        "bytes": 28405,
+        "manifest_sha256": "792fb327e0caf0c0fcb517dedd47aaa5b3919df631c56380e4e8f9941583c9a3",
+        "mechanism_identity_residual": 5.551115123125783e-17,
+        "sha256": "792fb327e0caf0c0fcb517dedd47aaa5b3919df631c56380e4e8f9941583c9a3",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-01__mean.json": {
+        "bytes": 28390,
+        "manifest_sha256": "896bb72acdea5cb8d567c61779e780090c43d8ed595ba7841d931f540c2aa295",
+        "mechanism_identity_residual": 2.7755575615628914e-17,
+        "sha256": "896bb72acdea5cb8d567c61779e780090c43d8ed595ba7841d931f540c2aa295",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-02__max.json": {
+        "bytes": 28397,
+        "manifest_sha256": "b512186d5fcaf8cda8339d4f103b460f485bb9cdb0b505f3e269813dbe9c793f",
+        "mechanism_identity_residual": 2.3592239273284576e-16,
+        "sha256": "b512186d5fcaf8cda8339d4f103b460f485bb9cdb0b505f3e269813dbe9c793f",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-02__mean.json": {
+        "bytes": 28413,
+        "manifest_sha256": "06bf8fde92285462de3d1fa4e1988dcb1169569da81ca35e675bca12133d0a25",
+        "mechanism_identity_residual": 1.1102230246251565e-16,
+        "sha256": "06bf8fde92285462de3d1fa4e1988dcb1169569da81ca35e675bca12133d0a25",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-03__max.json": {
+        "bytes": 28389,
+        "manifest_sha256": "8b772ed3c424d51b1c71e8792e79166fac979b3d8e9c7a7fe043b1497c5a25fe",
+        "mechanism_identity_residual": 1.249000902703301e-16,
+        "sha256": "8b772ed3c424d51b1c71e8792e79166fac979b3d8e9c7a7fe043b1497c5a25fe",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-03__mean.json": {
+        "bytes": 28387,
+        "manifest_sha256": "1daecd1a8e28e30e5fc46c14a9d7cb0d18f1bfb9f06ff09cdfaf78e603448b8f",
+        "mechanism_identity_residual": 5.551115123125783e-17,
+        "sha256": "1daecd1a8e28e30e5fc46c14a9d7cb0d18f1bfb9f06ff09cdfaf78e603448b8f",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-04__max.json": {
+        "bytes": 28386,
+        "manifest_sha256": "f36c0ec1ebf05d59eec1c074831061604b297c255d1df368f9aaea7a7e646ac8",
+        "mechanism_identity_residual": 6.938893903907228e-17,
+        "sha256": "f36c0ec1ebf05d59eec1c074831061604b297c255d1df368f9aaea7a7e646ac8",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-04__mean.json": {
+        "bytes": 28401,
+        "manifest_sha256": "03644e89ad5a3d8c3ed8fc3015269e6c35ad6900cdba85809cbd1fa24ae3d5d8",
+        "mechanism_identity_residual": 8.326672684688674e-17,
+        "sha256": "03644e89ad5a3d8c3ed8fc3015269e6c35ad6900cdba85809cbd1fa24ae3d5d8",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-05__max.json": {
+        "bytes": 28402,
+        "manifest_sha256": "a2847314f43f712c37b4cfa1b052a06d081e3eb3bbb039e45ad0fd6d4a8e4887",
+        "mechanism_identity_residual": 8.326672684688674e-17,
+        "sha256": "a2847314f43f712c37b4cfa1b052a06d081e3eb3bbb039e45ad0fd6d4a8e4887",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-05__mean.json": {
+        "bytes": 28406,
+        "manifest_sha256": "0b7efa5a517a49d3778623765b5608d06f50ad9ff61f5591aab68f82547dbe21",
+        "mechanism_identity_residual": 2.7755575615628914e-17,
+        "sha256": "0b7efa5a517a49d3778623765b5608d06f50ad9ff61f5591aab68f82547dbe21",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-06__max.json": {
+        "bytes": 28345,
+        "manifest_sha256": "5743ee87d742558c743d56c99e78512727fd5ebb8b977a15cce996516f8d2bc5",
+        "mechanism_identity_residual": 1.5265566588595902e-16,
+        "sha256": "5743ee87d742558c743d56c99e78512727fd5ebb8b977a15cce996516f8d2bc5",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-06__mean.json": {
+        "bytes": 28373,
+        "manifest_sha256": "374f69f45ae7016889a668745af13d15c710c22717daadd82e836b63e8db274c",
+        "mechanism_identity_residual": 1.942890293094024e-16,
+        "sha256": "374f69f45ae7016889a668745af13d15c710c22717daadd82e836b63e8db274c",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-07__max.json": {
+        "bytes": 28392,
+        "manifest_sha256": "2afaec6afd740570c01c83bceb34ebb32ba488af6e9716eae5374a4fa1e8afe7",
+        "mechanism_identity_residual": 4.163336342344337e-17,
+        "sha256": "2afaec6afd740570c01c83bceb34ebb32ba488af6e9716eae5374a4fa1e8afe7",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-07__mean.json": {
+        "bytes": 28397,
+        "manifest_sha256": "a0218c2158de0be62ba174eb828cf58fcfb9b765d8a17e108f1d804fdb24e82f",
+        "mechanism_identity_residual": 4.163336342344337e-17,
+        "sha256": "a0218c2158de0be62ba174eb828cf58fcfb9b765d8a17e108f1d804fdb24e82f",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-08__max.json": {
+        "bytes": 28400,
+        "manifest_sha256": "79dfb6869efe458560bb784d24823973749c15542dc5492443d150df36aded43",
+        "mechanism_identity_residual": 2.220446049250313e-16,
+        "sha256": "79dfb6869efe458560bb784d24823973749c15542dc5492443d150df36aded43",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-08__mean.json": {
+        "bytes": 28401,
+        "manifest_sha256": "90c8942be7bd42bb27ec06ab01b5cc095302f4db19a79a28889fdb96ec803db7",
+        "mechanism_identity_residual": 1.249000902703301e-16,
+        "sha256": "90c8942be7bd42bb27ec06ab01b5cc095302f4db19a79a28889fdb96ec803db7",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-09__max.json": {
+        "bytes": 28390,
+        "manifest_sha256": "755280c5f10b83a8dfc03a85fa240679700c34a684c06dd8ec208b7a8881f1be",
+        "mechanism_identity_residual": 9.71445146547012e-17,
+        "sha256": "755280c5f10b83a8dfc03a85fa240679700c34a684c06dd8ec208b7a8881f1be",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-09__mean.json": {
+        "bytes": 28403,
+        "manifest_sha256": "a4185b426190abab5dd10f3b4bc6cb0d9771f5e45b1f3a8991e5e0ddd2da29cc",
+        "mechanism_identity_residual": 6.938893903907228e-17,
+        "sha256": "a4185b426190abab5dd10f3b4bc6cb0d9771f5e45b1f3a8991e5e0ddd2da29cc",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-10__max.json": {
+        "bytes": 28403,
+        "manifest_sha256": "73bd5a955b74f9559c86622500a4106dd1137284b1f1b9237924d357f54e589c",
+        "mechanism_identity_residual": 1.249000902703301e-16,
+        "sha256": "73bd5a955b74f9559c86622500a4106dd1137284b1f1b9237924d357f54e589c",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/dinov2cx11__p0-split-10__mean.json": {
+        "bytes": 28401,
+        "manifest_sha256": "bdfb5ccb2df97566525da69b1221c92ee46bf8470add323a2b330c91ca6a01b6",
+        "mechanism_identity_residual": 9.71445146547012e-17,
+        "sha256": "bdfb5ccb2df97566525da69b1221c92ee46bf8470add323a2b330c91ca6a01b6",
+        "sha_matches_manifest": true,
+        "status": "OK"
+      },
+      "out/events.jsonl": {
+        "bytes": 76065,
+        "manifest_sha256": "b270475630f4a16b2246bbfb0ace1b152424c2a84e7ec0b00b8621a85549d576",
+        "sha256": "b270475630f4a16b2246bbfb0ace1b152424c2a84e7ec0b00b8621a85549d576",
+        "sha_matches_manifest": true
+      },
+      "out/manifest.json": {
+        "bytes": 24537,
+        "manifest_sha256": null,
+        "note": "log or manifest (no manifest sha reference)",
+        "sha256": "e701dfea2894299a38e3679e57b11abccec1f0f830790f13342048d69cbe162e",
+        "sha_matches_manifest": null
+      },
+      "out/protocol_bootstrap__dinov2cx11__max.json": {
+        "bytes": 4110,
+        "n_draws": 5000,
+        "n_dropped": {
+          "delta_images": 0,
+          "delta_select": 0,
+          "delta_train": 0
+        },
+        "n_used": {
+          "delta_images": 5000,
+          "delta_select": 5000,
+          "delta_train": 5000
+        },
+        "pooling": "max",
+        "seed": 20261220,
+        "sha256": "b8feabf6c3a1acefadf2c3058d3deb21c5a013a94dc840eca9b84fdac8fdfc18"
+      },
+      "out/protocol_bootstrap__dinov2cx11__mean.json": {
+        "bytes": 4110,
+        "n_draws": 5000,
+        "n_dropped": {
+          "delta_images": 0,
+          "delta_select": 0,
+          "delta_train": 0
+        },
+        "n_used": {
+          "delta_images": 5000,
+          "delta_select": 5000,
+          "delta_train": 5000
+        },
+        "pooling": "mean",
+        "seed": 20261220,
+        "sha256": "285ee913f14e9ff526f809b0333fbd7024cc0eaa10da12e4a6529b5d46509594"
+      },
+      "out/scores/dinov2cx11__b3-fold__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49068,
+        "manifest_sha256": "babc226c2916909a5059606f4e6874493fa00b3f70b98359953872d49486ad86",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "babc226c2916909a5059606f4e6874493fa00b3f70b98359953872d49486ad86",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__b3-fold__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 48949,
+        "manifest_sha256": "5db5ee83211e179004dfdf3261161a87dc9988f6fd651a392161eecba27a77e2",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "5db5ee83211e179004dfdf3261161a87dc9988f6fd651a392161eecba27a77e2",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-01__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49416,
+        "manifest_sha256": "0af1013b4d16f274505c613fafa480b5621e54e8170cae9cb66b5cc83779947c",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "0af1013b4d16f274505c613fafa480b5621e54e8170cae9cb66b5cc83779947c",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-01__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49396,
+        "manifest_sha256": "086a1d5f64cbb6f5fee7afbc7eb3a3a59fdaf2023cd937ec31d7388d6127ca0a",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "086a1d5f64cbb6f5fee7afbc7eb3a3a59fdaf2023cd937ec31d7388d6127ca0a",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-02__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49312,
+        "manifest_sha256": "479f055b42ec19251647860a4eee9ae653bff58f88eaf9a9026822dd6aab5466",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "479f055b42ec19251647860a4eee9ae653bff58f88eaf9a9026822dd6aab5466",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-02__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49313,
+        "manifest_sha256": "f24d621ccd37db8c1d5ad6e6c16a371e5b030b3f24ac24bb22c70b9cc88ae488",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "f24d621ccd37db8c1d5ad6e6c16a371e5b030b3f24ac24bb22c70b9cc88ae488",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-03__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49360,
+        "manifest_sha256": "7e8f5b2b37158dcfbfe417a2baf91a2830bf7035e5d7161a966dff6f1ec4c07a",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "7e8f5b2b37158dcfbfe417a2baf91a2830bf7035e5d7161a966dff6f1ec4c07a",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-03__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49427,
+        "manifest_sha256": "3a3d98b8b7c0b7e351e10241a1f3a2e9f0d1ee754a5e865b0280d8f4b1e807e2",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "3a3d98b8b7c0b7e351e10241a1f3a2e9f0d1ee754a5e865b0280d8f4b1e807e2",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-04__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49455,
+        "manifest_sha256": "d6c8028732237ac355146d67ec3da2a46629ed5f2bfb368799f0726d3d1c2b0d",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "d6c8028732237ac355146d67ec3da2a46629ed5f2bfb368799f0726d3d1c2b0d",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-04__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49431,
+        "manifest_sha256": "69208bf57b02646d5ef00c5a6f69b9960c277a99c1e115fb693d8b7f922a20d4",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "69208bf57b02646d5ef00c5a6f69b9960c277a99c1e115fb693d8b7f922a20d4",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-05__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49471,
+        "manifest_sha256": "74c97ddc9d3d0c7921a4ec4e1f98cfcf63816bd2b94b1e22919e5c7471f69f19",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "74c97ddc9d3d0c7921a4ec4e1f98cfcf63816bd2b94b1e22919e5c7471f69f19",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-05__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49468,
+        "manifest_sha256": "3bf1a697f67a530ce9eba84d04907f6e95e5b6b8b58afe6e889803ad36abaaae",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "3bf1a697f67a530ce9eba84d04907f6e95e5b6b8b58afe6e889803ad36abaaae",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-06__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49559,
+        "manifest_sha256": "c6fe257551ca2651d4278c2c7d06b5e9102e363b6f970ee4c2b84aadf9df5fe2",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "c6fe257551ca2651d4278c2c7d06b5e9102e363b6f970ee4c2b84aadf9df5fe2",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-06__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49533,
+        "manifest_sha256": "71b54f8ca4b5e1776de32d9b2ebcfcf869c64bdf18ab4008cbffa02ec1973f30",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "71b54f8ca4b5e1776de32d9b2ebcfcf869c64bdf18ab4008cbffa02ec1973f30",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-07__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49459,
+        "manifest_sha256": "4aee41011c287033f0128eb1750d11c4121470c5e6d4372a475398ebdb729292",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "4aee41011c287033f0128eb1750d11c4121470c5e6d4372a475398ebdb729292",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-07__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49410,
+        "manifest_sha256": "ffde34a652bc5829169fa48013ed7a6d1a495538d1111db3f4a26e82835ccd8b",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "ffde34a652bc5829169fa48013ed7a6d1a495538d1111db3f4a26e82835ccd8b",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-08__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49436,
+        "manifest_sha256": "efea9e643c6fd67a1e6f76fe59d381a4fd79f0be0bd8808806cf71e13bc8c4eb",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "efea9e643c6fd67a1e6f76fe59d381a4fd79f0be0bd8808806cf71e13bc8c4eb",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-08__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49461,
+        "manifest_sha256": "20c873fe8ecbe8ad3a15907b7285d1b7bb2e01694c76591a75fd8c3dcb73aa25",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "20c873fe8ecbe8ad3a15907b7285d1b7bb2e01694c76591a75fd8c3dcb73aa25",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-09__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49496,
+        "manifest_sha256": "e6aa45a86061c9336792c8be8c28c9ce8728734ed090dbe6f515896a73c0c965",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "e6aa45a86061c9336792c8be8c28c9ce8728734ed090dbe6f515896a73c0c965",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-09__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49428,
+        "manifest_sha256": "264712e921e30379d943e7d2d3800d5d876efbc0077f249f0f58aacf6665af47",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "264712e921e30379d943e7d2d3800d5d876efbc0077f249f0f58aacf6665af47",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-10__max.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49462,
+        "manifest_sha256": "16f48d2b401786045835129fe374bfd321d7b43897ec295f4476e27f5e382e15",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "16f48d2b401786045835129fe374bfd321d7b43897ec295f4476e27f5e382e15",
+        "sha_matches_manifest": true
+      },
+      "out/scores/dinov2cx11__p0-split-10__mean.csv.gz": {
+        "arm_counts": {
+          "A": 1373,
+          "A_restricted": 783,
+          "B": 783,
+          "C": 783
+        },
+        "bytes": 49357,
+        "manifest_sha256": "25bc057f03a3e64b65716f4e53d406d718a806f4e19b592bf751738bdc8de90d",
+        "n_rows": 3722,
+        "ok": true,
+        "row_count_ok": true,
+        "sha256": "25bc057f03a3e64b65716f4e53d406d718a806f4e19b592bf751738bdc8de90d",
+        "sha_matches_manifest": true
+      }
+    },
+    "n_expected_configs": 22,
+    "ok": true,
+    "problems": [],
+    "pulled_root": "runs/paper0/fix1-t6/pulled"
+  }
+}

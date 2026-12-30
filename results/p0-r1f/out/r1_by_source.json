@@ -1,0 +1,2520 @@
+{
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "bootstrap": {
+    "alpha": 0.05,
+    "average": "mean over draws (S, S-img), then mean over the 10 partitions",
+    "ci": "np.percentile linear at 2.5 and 97.5 over valid draws for that hospital",
+    "draw": "5,000 whole-cohort patient draws: rng.integers(0, n, n) per draw over sorted patient_ids, multiplicity preserved; same draws for every hospital, cell, arm, partition and draw",
+    "n_boot": 5000,
+    "rng": "numpy.random.default_rng(20261220) (PCG64 default)",
+    "seed": 20261220,
+    "skip_rule": "a draw is skipped for a hospital if it has no positive or no retained negative weight in that hospital"
+  },
+  "checks": {
+    "input_pins": {
+      "cohort.csv": {
+        "bytes": 7165893,
+        "sha256": "ff577f8279df4bff17337f2897a91d604d868de584c5a8b60f0eb24459fb20b7"
+      },
+      "r1_scores.npz": {
+        "bytes": 21258880,
+        "sha256": "31a38728412fa43f609b2340c6fc1412f25293dd0f8f9d62d6aac2d413dc8a49"
+      }
+    },
+    "pooled_equals_pair_weighted": {
+      "cells": {
+        "clip__max": {
+          "A": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "C": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 2.220446049250313e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "S": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "Simg": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          }
+        },
+        "clip__mean": {
+          "A": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "C": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "S": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "Simg": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 2.220446049250313e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          }
+        },
+        "convnext__max": {
+          "A": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "C": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "S": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "Simg": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          }
+        },
+        "convnext__mean": {
+          "A": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 2.220446049250313e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "C": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "S": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "Simg": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 2.220446049250313e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          }
+        },
+        "dinov2__max": {
+          "A": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "C": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "S": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "Simg": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 2.220446049250313e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          }
+        },
+        "dinov2__mean": {
+          "A": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "C": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 0.0,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "S": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 1.1102230246251565e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          },
+          "Simg": {
+            "max_abs_diff_all": 0.0,
+            "max_abs_diff_retained": 2.220446049250313e-16,
+            "pass_1e-12": true,
+            "tolerance": 1e-12
+          }
+        }
+      },
+      "max_abs_diff_all": 0.0,
+      "max_abs_diff_retained": 2.220446049250313e-16,
+      "pass": true,
+      "tolerance": 1e-12
+    },
+    "primary_minor1": {
+      "comparison": {
+        "Hospital Cl\u00ednic de Barcelona": {
+          "gap_A": {
+            "ci_hi": 0.15746181614153895,
+            "ci_lo": 0.03127908114239742,
+            "expected_4dp": "+0.0918",
+            "formatted_4dp": "+0.0918",
+            "match": true,
+            "point": 0.091811617587737
+          },
+          "gap_C": {
+            "ci_hi": 0.14446661419022944,
+            "ci_lo": 0.012772894417090295,
+            "expected_4dp": "+0.0782",
+            "formatted_4dp": "+0.0782",
+            "match": true,
+            "point": 0.07815167406212183
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.0066589232114741825,
+            "ci_lo": -0.05301546523294262,
+            "expected_4dp": "-0.0230",
+            "formatted_4dp": "-0.0230",
+            "match": true,
+            "point": -0.022978674196584503
+          }
+        },
+        "Memorial Sloan Kettering": {
+          "gap_A": {
+            "ci_hi": 0.020365434812488273,
+            "ci_lo": -0.008037328162100146,
+            "expected_4dp": "+0.0060",
+            "formatted_4dp": "+0.0060",
+            "match": true,
+            "point": 0.00602688817601621
+          },
+          "gap_C": {
+            "ci_hi": 0.010521070735642905,
+            "ci_lo": -0.019741038892580016,
+            "expected_4dp": "-0.0045",
+            "formatted_4dp": "-0.0045",
+            "match": true,
+            "point": -0.004535389578147786
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.016915760631131798,
+            "ci_lo": -0.004295039148788124,
+            "expected_4dp": "+0.0058",
+            "formatted_4dp": "+0.0058",
+            "match": true,
+            "point": 0.005842578105890839
+          }
+        },
+        "Sydney Melanoma Diagnostic Centre": {
+          "gap_A": {
+            "ci_hi": 0.20301430559251185,
+            "ci_lo": 0.09328582525027337,
+            "expected_4dp": "+0.1475",
+            "formatted_4dp": "+0.1475",
+            "match": true,
+            "point": 0.14748935093275187
+          },
+          "gap_C": {
+            "ci_hi": 0.022571645794749667,
+            "ci_lo": -0.08224302431343428,
+            "expected_4dp": "-0.0302",
+            "formatted_4dp": "-0.0302",
+            "match": true,
+            "point": -0.030178153468918445
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.20171465284379136,
+            "ci_lo": 0.09993984504245289,
+            "expected_4dp": "+0.1495",
+            "formatted_4dp": "+0.1495",
+            "match": true,
+            "point": 0.14950097083961478
+          }
+        },
+        "University of Queensland Diamantina Institute": {
+          "gap_A": {
+            "ci_hi": 0.12809261864106733,
+            "ci_lo": 0.013212964443837493,
+            "expected_4dp": "+0.0699",
+            "formatted_4dp": "+0.0699",
+            "match": true,
+            "point": 0.06990694582917914
+          },
+          "gap_C": {
+            "ci_hi": 0.174590045462112,
+            "ci_lo": 0.039478072126520616,
+            "expected_4dp": "+0.1039",
+            "formatted_4dp": "+0.1039",
+            "match": true,
+            "point": 0.1038578708319486
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.019445319913144916,
+            "ci_lo": -0.06806774195150231,
+            "expected_4dp": "-0.0221",
+            "formatted_4dp": "-0.0221",
+            "match": true,
+            "point": -0.0221401351501051
+          }
+        },
+        "ViDIR/Medical University of Vienna": {
+          "gap_A": {
+            "ci_hi": 0.16759230352083548,
+            "ci_lo": -0.008973059113571213,
+            "expected_4dp": "+0.0743",
+            "formatted_4dp": "+0.0743",
+            "match": true,
+            "point": 0.0742693861464184
+          },
+          "gap_C": {
+            "ci_hi": 0.13255868001187032,
+            "ci_lo": -0.052490359421280476,
+            "expected_4dp": "+0.0381",
+            "formatted_4dp": "+0.0381",
+            "match": true,
+            "point": 0.03805547344565967
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.07823665638528142,
+            "ci_lo": -0.014675880816469065,
+            "expected_4dp": "+0.0309",
+            "formatted_4dp": "+0.0309",
+            "match": true,
+            "point": 0.030873485072420936
+          }
+        }
+      },
+      "pass": true,
+      "precision_decimals": 4
+    }
+  },
+  "counts": {
+    "by_hospital": {
+      "Hospital Cl\u00ednic de Barcelona": {
+        "positive": 134,
+        "removed_negative": 172,
+        "retained_negative": 50,
+        "total": 356
+      },
+      "Memorial Sloan Kettering": {
+        "positive": 148,
+        "removed_negative": 102,
+        "retained_negative": 257,
+        "total": 507
+      },
+      "Sydney Melanoma Diagnostic Centre": {
+        "positive": 98,
+        "removed_negative": 272,
+        "retained_negative": 71,
+        "total": 441
+      },
+      "University of Queensland Diamantina Institute": {
+        "positive": 9,
+        "removed_negative": 227,
+        "retained_negative": 68,
+        "total": 304
+      },
+      "ViDIR/Medical University of Vienna": {
+        "positive": 34,
+        "removed_negative": 368,
+        "retained_negative": 30,
+        "total": 432
+      }
+    },
+    "n_images": 32231,
+    "n_patients": 2040,
+    "n_positive_patients": 423,
+    "n_removed_negatives": 1141,
+    "n_retained_negatives": 476,
+    "total_pairs_full": 132681,
+    "total_pairs_retained": 53326
+  },
+  "created_utc": "2026-12-30T00:57:48Z",
+  "description": "ISIC 2020 gaps within each hospital; post-result descriptive analysis (DEVIATIONS row 18); no fitting; existing label-free scores only",
+  "elapsed_s": 193.838,
+  "header": "REPLICATION ON ISIC 2020 (PROTOCOL-R1, locked 2026-12-29 before scoring; not registered)",
+  "inputs": {
+    "cohort.csv": {
+      "bytes": 7165893,
+      "sha256": "ff577f8279df4bff17337f2897a91d604d868de584c5a8b60f0eb24459fb20b7"
+    },
+    "r1_scores.npz": {
+      "bytes": 21258880,
+      "sha256": "31a38728412fa43f609b2340c6fc1412f25293dd0f8f9d62d6aac2d413dc8a49"
+    }
+  },
+  "primary_cell": "dinov2__max",
+  "sources": {
+    "Hospital Cl\u00ednic de Barcelona": {
+      "bootstrap": {
+        "n_boot": 5000,
+        "n_skipped": 0,
+        "n_used": 5000,
+        "skip_rule": "draw skipped for this hospital when it has no positive or no retained negative patient weight in the whole-cohort resample"
+      },
+      "cells": {
+        "clip__max": {
+          "auc_all_A": {
+            "ci_hi": 0.6999338759312032,
+            "ci_lo": 0.5878299216745522,
+            "point": 0.6440164044641656
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6306455502919579,
+            "ci_lo": 0.5223166337733718,
+            "point": 0.5771043431491193
+          },
+          "auc_all_S": {
+            "ci_hi": 0.711075875902161,
+            "ci_lo": 0.6082097263670131,
+            "point": 0.6602914481645825
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.6333269060209025,
+            "ci_lo": 0.5360940852217589,
+            "point": 0.5851653892698669
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6978733295612036,
+            "ci_lo": 0.5202084561153831,
+            "point": 0.6083731343283583
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.6385472431967703,
+            "ci_lo": 0.4728031859390771,
+            "point": 0.5549701492537313
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6947834338280768,
+            "ci_lo": 0.5325336521229664,
+            "point": 0.6129746268656716
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6385225370962024,
+            "ci_lo": 0.49444638441235084,
+            "point": 0.5662791044776119
+          },
+          "gap_A": {
+            "ci_hi": 0.10090630310810907,
+            "ci_lo": -0.030320381534472623,
+            "point": 0.03564327013580741
+          },
+          "gap_C": {
+            "ci_hi": 0.08159052830610843,
+            "ci_lo": -0.038531714827252685,
+            "point": 0.022134193895387917
+          },
+          "gap_S": {
+            "ci_hi": 0.10580543894522183,
+            "ci_lo": -0.0119009142706969,
+            "point": 0.047316821298910856
+          },
+          "gap_Simg": {
+            "ci_hi": 0.0715549811296737,
+            "ci_lo": -0.03462883030092985,
+            "point": 0.018886284792254942
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.028818239886071628,
+            "ci_lo": -0.035215427225260484,
+            "point": -0.0032479091031328844
+          }
+        },
+        "clip__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.6876812398984242,
+            "ci_lo": 0.5767806589783595,
+            "point": 0.6316391017883555
+          },
+          "auc_all_C": {
+            "ci_hi": 0.5508293466092062,
+            "ci_lo": 0.4321519434062065,
+            "point": 0.48964300121016535
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7095045593233176,
+            "ci_lo": 0.5993700606558507,
+            "point": 0.6540281699610059
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.570196083027339,
+            "ci_lo": 0.4583205455744006,
+            "point": 0.5144241629689392
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.7613527044189499,
+            "ci_lo": 0.5941042993988439,
+            "point": 0.6795522388059702
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7006628881294197,
+            "ci_lo": 0.5404410229917611,
+            "point": 0.6227164179104477
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7850080441787699,
+            "ci_lo": 0.6300158423520924,
+            "point": 0.709155223880597
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7278107203371657,
+            "ci_lo": 0.5706259502818326,
+            "point": 0.6508402985074626
+          },
+          "gap_A": {
+            "ci_hi": 0.013793267671072319,
+            "ci_lo": -0.11055975824001438,
+            "point": -0.04791313701761465
+          },
+          "gap_C": {
+            "ci_hi": -0.07522074058617395,
+            "ci_lo": -0.19207954112905432,
+            "point": -0.13307341670028236
+          },
+          "gap_S": {
+            "ci_hi": 0.0022315973062118142,
+            "ci_lo": -0.11122707629872758,
+            "point": -0.05512705391959123
+          },
+          "gap_Simg": {
+            "ci_hi": -0.07826753922291564,
+            "ci_lo": -0.19619142713585025,
+            "point": -0.13641613553852358
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.028506554749565278,
+            "ci_lo": -0.036064070312479005,
+            "point": -0.003342718838240999
+          }
+        },
+        "convnext__max": {
+          "auc_all_A": {
+            "ci_hi": 0.7411770191520438,
+            "ci_lo": 0.6344458672469825,
+            "point": 0.6893976065617857
+          },
+          "auc_all_C": {
+            "ci_hi": 0.659456874335205,
+            "ci_lo": 0.5581372667913834,
+            "point": 0.6094863520236655
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7364194586002715,
+            "ci_lo": 0.6296396915447047,
+            "point": 0.683025077316122
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.6591344988195346,
+            "ci_lo": 0.5602998552493808,
+            "point": 0.6098258706467662
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6787499473757569,
+            "ci_lo": 0.4999143960807347,
+            "point": 0.5901343283582089
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.6282140897006263,
+            "ci_lo": 0.4664357346935518,
+            "point": 0.5467611940298508
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6856181663869103,
+            "ci_lo": 0.5125954674115017,
+            "point": 0.5974089552238806
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.622999193218954,
+            "ci_lo": 0.46839459725101307,
+            "point": 0.5439761194029851
+          },
+          "gap_A": {
+            "ci_hi": 0.16675426339167257,
+            "ci_lo": 0.03355981216594749,
+            "point": 0.09926327820357674
+          },
+          "gap_C": {
+            "ci_hi": 0.12166456887579055,
+            "ci_lo": 0.004081183055365825,
+            "point": 0.06272515799381471
+          },
+          "gap_S": {
+            "ci_hi": 0.14923135270608634,
+            "ci_lo": 0.023238688232784466,
+            "point": 0.08561612209224151
+          },
+          "gap_Simg": {
+            "ci_hi": 0.12220565578734037,
+            "ci_lo": 0.00905359032181495,
+            "point": 0.06584975124378109
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.03629885434291487,
+            "ci_lo": -0.03135702920284351,
+            "point": 0.0031245932499663898
+          }
+        },
+        "convnext__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.7215726033633122,
+            "ci_lo": 0.614257702241616,
+            "point": 0.6679844023127605
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6053196343267406,
+            "ci_lo": 0.48543213641506044,
+            "point": 0.5456064273228453
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7117702243149712,
+            "ci_lo": 0.5966602694255293,
+            "point": 0.6550510958719913
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.5877182373361443,
+            "ci_lo": 0.473338598769697,
+            "point": 0.529860830980234
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.7572442106979779,
+            "ci_lo": 0.5888607107816457,
+            "point": 0.6735820895522389
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7288946166323866,
+            "ci_lo": 0.5677544278127916,
+            "point": 0.6493582089552239
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7735742803749209,
+            "ci_lo": 0.6174193118079838,
+            "point": 0.6980223880597016
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7067682855557713,
+            "ci_lo": 0.5458709284701239,
+            "point": 0.6275925373134328
+          },
+          "gap_A": {
+            "ci_hi": 0.06000677910261448,
+            "ci_lo": -0.07076869996240338,
+            "point": -0.005597687239478288
+          },
+          "gap_C": {
+            "ci_hi": -0.04664330570277753,
+            "ci_lo": -0.16157983320371994,
+            "point": -0.10375178163237866
+          },
+          "gap_S": {
+            "ci_hi": 0.015128036817388236,
+            "ci_lo": -0.09977631444664073,
+            "point": -0.0429712921877101
+          },
+          "gap_Simg": {
+            "ci_hi": -0.03913304897013454,
+            "ci_lo": -0.15805022365513738,
+            "point": -0.09773170633319887
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.030878083605605934,
+            "ci_lo": -0.019869466498441544,
+            "point": 0.006020075299179806
+          }
+        },
+        "dinov2__max": {
+          "auc_all_A": {
+            "ci_hi": 0.7034354878904472,
+            "ci_lo": 0.5883583978137752,
+            "point": 0.6466922146026624
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6869129682124876,
+            "ci_lo": 0.581631824872565,
+            "point": 0.6341367486889875
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7063267782563618,
+            "ci_lo": 0.5990913645107199,
+            "point": 0.6538432835820897
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.6769833110102655,
+            "ci_lo": 0.5650999760267156,
+            "point": 0.6212461341938955
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6414119707082879,
+            "ci_lo": 0.4680131837851065,
+            "point": 0.5548805970149253
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.642028316885965,
+            "ci_lo": 0.47127909789022854,
+            "point": 0.5559850746268656
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6628729113773405,
+            "ci_lo": 0.4956883004833752,
+            "point": 0.5785776119402987
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6478470620052502,
+            "ci_lo": 0.4846869095797233,
+            "point": 0.5660731343283582
+          },
+          "gap_A": {
+            "ci_hi": 0.15746181614153895,
+            "ci_lo": 0.03127908114239742,
+            "point": 0.091811617587737
+          },
+          "gap_C": {
+            "ci_hi": 0.14446661419022944,
+            "ci_lo": 0.012772894417090295,
+            "point": 0.07815167406212183
+          },
+          "gap_S": {
+            "ci_hi": 0.13744711128931056,
+            "ci_lo": 0.01669249706472811,
+            "point": 0.07526567164179104
+          },
+          "gap_Simg": {
+            "ci_hi": 0.11495406286328802,
+            "ci_lo": -0.001830376363525071,
+            "point": 0.05517299986553716
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.0066589232114741825,
+            "ci_lo": -0.05301546523294262,
+            "point": -0.022978674196584503
+          }
+        },
+        "dinov2__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.6838005898524248,
+            "ci_lo": 0.5675681818529728,
+            "point": 0.6270337501680785
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7045680379599215,
+            "ci_lo": 0.5934296520163468,
+            "point": 0.6489478284254404
+          },
+          "auc_all_S": {
+            "ci_hi": 0.6906849639187755,
+            "ci_lo": 0.5742942364052599,
+            "point": 0.6326842140648111
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.6354214768211653,
+            "ci_lo": 0.5192238347748116,
+            "point": 0.5774250369772758
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.711012161381335,
+            "ci_lo": 0.5511024157433057,
+            "point": 0.6326567164179104
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7764211576193589,
+            "ci_lo": 0.6185813373477734,
+            "point": 0.6998805970149252
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7532411774238713,
+            "ci_lo": 0.5943276129626304,
+            "point": 0.6762910447761193
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7392145435062218,
+            "ci_lo": 0.5740471772314287,
+            "point": 0.657134328358209
+          },
+          "gap_A": {
+            "ci_hi": 0.05430878606466085,
+            "ci_lo": -0.06499698683926218,
+            "point": -0.005622966249831917
+          },
+          "gap_C": {
+            "ci_hi": 0.009739479541548085,
+            "ci_lo": -0.11094439493536153,
+            "point": -0.05093276858948501
+          },
+          "gap_S": {
+            "ci_hi": 0.015268363675201986,
+            "ci_lo": -0.10142891988133358,
+            "point": -0.04360683071130832
+          },
+          "gap_Simg": {
+            "ci_hi": -0.017641018837354527,
+            "ci_lo": -0.14183689593970422,
+            "point": -0.07970929138093316
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.001532701478581328,
+            "ci_lo": -0.05925839405353482,
+            "point": -0.028776522791448378
+          }
+        }
+      },
+      "pair_counts": {
+        "full": 29748,
+        "retained": 6700
+      },
+      "pair_share": {
+        "full": 0.22420693241684944,
+        "retained": 0.12564227581292428
+      },
+      "patient_counts": {
+        "positive": 134,
+        "removed_negative": 172,
+        "retained_negative": 50,
+        "total": 356
+      },
+      "raw_source": "Department of Dermatology, Hospital Cl\u00ednic de Barcelona"
+    },
+    "Memorial Sloan Kettering": {
+      "bootstrap": {
+        "n_boot": 5000,
+        "n_skipped": 0,
+        "n_used": 5000,
+        "skip_rule": "draw skipped for this hospital when it has no positive or no retained negative patient weight in the whole-cohort resample"
+      },
+      "cells": {
+        "clip__max": {
+          "auc_all_A": {
+            "ci_hi": 0.7949723528763697,
+            "ci_lo": 0.7012005364651678,
+            "point": 0.7486938191673567
+          },
+          "auc_all_C": {
+            "ci_hi": 0.756932965475155,
+            "ci_lo": 0.6627954789966045,
+            "point": 0.7108597455394113
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7805617526001999,
+            "ci_lo": 0.6915907653271719,
+            "point": 0.7360927501317474
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7534146386283131,
+            "ci_lo": 0.6680610941931632,
+            "point": 0.7112901829406009
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.7948523640362191,
+            "ci_lo": 0.6955364593711978,
+            "point": 0.745475339152382
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7635364145658261,
+            "ci_lo": 0.6655515407489209,
+            "point": 0.7151461773057104
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7781209524897361,
+            "ci_lo": 0.6840586411589771,
+            "point": 0.730832369334315
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7521694278275032,
+            "ci_lo": 0.6619015440931655,
+            "point": 0.7072599642444
+          },
+          "gap_A": {
+            "ci_hi": 0.01834760719751288,
+            "ci_lo": -0.012417529066793285,
+            "point": 0.0032184800149748114
+          },
+          "gap_C": {
+            "ci_hi": 0.009837059394310682,
+            "ci_lo": -0.0187283254043566,
+            "point": -0.0042864317662991034
+          },
+          "gap_S": {
+            "ci_hi": 0.019654998011755388,
+            "ci_lo": -0.009715030003649316,
+            "point": 0.00526038079743248
+          },
+          "gap_Simg": {
+            "ci_hi": 0.018474337925050602,
+            "ci_lo": -0.01083459819720802,
+            "point": 0.004030218696200722
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.020000310919905135,
+            "ci_lo": -0.00314905300164445,
+            "point": 0.008316650462499964
+          }
+        },
+        "clip__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.8389108037920504,
+            "ci_lo": 0.750008509505667,
+            "point": 0.7955601144319808
+          },
+          "auc_all_C": {
+            "ci_hi": 0.8236692112062961,
+            "ci_lo": 0.7351380836045442,
+            "point": 0.7804279906647595
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8361936353809051,
+            "ci_lo": 0.747317478352063,
+            "point": 0.7925039524203867
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8282948362498765,
+            "ci_lo": 0.7399521643720106,
+            "point": 0.7844886320861252
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8444149486583246,
+            "ci_lo": 0.751592205828567,
+            "point": 0.7986723104427386
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.836172846382364,
+            "ci_lo": 0.7474214320057562,
+            "point": 0.7931985487432959
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8410196373575278,
+            "ci_lo": 0.7483191063212027,
+            "point": 0.7959049321695236
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.8330446210314025,
+            "ci_lo": 0.7417849576533488,
+            "point": 0.7877329372173731
+          },
+          "gap_A": {
+            "ci_hi": 0.009035162808198514,
+            "ci_lo": -0.0157069568504009,
+            "point": -0.0031121960107577396
+          },
+          "gap_C": {
+            "ci_hi": -0.0002289249557953037,
+            "ci_lo": -0.02587438496005054,
+            "point": -0.012770558078536364
+          },
+          "gap_S": {
+            "ci_hi": 0.009122187547809118,
+            "ci_lo": -0.01633671931805872,
+            "point": -0.0034009797491366457
+          },
+          "gap_Simg": {
+            "ci_hi": 0.009455645233858438,
+            "ci_lo": -0.016994209736078934,
+            "point": -0.0032443051312478956
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.018136637585782905,
+            "ci_lo": 0.001245493889593183,
+            "point": 0.009526252947288372
+          }
+        },
+        "convnext__max": {
+          "auc_all_A": {
+            "ci_hi": 0.8011730912799591,
+            "ci_lo": 0.7116049592391305,
+            "point": 0.7569468493563202
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7945629074918411,
+            "ci_lo": 0.7076867237713839,
+            "point": 0.7524693216893774
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8073254335797336,
+            "ci_lo": 0.7211847585436546,
+            "point": 0.7653707746743958
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7785558700839879,
+            "ci_lo": 0.6958822949666612,
+            "point": 0.7385665888729954
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.7978850525655125,
+            "ci_lo": 0.7002999487799334,
+            "point": 0.749723945735619
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.8044773865612876,
+            "ci_lo": 0.7139945767457069,
+            "point": 0.7606399200757178
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8040442984173509,
+            "ci_lo": 0.7107165897842483,
+            "point": 0.758587916710485
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7727439783232487,
+            "ci_lo": 0.6839884540307384,
+            "point": 0.7295091492270481
+          },
+          "gap_A": {
+            "ci_hi": 0.023138107538672112,
+            "ci_lo": -0.008456089169027603,
+            "point": 0.007222903620701204
+          },
+          "gap_C": {
+            "ci_hi": 0.006032178156029876,
+            "ci_lo": -0.023315220285899073,
+            "point": -0.008170598386340355
+          },
+          "gap_S": {
+            "ci_hi": 0.021802785886343632,
+            "ci_lo": -0.008050463714208455,
+            "point": 0.006782857963911042
+          },
+          "gap_Simg": {
+            "ci_hi": 0.023225878602258776,
+            "ci_lo": -0.005043627776572213,
+            "point": 0.009057439645947497
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.027610086901615292,
+            "ci_lo": 0.007933438017538439,
+            "point": 0.017228038032287674
+          }
+        },
+        "convnext__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.8468791918088817,
+            "ci_lo": 0.7637774252822079,
+            "point": 0.8065365504780546
+          },
+          "auc_all_C": {
+            "ci_hi": 0.8285027459439015,
+            "ci_lo": 0.7405455166120996,
+            "point": 0.7870492358653918
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8540383682292917,
+            "ci_lo": 0.7681209181195507,
+            "point": 0.8122927802454265
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8344158753214492,
+            "ci_lo": 0.7474311525540291,
+            "point": 0.7925626740947073
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8529168232180514,
+            "ci_lo": 0.7658987153778078,
+            "point": 0.8106898727521296
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.8401767827637646,
+            "ci_lo": 0.7518533526692089,
+            "point": 0.7983094962666947
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8587920491032465,
+            "ci_lo": 0.7706309108096429,
+            "point": 0.8161147334104534
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.8406633675279651,
+            "ci_lo": 0.7519348559526627,
+            "point": 0.79815806078452
+          },
+          "gap_A": {
+            "ci_hi": 0.008811589843867085,
+            "ci_lo": -0.01774126301049503,
+            "point": -0.0041533222740749
+          },
+          "gap_C": {
+            "ci_hi": 0.0008413784624004656,
+            "ci_lo": -0.024630288129844434,
+            "point": -0.011260260401302869
+          },
+          "gap_S": {
+            "ci_hi": 0.008735926074400328,
+            "ci_lo": -0.01690173377110293,
+            "point": -0.0038219531650267747
+          },
+          "gap_Simg": {
+            "ci_hi": 0.007218247809913211,
+            "ci_lo": -0.01881262822764024,
+            "point": -0.0055953866898124085
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.012500472554135516,
+            "ci_lo": -0.000985200471967307,
+            "point": 0.005664873711490159
+          }
+        },
+        "dinov2__max": {
+          "auc_all_A": {
+            "ci_hi": 0.806978300828632,
+            "ci_lo": 0.7204527330886811,
+            "point": 0.7654916058119401
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7754973230784687,
+            "ci_lo": 0.6903305857045525,
+            "point": 0.7338571858766845
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7956161369258956,
+            "ci_lo": 0.7121126879345543,
+            "point": 0.7552045848076487
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.784226333441825,
+            "ci_lo": 0.6992394547941626,
+            "point": 0.743110743055033
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8038530073869994,
+            "ci_lo": 0.7113914200976859,
+            "point": 0.7594647176359237
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7821478476975618,
+            "ci_lo": 0.6923815306265594,
+            "point": 0.7383925754548322
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7964182245281178,
+            "ci_lo": 0.7075789239642395,
+            "point": 0.7536504890104112
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7850063829204581,
+            "ci_lo": 0.6946469015473936,
+            "point": 0.7418035545272899
+          },
+          "gap_A": {
+            "ci_hi": 0.020365434812488273,
+            "ci_lo": -0.008037328162100146,
+            "point": 0.00602688817601621
+          },
+          "gap_C": {
+            "ci_hi": 0.010521070735642905,
+            "ci_lo": -0.019741038892580016,
+            "point": -0.004535389578147786
+          },
+          "gap_S": {
+            "ci_hi": 0.0157946859374888,
+            "ci_lo": -0.012422996174177752,
+            "point": 0.001554095797237689
+          },
+          "gap_Simg": {
+            "ci_hi": 0.01576980978912091,
+            "ci_lo": -0.013271761972768584,
+            "point": 0.0013071885277428118
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.016915760631131798,
+            "ci_lo": -0.004295039148788124,
+            "point": 0.005842578105890839
+          }
+        },
+        "dinov2__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.8554154763880969,
+            "ci_lo": 0.7714423428770949,
+            "point": 0.8151603553414137
+          },
+          "auc_all_C": {
+            "ci_hi": 0.8311336362397957,
+            "ci_lo": 0.7426146183626671,
+            "point": 0.7889275766016712
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8502063096997026,
+            "ci_lo": 0.7641278678441414,
+            "point": 0.808157231047203
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8428276824665423,
+            "ci_lo": 0.7556057415880553,
+            "point": 0.800435519084544
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8579439108749072,
+            "ci_lo": 0.7714034092794555,
+            "point": 0.8167183720685666
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.8387995363515132,
+            "ci_lo": 0.7501976580036476,
+            "point": 0.7962693237985067
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8558693290257908,
+            "ci_lo": 0.7676040911241253,
+            "point": 0.8130841834051953
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.8492942464458416,
+            "ci_lo": 0.7589156969413087,
+            "point": 0.8059406877694812
+          },
+          "gap_A": {
+            "ci_hi": 0.01025485771596535,
+            "ci_lo": -0.014021216416124504,
+            "point": -0.0015580167271527778
+          },
+          "gap_C": {
+            "ci_hi": 0.0038173782962453878,
+            "ci_lo": -0.019341718188050274,
+            "point": -0.007341747196835368
+          },
+          "gap_S": {
+            "ci_hi": 0.007122786429241308,
+            "ci_lo": -0.01745051650318298,
+            "point": -0.004926952357991881
+          },
+          "gap_Simg": {
+            "ci_hi": 0.006993331161230166,
+            "ci_lo": -0.01840246891425469,
+            "point": -0.005505168684937394
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.008384327597272208,
+            "ci_lo": -0.004654476813391539,
+            "point": 0.0018365785118982236
+          }
+        }
+      },
+      "pair_counts": {
+        "full": 53132,
+        "retained": 38036
+      },
+      "pair_share": {
+        "full": 0.400449197699746,
+        "retained": 0.7132730750478191
+      },
+      "patient_counts": {
+        "positive": 148,
+        "removed_negative": 102,
+        "retained_negative": 257,
+        "total": 507
+      },
+      "raw_source": "Memorial Sloan Kettering Cancer Center"
+    },
+    "Sydney Melanoma Diagnostic Centre": {
+      "bootstrap": {
+        "n_boot": 5000,
+        "n_skipped": 0,
+        "n_used": 5000,
+        "skip_rule": "draw skipped for this hospital when it has no positive or no retained negative patient weight in the whole-cohort resample"
+      },
+      "cells": {
+        "clip__max": {
+          "auc_all_A": {
+            "ci_hi": 0.8004614854921784,
+            "ci_lo": 0.6958239697727913,
+            "point": 0.7497263045159756
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6615299124987063,
+            "ci_lo": 0.5402891568901448,
+            "point": 0.6017343963824597
+          },
+          "auc_all_S": {
+            "ci_hi": 0.780230261941104,
+            "ci_lo": 0.6768218377511386,
+            "point": 0.7297852085440588
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.76052139006546,
+            "ci_lo": 0.659286204324619,
+            "point": 0.7111337537930627
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6831888589717536,
+            "ci_lo": 0.515485681114551,
+            "point": 0.5986777809715436
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7024555733631908,
+            "ci_lo": 0.5459291194553771,
+            "point": 0.6248634665133659
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6936496672987607,
+            "ci_lo": 0.5374835757157296,
+            "point": 0.614360448404714
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6843594033487314,
+            "ci_lo": 0.5332279001641407,
+            "point": 0.6090773210692728
+          },
+          "gap_A": {
+            "ci_hi": 0.2105294423222564,
+            "ci_lo": 0.09337681842362434,
+            "point": 0.15104852354443193
+          },
+          "gap_C": {
+            "ci_hi": 0.02806491088787083,
+            "ci_lo": -0.07590389094403313,
+            "point": -0.023129070130906215
+          },
+          "gap_S": {
+            "ci_hi": 0.16874475088165572,
+            "ci_lo": 0.06356030316417116,
+            "point": 0.11542476013934504
+          },
+          "gap_Simg": {
+            "ci_hi": 0.15440645030894082,
+            "ci_lo": 0.05077688152263782,
+            "point": 0.10205643272378963
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.17116997120042318,
+            "ci_lo": 0.08231409341676967,
+            "point": 0.12518550285469598
+          }
+        },
+        "clip__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.7922271242902926,
+            "ci_lo": 0.6878759411544704,
+            "point": 0.7409799488308442
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6205668514465641,
+            "ci_lo": 0.4909260610137863,
+            "point": 0.5561373237341585
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7638527042347547,
+            "ci_lo": 0.6515555677912148,
+            "point": 0.7076465163324805
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7485887283742018,
+            "ci_lo": 0.6392157509226868,
+            "point": 0.6938293568156123
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6920773325480062,
+            "ci_lo": 0.5219104589817354,
+            "point": 0.6077752227651624
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7003343067711275,
+            "ci_lo": 0.5323473529001616,
+            "point": 0.6166858292612819
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6733356780654844,
+            "ci_lo": 0.5067449909419042,
+            "point": 0.5905892497844208
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6758970511394572,
+            "ci_lo": 0.5113996806246772,
+            "point": 0.59358580051739
+          },
+          "gap_A": {
+            "ci_hi": 0.19437455718757135,
+            "ci_lo": 0.07345597454407278,
+            "point": 0.13320472606568184
+          },
+          "gap_C": {
+            "ci_hi": -0.008272488136041345,
+            "ci_lo": -0.11579079133695602,
+            "point": -0.06054850552712358
+          },
+          "gap_S": {
+            "ci_hi": 0.17575213562427852,
+            "ci_lo": 0.06101937799460127,
+            "point": 0.1170572665480597
+          },
+          "gap_Simg": {
+            "ci_hi": 0.15895091663810912,
+            "ci_lo": 0.04456508941014166,
+            "point": 0.10024355629822247
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.2156852133342961,
+            "ci_lo": 0.10866831523420768,
+            "point": 0.16079206182534578
+          }
+        },
+        "convnext__max": {
+          "auc_all_A": {
+            "ci_hi": 0.8050760825540533,
+            "ci_lo": 0.6984306905877287,
+            "point": 0.7516808472660201
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6808694087086773,
+            "ci_lo": 0.5606434988013997,
+            "point": 0.6212470994228594
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7972878631992364,
+            "ci_lo": 0.692190150689235,
+            "point": 0.7448304277979413
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7727227866851001,
+            "ci_lo": 0.6711752088311622,
+            "point": 0.721732908907003
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6739714494686143,
+            "ci_lo": 0.5105350659107134,
+            "point": 0.5924978442081057
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.6969379645915582,
+            "ci_lo": 0.5386130281798426,
+            "point": 0.6168295487208969
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6991909670328734,
+            "ci_lo": 0.541492311397321,
+            "point": 0.6208853118712274
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6772289310285288,
+            "ci_lo": 0.5296355131305712,
+            "point": 0.6027464788732394
+          },
+          "gap_A": {
+            "ci_hi": 0.21698767416408304,
+            "ci_lo": 0.10479540987642508,
+            "point": 0.1591830030579143
+          },
+          "gap_C": {
+            "ci_hi": 0.0535595691452041,
+            "ci_lo": -0.047190624248087266,
+            "point": 0.004417550701962725
+          },
+          "gap_S": {
+            "ci_hi": 0.17957838103268947,
+            "ci_lo": 0.07217039633571704,
+            "point": 0.12394511592671398
+          },
+          "gap_Simg": {
+            "ci_hi": 0.16984868770455294,
+            "ci_lo": 0.07154415202301456,
+            "point": 0.11898643003376362
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.15807209147743817,
+            "ci_lo": 0.07324024839595135,
+            "point": 0.11456887933180115
+          }
+        },
+        "convnext__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.77572363447425,
+            "ci_lo": 0.6673971601798614,
+            "point": 0.7220086868566669
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6441847626708603,
+            "ci_lo": 0.5163011957998194,
+            "point": 0.581052537633129
+          },
+          "auc_all_S": {
+            "ci_hi": 0.777691869650256,
+            "ci_lo": 0.6691260238473538,
+            "point": 0.7237639078955196
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7490239230118623,
+            "ci_lo": 0.6405240158453912,
+            "point": 0.6950101148331052
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6660449360697648,
+            "ci_lo": 0.5064711418818412,
+            "point": 0.5866053463638977
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.6969066231343284,
+            "ci_lo": 0.5310158725749589,
+            "point": 0.6142857142857142
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6811559128350722,
+            "ci_lo": 0.5193792722277942,
+            "point": 0.6012230526013222
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6507217520382842,
+            "ci_lo": 0.4915046716206668,
+            "point": 0.5723771198620292
+          },
+          "gap_A": {
+            "ci_hi": 0.18970326646682265,
+            "ci_lo": 0.08528184791559633,
+            "point": 0.1354033404927692
+          },
+          "gap_C": {
+            "ci_hi": 0.01645133310657658,
+            "ci_lo": -0.08700391248331488,
+            "point": -0.033233176652585225
+          },
+          "gap_S": {
+            "ci_hi": 0.18033828534540156,
+            "ci_lo": 0.0688351010027218,
+            "point": 0.1225408552941975
+          },
+          "gap_Simg": {
+            "ci_hi": 0.17946381198064804,
+            "ci_lo": 0.06959999715545129,
+            "point": 0.12263299497107592
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.21004404564515167,
+            "ci_lo": 0.10658681489995502,
+            "point": 0.15586617162366112
+          }
+        },
+        "dinov2__max": {
+          "auc_all_A": {
+            "ci_hi": 0.7896350842690897,
+            "ci_lo": 0.6831894882768649,
+            "point": 0.7377164276789434
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6568415328589444,
+            "ci_lo": 0.5384467304601672,
+            "point": 0.5978758850478967
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7725864338769436,
+            "ci_lo": 0.6667169232042524,
+            "point": 0.7206878086511572
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7521240614831015,
+            "ci_lo": 0.6498773289434427,
+            "point": 0.702109537692628
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6707518793506115,
+            "ci_lo": 0.5084736112207054,
+            "point": 0.5902270767461915
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7055823395490772,
+            "ci_lo": 0.5526419277707539,
+            "point": 0.6280540385168151
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6735858762997973,
+            "ci_lo": 0.5203729936267182,
+            "point": 0.5980540385168152
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6598740997721041,
+            "ci_lo": 0.5038160446570973,
+            "point": 0.5827867203219316
+          },
+          "gap_A": {
+            "ci_hi": 0.20301430559251185,
+            "ci_lo": 0.09328582525027337,
+            "point": 0.14748935093275187
+          },
+          "gap_C": {
+            "ci_hi": 0.022571645794749667,
+            "ci_lo": -0.08224302431343428,
+            "point": -0.030178153468918445
+          },
+          "gap_S": {
+            "ci_hi": 0.17728386844133595,
+            "ci_lo": 0.06978362788177196,
+            "point": 0.12263377013434205
+          },
+          "gap_Simg": {
+            "ci_hi": 0.17490804080527517,
+            "ci_lo": 0.06485349013072457,
+            "point": 0.1193228173706965
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.20171465284379136,
+            "ci_lo": 0.09993984504245289,
+            "point": 0.14950097083961478
+          }
+        },
+        "dinov2__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.765045806585707,
+            "ci_lo": 0.6570410000436886,
+            "point": 0.7122716725174034
+          },
+          "auc_all_C": {
+            "ci_hi": 0.6437689051037054,
+            "ci_lo": 0.5190120791296743,
+            "point": 0.5812131849824478
+          },
+          "auc_all_S": {
+            "ci_hi": 0.756121161570546,
+            "ci_lo": 0.6467990956888674,
+            "point": 0.7012075325757123
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7434315818712943,
+            "ci_lo": 0.6365711496374885,
+            "point": 0.6901008508359614
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6297430032586756,
+            "ci_lo": 0.463057598316727,
+            "point": 0.5460908306984765
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7363458687281623,
+            "ci_lo": 0.5780241155334439,
+            "point": 0.6571284851968957
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6668822293412981,
+            "ci_lo": 0.5005343310335496,
+            "point": 0.5830166714573154
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.657469399970987,
+            "ci_lo": 0.4902288492063493,
+            "point": 0.5736404139120436
+          },
+          "gap_A": {
+            "ci_hi": 0.22760332345025544,
+            "ci_lo": 0.10707184442344046,
+            "point": 0.16618084181892687
+          },
+          "gap_C": {
+            "ci_hi": -0.0254870078624216,
+            "ci_lo": -0.1291748883300059,
+            "point": -0.07591530021444788
+          },
+          "gap_S": {
+            "ci_hi": 0.1792272620350535,
+            "ci_lo": 0.059092212529622934,
+            "point": 0.11819086111839716
+          },
+          "gap_Simg": {
+            "ci_hi": 0.1776636657800704,
+            "ci_lo": 0.05724941451836789,
+            "point": 0.11646043692391751
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.25139131271725984,
+            "ci_lo": 0.137319095489156,
+            "point": 0.19237573713836575
+          }
+        }
+      },
+      "pair_counts": {
+        "full": 33614,
+        "retained": 6958
+      },
+      "pair_share": {
+        "full": 0.2533444879070854,
+        "retained": 0.13048044106064585
+      },
+      "patient_counts": {
+        "positive": 98,
+        "removed_negative": 272,
+        "retained_negative": 71,
+        "total": 441
+      },
+      "raw_source": "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera"
+    },
+    "University of Queensland Diamantina Institute": {
+      "bootstrap": {
+        "n_boot": 5000,
+        "n_skipped": 1,
+        "n_used": 4999,
+        "skip_rule": "draw skipped for this hospital when it has no positive or no retained negative patient weight in the whole-cohort resample"
+      },
+      "cells": {
+        "clip__max": {
+          "auc_all_A": {
+            "ci_hi": 0.7354401996113242,
+            "ci_lo": 0.36410063958760924,
+            "point": 0.5457627118644066
+          },
+          "auc_all_C": {
+            "ci_hi": 0.8046897064288369,
+            "ci_lo": 0.41959228528956716,
+            "point": 0.6102448210922786
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7434156161562997,
+            "ci_lo": 0.40002581858458125,
+            "point": 0.5681431261770244
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.751380778973133,
+            "ci_lo": 0.3862555093573763,
+            "point": 0.5666817325800376
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6706908035855407,
+            "ci_lo": 0.20983571528653497,
+            "point": 0.42892156862745096
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7677532762096775,
+            "ci_lo": 0.3165689544700738,
+            "point": 0.5383986928104576
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6810221986773949,
+            "ci_lo": 0.24627744482496178,
+            "point": 0.4539869281045752
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7021176136363635,
+            "ci_lo": 0.2680482323232323,
+            "point": 0.48060457516339866
+          },
+          "gap_A": {
+            "ci_hi": 0.19550684799335227,
+            "ci_lo": 0.044695093442700486,
+            "point": 0.11684114323695578
+          },
+          "gap_C": {
+            "ci_hi": 0.13459962298046746,
+            "ci_lo": 0.013807523090651608,
+            "point": 0.07184612828182121
+          },
+          "gap_S": {
+            "ci_hi": 0.18672747505004683,
+            "ci_lo": 0.045248377585777357,
+            "point": 0.11415619807244931
+          },
+          "gap_Simg": {
+            "ci_hi": 0.14788884329034202,
+            "ci_lo": 0.02684818976198285,
+            "point": 0.08607715741663897
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.04730590683418669,
+            "ci_lo": -0.01795702444197094,
+            "point": 0.01423102913481794
+          }
+        },
+        "clip__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.7006933114467971,
+            "ci_lo": 0.3137453587600139,
+            "point": 0.5070809792843691
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7552893216815573,
+            "ci_lo": 0.3477673496136865,
+            "point": 0.5511864406779662
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7369502866160476,
+            "ci_lo": 0.3294956169058861,
+            "point": 0.5338870056497175
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7416598508377363,
+            "ci_lo": 0.3316437834276409,
+            "point": 0.538975517890772
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6685892857142859,
+            "ci_lo": 0.2506999909260016,
+            "point": 0.45473856209150326
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7262872180451128,
+            "ci_lo": 0.2984033801020408,
+            "point": 0.5045751633986928
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6956955942690755,
+            "ci_lo": 0.2688745483288165,
+            "point": 0.4776470588235294
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7107194211017743,
+            "ci_lo": 0.28184890232974924,
+            "point": 0.494232026143791
+          },
+          "gap_A": {
+            "ci_hi": 0.11606728901531044,
+            "ci_lo": -0.0055126430599763765,
+            "point": 0.052342417192865844
+          },
+          "gap_C": {
+            "ci_hi": 0.10738859771958914,
+            "ci_lo": -0.006073961660002897,
+            "point": 0.04661127727927328
+          },
+          "gap_S": {
+            "ci_hi": 0.12081857351029662,
+            "ci_lo": 0.0012407115964991836,
+            "point": 0.0562399468261881
+          },
+          "gap_Simg": {
+            "ci_hi": 0.09982063749769764,
+            "ci_lo": -0.002866451400490924,
+            "point": 0.04474349174698127
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.02677087311054823,
+            "ci_lo": -0.029350396866437985,
+            "point": -0.0018677855322923875
+          }
+        },
+        "convnext__max": {
+          "auc_all_A": {
+            "ci_hi": 0.7239395067904754,
+            "ci_lo": 0.33265988280012665,
+            "point": 0.5257627118644068
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7817052907307189,
+            "ci_lo": 0.42255729608081183,
+            "point": 0.6074952919020715
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7411437033282867,
+            "ci_lo": 0.3679820269223895,
+            "point": 0.5538907721280604
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7394947811447813,
+            "ci_lo": 0.3857323036596684,
+            "point": 0.5646553672316384
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.6553978174603174,
+            "ci_lo": 0.21110433604336043,
+            "point": 0.425
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.6945713112831339,
+            "ci_lo": 0.28221451192250374,
+            "point": 0.48611111111111105
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6516748776398079,
+            "ci_lo": 0.22749511000282968,
+            "point": 0.4296078431372549
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.6653382177871153,
+            "ci_lo": 0.27641447869101976,
+            "point": 0.46362745098039215
+          },
+          "gap_A": {
+            "ci_hi": 0.17369048844348142,
+            "ci_lo": 0.03761162416807697,
+            "point": 0.1007627118644068
+          },
+          "gap_C": {
+            "ci_hi": 0.198091980683458,
+            "ci_lo": 0.0555921406483436,
+            "point": 0.12138418079096044
+          },
+          "gap_S": {
+            "ci_hi": 0.2003157140076658,
+            "ci_lo": 0.05856647768797437,
+            "point": 0.12428292899080536
+          },
+          "gap_Simg": {
+            "ci_hi": 0.16931603984023696,
+            "ci_lo": 0.04253185600488378,
+            "point": 0.10102791625124627
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.012863032168554672,
+            "ci_lo": -0.057761597412852965,
+            "point": -0.020356264539714175
+          }
+        },
+        "convnext__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.6948567949907235,
+            "ci_lo": 0.2831007121025325,
+            "point": 0.48026365348399247
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7815776869499331,
+            "ci_lo": 0.37727737516720566,
+            "point": 0.5810922787193974
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7591159111863969,
+            "ci_lo": 0.3550041696947674,
+            "point": 0.5566139359698681
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7434489525676505,
+            "ci_lo": 0.3639935493667738,
+            "point": 0.5493521657250471
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.677956043956044,
+            "ci_lo": 0.2344848484848485,
+            "point": 0.4431372549019608
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7279766346837243,
+            "ci_lo": 0.30194765111431776,
+            "point": 0.5137254901960784
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7079243381180227,
+            "ci_lo": 0.2700695004480286,
+            "point": 0.4861928104575164
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7093878532396568,
+            "ci_lo": 0.3006301710947281,
+            "point": 0.4980555555555555
+          },
+          "gap_A": {
+            "ci_hi": 0.09646919682731893,
+            "ci_lo": -0.013905752315641135,
+            "point": 0.037126398582031685
+          },
+          "gap_C": {
+            "ci_hi": 0.1311317786865796,
+            "ci_lo": 0.011687861668847523,
+            "point": 0.06736678852331894
+          },
+          "gap_S": {
+            "ci_hi": 0.14045368713839798,
+            "ci_lo": 0.010389499565304123,
+            "point": 0.07042112551235183
+          },
+          "gap_Simg": {
+            "ci_hi": 0.10444488838723996,
+            "ci_lo": 0.005323741282406863,
+            "point": 0.05129661016949152
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.01371108380153796,
+            "ci_lo": -0.0492080181405896,
+            "point": -0.016070178353827402
+          }
+        },
+        "dinov2__max": {
+          "auc_all_A": {
+            "ci_hi": 0.7938651017965492,
+            "ci_lo": 0.3639703313563094,
+            "point": 0.5800376647834276
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7363763884694118,
+            "ci_lo": 0.36970583618721464,
+            "point": 0.5563088512241054
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7798541572184428,
+            "ci_lo": 0.3660893041460419,
+            "point": 0.5722900188323917
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7870865663973925,
+            "ci_lo": 0.4324286699019161,
+            "point": 0.6081883239171375
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.7571428571428571,
+            "ci_lo": 0.2637309164706425,
+            "point": 0.5101307189542484
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.6652504340277778,
+            "ci_lo": 0.25902951154612064,
+            "point": 0.45245098039215687
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7370554023411169,
+            "ci_lo": 0.2574547007609014,
+            "point": 0.4931209150326798
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7470580410248584,
+            "ci_lo": 0.31349504504504505,
+            "point": 0.526470588235294
+          },
+          "gap_A": {
+            "ci_hi": 0.12809261864106733,
+            "ci_lo": 0.013212964443837493,
+            "point": 0.06990694582917914
+          },
+          "gap_C": {
+            "ci_hi": 0.174590045462112,
+            "ci_lo": 0.039478072126520616,
+            "point": 0.1038578708319486
+          },
+          "gap_S": {
+            "ci_hi": 0.1407180199666155,
+            "ci_lo": 0.021149455364086585,
+            "point": 0.07916910379971197
+          },
+          "gap_Simg": {
+            "ci_hi": 0.14720580561514807,
+            "ci_lo": 0.020880223235969143,
+            "point": 0.08171773568184339
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.019445319913144916,
+            "ci_lo": -0.06806774195150231,
+            "point": -0.0221401351501051
+          }
+        },
+        "dinov2__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.7673559087694485,
+            "ci_lo": 0.3262810170928727,
+            "point": 0.5515630885122411
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7325915526378233,
+            "ci_lo": 0.3487172233706888,
+            "point": 0.5426365348399247
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7372919259181582,
+            "ci_lo": 0.3564484280593958,
+            "point": 0.5494086629001884
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7706323737953429,
+            "ci_lo": 0.35317285205897314,
+            "point": 0.5688964218455744
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.7363696303696302,
+            "ci_lo": 0.2584495726495727,
+            "point": 0.498202614379085
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.6783440315315316,
+            "ci_lo": 0.2924891975308642,
+            "point": 0.4816993464052287
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.6944823405253286,
+            "ci_lo": 0.2912156732625482,
+            "point": 0.4895261437908497
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7331338511130178,
+            "ci_lo": 0.2824137845592071,
+            "point": 0.5069934640522876
+          },
+          "gap_A": {
+            "ci_hi": 0.11267952637077876,
+            "ci_lo": -0.001475991535946086,
+            "point": 0.053360474133156074
+          },
+          "gap_C": {
+            "ci_hi": 0.11561177775724499,
+            "ci_lo": 0.011215262173491192,
+            "point": 0.0609371884346959
+          },
+          "gap_S": {
+            "ci_hi": 0.1235954717493803,
+            "ci_lo": 0.0036491910047901062,
+            "point": 0.05988251910933865
+          },
+          "gap_Simg": {
+            "ci_hi": 0.12618192037863885,
+            "ci_lo": 0.007308350758486609,
+            "point": 0.061902957793286806
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.0374457040820902,
+            "ci_lo": -0.03382880820379134,
+            "point": 0.0009657693585908289
+          }
+        }
+      },
+      "pair_counts": {
+        "full": 2655,
+        "retained": 612
+      },
+      "pair_share": {
+        "full": 0.0200104008863364,
+        "retained": 0.011476578029479054
+      },
+      "patient_counts": {
+        "positive": 9,
+        "removed_negative": 227,
+        "retained_negative": 68,
+        "total": 304
+      },
+      "raw_source": "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre"
+    },
+    "ViDIR/Medical University of Vienna": {
+      "bootstrap": {
+        "n_boot": 5000,
+        "n_skipped": 0,
+        "n_used": 5000,
+        "skip_rule": "draw skipped for this hospital when it has no positive or no retained negative patient weight in the whole-cohort resample"
+      },
+      "cells": {
+        "clip__max": {
+          "auc_all_A": {
+            "ci_hi": 0.83023902633955,
+            "ci_lo": 0.6636436844227686,
+            "point": 0.7498891516405557
+          },
+          "auc_all_C": {
+            "ci_hi": 0.8136823347632934,
+            "ci_lo": 0.6572465410305343,
+            "point": 0.7393068282589417
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8197718228279903,
+            "ci_lo": 0.6633654522285063,
+            "point": 0.7444206325746378
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8103703803094966,
+            "ci_lo": 0.667009946763456,
+            "point": 0.7417041087791902
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8099418250487327,
+            "ci_lo": 0.5616632205513784,
+            "point": 0.6961764705882352
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7961047736047737,
+            "ci_lo": 0.5528335084033613,
+            "point": 0.6775490196078431
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8244351958748609,
+            "ci_lo": 0.5987648791839968,
+            "point": 0.7198823529411765
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.8133521883753503,
+            "ci_lo": 0.5927143493761143,
+            "point": 0.7070392156862745
+          },
+          "gap_A": {
+            "ci_hi": 0.13282671177019462,
+            "ci_lo": -0.016209121155723077,
+            "point": 0.05371268105232043
+          },
+          "gap_C": {
+            "ci_hi": 0.15179866577821097,
+            "ci_lo": -0.023988247329281873,
+            "point": 0.06175780865109863
+          },
+          "gap_S": {
+            "ci_hi": 0.0968496155148718,
+            "ci_lo": -0.04271687997958844,
+            "point": 0.024538279633461432
+          },
+          "gap_Simg": {
+            "ci_hi": 0.11167887122146458,
+            "ci_lo": -0.04065925806172532,
+            "point": 0.034664893092915566
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.009769067770879786,
+            "ci_lo": -0.06412440835418652,
+            "point": -0.02709291555818283
+          }
+        },
+        "clip__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.8026398918516795,
+            "ci_lo": 0.6475575009295474,
+            "point": 0.7267735737511084
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7530163938434761,
+            "ci_lo": 0.5785596443823416,
+            "point": 0.6693393437777121
+          },
+          "auc_all_S": {
+            "ci_hi": 0.7806816477569117,
+            "ci_lo": 0.613197610227595,
+            "point": 0.7000517292344071
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.7645925885414435,
+            "ci_lo": 0.6011658012757014,
+            "point": 0.6844627549512268
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8075001321353065,
+            "ci_lo": 0.5675038170537208,
+            "point": 0.6930392156862745
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7845254772167487,
+            "ci_lo": 0.5413815397126592,
+            "point": 0.6705882352941177
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.7995613301473513,
+            "ci_lo": 0.562220238095238,
+            "point": 0.6880686274509806
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.801423965362123,
+            "ci_lo": 0.5734995361781077,
+            "point": 0.6934803921568627
+          },
+          "gap_A": {
+            "ci_hi": 0.12577765787256182,
+            "ci_lo": -0.04973589533861494,
+            "point": 0.03373435806483398
+          },
+          "gap_C": {
+            "ci_hi": 0.07717924101108395,
+            "ci_lo": -0.0729604641244962,
+            "point": -0.0012488915164055813
+          },
+          "gap_S": {
+            "ci_hi": 0.09023392565211011,
+            "ci_lo": -0.06166098157165036,
+            "point": 0.011983101783426937
+          },
+          "gap_Simg": {
+            "ci_hi": 0.06962573996773233,
+            "ci_lo": -0.08208461476271302,
+            "point": -0.009017637205636017
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.03564997800732957,
+            "ci_lo": -0.05195231227462545,
+            "point": -0.007768745689230361
+          }
+        },
+        "convnext__max": {
+          "auc_all_A": {
+            "ci_hi": 0.8823627131684525,
+            "ci_lo": 0.7688460786809561,
+            "point": 0.8269435412355897
+          },
+          "auc_all_C": {
+            "ci_hi": 0.8436692961769687,
+            "ci_lo": 0.7104576167291241,
+            "point": 0.7775051729234407
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8683862435897436,
+            "ci_lo": 0.7499080847953218,
+            "point": 0.8109067395802542
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8436558561408357,
+            "ci_lo": 0.7227991577412441,
+            "point": 0.7851308010641442
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8397470530708727,
+            "ci_lo": 0.6119288180225679,
+            "point": 0.7318627450980393
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7864156220379936,
+            "ci_lo": 0.5586191922649097,
+            "point": 0.6746078431372549
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8179637855831036,
+            "ci_lo": 0.5784767738359203,
+            "point": 0.7029117647058822
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7950228284092491,
+            "ci_lo": 0.5685381035052911,
+            "point": 0.6853627450980392
+          },
+          "gap_A": {
+            "ci_hi": 0.19031752135556354,
+            "ci_lo": 0.01055844284034163,
+            "point": 0.0950807961375505
+          },
+          "gap_C": {
+            "ci_hi": 0.19331253617519878,
+            "ci_lo": 0.016881462070539244,
+            "point": 0.10289732978618585
+          },
+          "gap_S": {
+            "ci_hi": 0.2062783756730059,
+            "ci_lo": 0.01973785129733875,
+            "point": 0.10799497487437186
+          },
+          "gap_Simg": {
+            "ci_hi": 0.19451315335783356,
+            "ci_lo": 0.01190957068016664,
+            "point": 0.09976805596610505
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.029176782921815997,
+            "ci_lo": -0.03487322052693752,
+            "point": -0.003129273820080769
+          }
+        },
+        "convnext__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.8594061221525576,
+            "ci_lo": 0.723622619243417,
+            "point": 0.7941250369494532
+          },
+          "auc_all_C": {
+            "ci_hi": 0.8258950284098062,
+            "ci_lo": 0.6712188135390691,
+            "point": 0.7523795447827372
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8600456721080575,
+            "ci_lo": 0.7177419628010228,
+            "point": 0.7926877032219924
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8261805264194394,
+            "ci_lo": 0.6860688810300338,
+            "point": 0.7593437777120897
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8430904779502341,
+            "ci_lo": 0.6188412698412699,
+            "point": 0.7394117647058824
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.8045980860016421,
+            "ci_lo": 0.5628611751152074,
+            "point": 0.689313725490196
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8412922389331767,
+            "ci_lo": 0.6096777073906486,
+            "point": 0.7304901960784315
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.8137461309523812,
+            "ci_lo": 0.595444276094276,
+            "point": 0.7099313725490197
+          },
+          "gap_A": {
+            "ci_hi": 0.1400556401879644,
+            "ci_lo": -0.02162028253624757,
+            "point": 0.05471327224357079
+          },
+          "gap_C": {
+            "ci_hi": 0.15012322289490612,
+            "ci_lo": -0.018589069604011375,
+            "point": 0.06306581929254111
+          },
+          "gap_S": {
+            "ci_hi": 0.14842355243358618,
+            "ci_lo": -0.017538309732319336,
+            "point": 0.06219750714356094
+          },
+          "gap_Simg": {
+            "ci_hi": 0.1280171448432082,
+            "ci_lo": -0.024967428892218268,
+            "point": 0.04941240516307026
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.033710812811041976,
+            "ci_lo": -0.06219173393073324,
+            "point": -0.013653414129471186
+          }
+        },
+        "dinov2__max": {
+          "auc_all_A": {
+            "ci_hi": 0.8370113005546819,
+            "ci_lo": 0.6998514798176382,
+            "point": 0.7705438959503399
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7885754963266361,
+            "ci_lo": 0.6386668676487579,
+            "point": 0.7164868459946793
+          },
+          "auc_all_S": {
+            "ci_hi": 0.8217528200339329,
+            "ci_lo": 0.6830036755380544,
+            "point": 0.7536565178835353
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8066160367349798,
+            "ci_lo": 0.6715916417271419,
+            "point": 0.7404485663612178
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8147763157894734,
+            "ci_lo": 0.5678782467532467,
+            "point": 0.6962745098039216
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.7973662870945479,
+            "ci_lo": 0.5533592197562787,
+            "point": 0.6784313725490196
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8066773134920636,
+            "ci_lo": 0.5661400669642856,
+            "point": 0.692578431372549
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.7865157342657344,
+            "ci_lo": 0.5445994378306878,
+            "point": 0.6715196078431372
+          },
+          "gap_A": {
+            "ci_hi": 0.16759230352083548,
+            "ci_lo": -0.008973059113571213,
+            "point": 0.0742693861464184
+          },
+          "gap_C": {
+            "ci_hi": 0.13255868001187032,
+            "ci_lo": -0.052490359421280476,
+            "point": 0.03805547344565967
+          },
+          "gap_S": {
+            "ci_hi": 0.14877475740360752,
+            "ci_lo": -0.020804288108002587,
+            "point": 0.0610780865109863
+          },
+          "gap_Simg": {
+            "ci_hi": 0.16599343775325542,
+            "ci_lo": -0.021125291026121908,
+            "point": 0.0689289585180806
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.07823665638528142,
+            "ci_lo": -0.014675880816469065,
+            "point": 0.030873485072420936
+          }
+        },
+        "dinov2__mean": {
+          "auc_all_A": {
+            "ci_hi": 0.8452215722206838,
+            "ci_lo": 0.7139960418516834,
+            "point": 0.7800103458468816
+          },
+          "auc_all_C": {
+            "ci_hi": 0.7931098826875221,
+            "ci_lo": 0.6355660882571083,
+            "point": 0.7174770913390482
+          },
+          "auc_all_S": {
+            "ci_hi": 0.820580502680975,
+            "ci_lo": 0.6748854653624661,
+            "point": 0.7484643807271651
+          },
+          "auc_all_Simg": {
+            "ci_hi": 0.8005321567461487,
+            "ci_lo": 0.6629780339985069,
+            "point": 0.7324238841265149
+          },
+          "auc_retained_A": {
+            "ci_hi": 0.8683236834280428,
+            "ci_lo": 0.6553505036630035,
+            "point": 0.7681372549019608
+          },
+          "auc_retained_C": {
+            "ci_hi": 0.824359174471037,
+            "ci_lo": 0.5903871333454666,
+            "point": 0.7138235294117647
+          },
+          "auc_retained_S": {
+            "ci_hi": 0.8511977225672878,
+            "ci_lo": 0.6286719828143865,
+            "point": 0.7461078431372549
+          },
+          "auc_retained_Simg": {
+            "ci_hi": 0.8452927083333336,
+            "ci_lo": 0.6230972906403942,
+            "point": 0.7402450980392156
+          },
+          "gap_A": {
+            "ci_hi": 0.09023114601044369,
+            "ci_lo": -0.058316791022093944,
+            "point": 0.011873090944920695
+          },
+          "gap_C": {
+            "ci_hi": 0.08752039010509192,
+            "ci_lo": -0.07380611829083725,
+            "point": 0.0036535619272834883
+          },
+          "gap_S": {
+            "ci_hi": 0.0828630411855222,
+            "ci_lo": -0.07112092718380096,
+            "point": 0.002356537589910338
+          },
+          "gap_Simg": {
+            "ci_hi": 0.07837964633648856,
+            "ci_lo": -0.08827669200458088,
+            "point": -0.00782121391270076
+          },
+          "gap_Simg_minus_C": {
+            "ci_hi": 0.03335961099476346,
+            "ci_lo": -0.05719124268227972,
+            "point": -0.01147477583998413
+          }
+        }
+      },
+      "pair_counts": {
+        "full": 13532,
+        "retained": 1020
+      },
+      "pair_share": {
+        "full": 0.10198898108998274,
+        "retained": 0.019127630049131757
+      },
+      "patient_counts": {
+        "positive": 34,
+        "removed_negative": 368,
+        "retained_negative": 30,
+        "total": 432
+      },
+      "raw_source": "ViDIR Group, Department of Dermatology, Medical University of Vienna"
+    }
+  },
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL",
+  "task": "p0-r1f"
+}

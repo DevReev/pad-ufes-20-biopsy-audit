@@ -1,0 +1,185 @@
+{
+  "alpha": 0.05,
+  "arm_counts": {
+    "A": {
+      "n_images": {
+        "expected": 2298,
+        "observed": 2298,
+        "ok": true
+      },
+      "n_negative_patients": {
+        "expected": 730,
+        "observed": 730,
+        "ok": true
+      },
+      "n_patients": {
+        "expected": 1373,
+        "observed": 1373,
+        "ok": true
+      },
+      "n_positive_patients": {
+        "expected": 643,
+        "observed": 643,
+        "ok": true
+      }
+    },
+    "A_restricted": {
+      "n_images": {
+        "expected": 1478,
+        "observed": 1478,
+        "ok": true
+      },
+      "n_negative_patients": {
+        "expected": 140,
+        "observed": 140,
+        "ok": true
+      },
+      "n_patients": {
+        "expected": 783,
+        "observed": 783,
+        "ok": true
+      },
+      "n_positive_patients": {
+        "expected": 643,
+        "observed": 643,
+        "ok": true
+      }
+    },
+    "B": {
+      "n_images": {
+        "expected": 1342,
+        "observed": 1342,
+        "ok": true
+      },
+      "n_negative_patients": {
+        "expected": 140,
+        "observed": 140,
+        "ok": true
+      },
+      "n_patients": {
+        "expected": 783,
+        "observed": 783,
+        "ok": true
+      },
+      "n_positive_patients": {
+        "expected": 643,
+        "observed": 643,
+        "ok": true
+      }
+    },
+    "C": {
+      "n_images": {
+        "expected": 1342,
+        "observed": 1342,
+        "ok": true
+      },
+      "n_negative_patients": {
+        "expected": 140,
+        "observed": 140,
+        "ok": true
+      },
+      "n_patients": {
+        "expected": 783,
+        "observed": 783,
+        "ok": true
+      },
+      "n_positive_patients": {
+        "expected": 643,
+        "observed": 643,
+        "ok": true
+      }
+    }
+  },
+  "arm_counts_exact": true,
+  "auroc": {
+    "A": {
+      "observed": 0.9126888088796097,
+      "ok": true
+    },
+    "A_restricted": {
+      "observed": 0.8111641857365031,
+      "ok": true
+    },
+    "B": {
+      "observed": 0.8207731615196623,
+      "ok": true
+    },
+    "C": {
+      "observed": 0.8007998222617196,
+      "ok": true
+    }
+  },
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "checked_utc": "2026-12-20T18:48:36Z",
+  "config_id": "dinov2ref__b3-fold__max",
+  "consistency_ok": true,
+  "differences": [],
+  "freeze_now": {
+    "all_recorded_match": true,
+    "freeze_path": "paper0/FREEZE.txt",
+    "freeze_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+    "n_recorded_hashes": 1,
+    "ok": true,
+    "protocol_path": "paper0/PROTOCOL.md",
+    "protocol_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa"
+  },
+  "freeze_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+  "headline_primary": {
+    "definition": "dinov2ref x max pooling: mean over p0-split-01..10 of delta_select (protocol bootstrap __dinov2ref__max.json); b3-fold is SEEN, excluded from primary",
+    "delta_select_ci": [
+      0.07444334427427017,
+      0.13353758110712022
+    ],
+    "delta_select_point": 0.10204131197633401,
+    "n_dropped": 0,
+    "n_used": 5000,
+    "per_partition_point": {
+      "p0-split-01": 0.10571364658690752,
+      "p0-split-02": 0.1004979106621664,
+      "p0-split-03": 0.1020923812973068,
+      "p0-split-04": 0.10542253928350764,
+      "p0-split-05": 0.10302094207375534,
+      "p0-split-06": 0.09920930812939588,
+      "p0-split-07": 0.10220620683988024,
+      "p0-split-08": 0.09820435641394754,
+      "p0-split-09": 0.10202679465446052,
+      "p0-split-10": 0.10201903382201216
+    }
+  },
+  "mechanism_identity_ok": true,
+  "mechanism_identity_residual": 8.326672684688674e-17,
+  "n_boot": 2000,
+  "ok": true,
+  "partition_label": "SEEN, excluded from primary",
+  "protocol_banner": "Paper 0, frozen protocol v1.0; pre-specified analysis",
+  "protocol_bootstrap_checks": {
+    "b3_fold_excluded": true,
+    "backbone": true,
+    "delta_select_point_valid": true,
+    "n_draws": true,
+    "pooling": true,
+    "present": true,
+    "seed": true,
+    "ten_p0_split_only": true
+  },
+  "protocol_bootstrap_ok": true,
+  "protocol_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+  "seed": 20261220,
+  "seen_excluded_from_primary": true,
+  "sequential_checks": {
+    "backbone_exact": true,
+    "config_id_exact": true,
+    "feature_dim_exact": true,
+    "features_sha256_exact": true,
+    "mechanism_identity_ok": true,
+    "metadata_sha256_exact": true,
+    "per_config_bootstrap_false": true,
+    "pooling_exact": true,
+    "protocol_equals_freeze": true,
+    "protocol_sha256_matches_now": true,
+    "salt_exact_seen": true,
+    "status_ok": true
+  },
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "task": "p0-fix1-t3"
+}

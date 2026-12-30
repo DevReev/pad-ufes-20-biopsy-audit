@@ -1,0 +1,50 @@
+{
+  "aggregate_only": true,
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "elapsed_s": 216.38,
+  "files": {
+    "p0r8_events.jsonl": {
+      "bytes": 1850,
+      "sha256": "5909b3174ffb3284a74d9a30753c9c72364016410b0090ff9b485621bc2a1985"
+    },
+    "p0r8_result.json": {
+      "bytes": 56063,
+      "sha256": "78ae6d6ecb0fbd2581a0bb1c8a3a7af667637a7aa7475d05cd3fe184dfcf9a53"
+    }
+  },
+  "finished_utc": "2026-12-20T17:34:40Z",
+  "freeze_sha256": "0e16f5752cee049391017d39cc040305e0a5e1835a6cf0443cac9db86287634c",
+  "groups_order": [
+    "kept",
+    "removed",
+    "all_negatives"
+  ],
+  "image_header_bytes_read": 73536,
+  "image_size_derivation_source": "image_headers",
+  "images_decoded": 0,
+  "images_opened": 2298,
+  "kernel_slug": "p0author/wf-step0",
+  "kernel_title": "wf-step0",
+  "kernel_version": 32,
+  "metadata_bytes": 316209,
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "n_images": 2298,
+  "n_patients": 1373,
+  "pixels_read": 0,
+  "protocol_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "started_utc": "2026-12-20T17:31:04Z",
+  "status": "OK",
+  "tables_present": [
+    "diagnosis_mix",
+    "age_band",
+    "fitzpatrick",
+    "region",
+    "images_per_patient",
+    "image_size_per_patient",
+    "image_size_device"
+  ],
+  "task": "p0-fix1-t8",
+  "wall_cap_s": 360.0,
+  "wall_over_cap": false
+}

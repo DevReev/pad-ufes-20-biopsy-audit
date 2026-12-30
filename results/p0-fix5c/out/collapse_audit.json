@@ -1,0 +1,340 @@
+{
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "by_threshold": {
+    "10": {
+      "checks": {
+        "direction_sum_equals_total": true,
+        "patients_dropped_identity": true,
+        "pos_to_neg_matches_plan_count": true,
+        "total_matches_plan_count": true
+      },
+      "collapse_group_size_distribution": {
+        "13": 1,
+        "18": 1,
+        "2": 35,
+        "3": 1,
+        "40": 1,
+        "7": 1
+      },
+      "kept_rows_digest": "0a59feef777cb1ad24f0b7e4af5c7af45f757f1724937829ba40be5b9ed12e7c",
+      "largest_component_size": 40,
+      "n_collapse_groups": 40,
+      "n_images_after": 2187,
+      "n_images_before": 2298,
+      "n_images_dropped": 111,
+      "n_negative_patients_after": 702,
+      "n_negative_to_positive": 0,
+      "n_patients_after": 1333,
+      "n_patients_before": 1373,
+      "n_patients_dropped": 40,
+      "n_patients_label_changed": 3,
+      "n_positive_patients_after": 631,
+      "n_positive_to_negative": 3,
+      "representative_rule": "per collapse group keep ONE representative = the member with the lowest img_id in verbatim Unicode code point (Python str) lexicographic order; drop the rest",
+      "threshold": 10
+    },
+    "6": {
+      "checks": {
+        "direction_sum_equals_total": true,
+        "patients_dropped_identity": true,
+        "pos_to_neg_matches_plan_count": true,
+        "total_matches_plan_count": true
+      },
+      "collapse_group_size_distribution": {
+        "2": 15,
+        "3": 1,
+        "7": 1
+      },
+      "kept_rows_digest": "68b7de0086d0ea6a9580581314054652fa6cf3588bf93229e1cf11d392c38575",
+      "largest_component_size": 7,
+      "n_collapse_groups": 17,
+      "n_images_after": 2275,
+      "n_images_before": 2298,
+      "n_images_dropped": 23,
+      "n_negative_patients_after": 729,
+      "n_negative_to_positive": 0,
+      "n_patients_after": 1371,
+      "n_patients_before": 1373,
+      "n_patients_dropped": 2,
+      "n_patients_label_changed": 1,
+      "n_positive_patients_after": 642,
+      "n_positive_to_negative": 1,
+      "representative_rule": "per collapse group keep ONE representative = the member with the lowest img_id in verbatim Unicode code point (Python str) lexicographic order; drop the rest",
+      "threshold": 6
+    },
+    "8": {
+      "checks": {
+        "direction_sum_equals_total": true,
+        "patients_dropped_identity": true,
+        "pos_to_neg_matches_plan_count": true,
+        "total_matches_plan_count": true
+      },
+      "collapse_group_size_distribution": {
+        "11": 1,
+        "2": 23,
+        "3": 1,
+        "8": 1
+      },
+      "kept_rows_digest": "ce32400e150a24f48595611f37036a9e778bf77141653f54ed656ba4779d0c79",
+      "largest_component_size": 11,
+      "n_collapse_groups": 26,
+      "n_images_after": 2256,
+      "n_images_before": 2298,
+      "n_images_dropped": 42,
+      "n_negative_patients_after": 723,
+      "n_negative_to_positive": 0,
+      "n_patients_after": 1364,
+      "n_patients_before": 1373,
+      "n_patients_dropped": 9,
+      "n_patients_label_changed": 1,
+      "n_positive_patients_after": 641,
+      "n_positive_to_negative": 1,
+      "representative_rule": "per collapse group keep ONE representative = the member with the lowest img_id in verbatim Unicode code point (Python str) lexicographic order; drop the rest",
+      "threshold": 8
+    }
+  },
+  "checks": {
+    "10": true,
+    "6": true,
+    "8": true,
+    "all_threshold_checks_true": true
+  },
+  "cross_check_fix1_t7": {
+    "10": {
+      "checks": {
+        "collapse_group_size_distribution_matches_fix1_t7": true,
+        "largest_component_size_matches_fix1_t7": true,
+        "n_images_after_matches_fix1_t7": true,
+        "n_images_dropped_matches_fix1_t7": true,
+        "n_patients_dropped_matches_fix1_t7": true,
+        "n_patients_label_changed_matches_fix1_t7": true,
+        "n_positive_to_negative_matches_fix1_t7": true
+      },
+      "fix1_cell_id": "duplicate_collapsed__dinov2ref__t10__max",
+      "fix1_cell_path": "runs/paper0/fix1-t7/out/cells/duplicate_collapsed__dinov2ref__t10__max.json",
+      "fix1_cell_sha256": "e1ff3deced0c7e4f05dbcf9bd89d42ea171b29e983f19eecf404852c868ce236",
+      "values": {
+        "collapse_group_size_distribution": {
+          "fix1_t7": {
+            "13": 1,
+            "18": 1,
+            "2": 35,
+            "3": 1,
+            "40": 1,
+            "7": 1
+          },
+          "match": true,
+          "new_vm": {
+            "13": 1,
+            "18": 1,
+            "2": 35,
+            "3": 1,
+            "40": 1,
+            "7": 1
+          }
+        },
+        "largest_component_size": {
+          "fix1_t7": 40,
+          "match": true,
+          "new_vm": 40
+        },
+        "n_images_after": {
+          "fix1_t7": 2187,
+          "match": true,
+          "new_vm": 2187
+        },
+        "n_images_dropped": {
+          "fix1_t7": 111,
+          "match": true,
+          "new_vm": 111
+        },
+        "n_patients_dropped": {
+          "fix1_t7": 40,
+          "match": true,
+          "new_vm": 40
+        },
+        "n_patients_label_changed": {
+          "fix1_t7": 3,
+          "match": true,
+          "new_vm": 3
+        },
+        "n_positive_to_negative": {
+          "fix1_t7": 3,
+          "match": true,
+          "new_vm": 3
+        }
+      }
+    },
+    "6": {
+      "checks": {
+        "collapse_group_size_distribution_matches_fix1_t7": true,
+        "largest_component_size_matches_fix1_t7": true,
+        "n_images_after_matches_fix1_t7": true,
+        "n_images_dropped_matches_fix1_t7": true,
+        "n_patients_dropped_matches_fix1_t7": true,
+        "n_patients_label_changed_matches_fix1_t7": true,
+        "n_positive_to_negative_matches_fix1_t7": true
+      },
+      "fix1_cell_id": "duplicate_collapsed__dinov2ref__t6__max",
+      "fix1_cell_path": "runs/paper0/fix1-t7/out/cells/duplicate_collapsed__dinov2ref__t6__max.json",
+      "fix1_cell_sha256": "fca392cd2e19efeca81ddda26b626c5ac4badabfba9ded9250ebcae77ecc4daa",
+      "values": {
+        "collapse_group_size_distribution": {
+          "fix1_t7": {
+            "2": 15,
+            "3": 1,
+            "7": 1
+          },
+          "match": true,
+          "new_vm": {
+            "2": 15,
+            "3": 1,
+            "7": 1
+          }
+        },
+        "largest_component_size": {
+          "fix1_t7": 7,
+          "match": true,
+          "new_vm": 7
+        },
+        "n_images_after": {
+          "fix1_t7": 2275,
+          "match": true,
+          "new_vm": 2275
+        },
+        "n_images_dropped": {
+          "fix1_t7": 23,
+          "match": true,
+          "new_vm": 23
+        },
+        "n_patients_dropped": {
+          "fix1_t7": 2,
+          "match": true,
+          "new_vm": 2
+        },
+        "n_patients_label_changed": {
+          "fix1_t7": 1,
+          "match": true,
+          "new_vm": 1
+        },
+        "n_positive_to_negative": {
+          "fix1_t7": 1,
+          "match": true,
+          "new_vm": 1
+        }
+      }
+    },
+    "8": {
+      "checks": {
+        "collapse_group_size_distribution_matches_fix1_t7": true,
+        "largest_component_size_matches_fix1_t7": true,
+        "n_images_after_matches_fix1_t7": true,
+        "n_images_dropped_matches_fix1_t7": true,
+        "n_patients_dropped_matches_fix1_t7": true,
+        "n_patients_label_changed_matches_fix1_t7": true,
+        "n_positive_to_negative_matches_fix1_t7": true
+      },
+      "fix1_cell_id": "duplicate_collapsed__dinov2ref__t8__max",
+      "fix1_cell_path": "runs/paper0/fix1-t7/out/cells/duplicate_collapsed__dinov2ref__t8__max.json",
+      "fix1_cell_sha256": "7ae72241ed5222365ec4b2a5398c50f6b1ebb332afa65dfa9885c12a76310eb7",
+      "values": {
+        "collapse_group_size_distribution": {
+          "fix1_t7": {
+            "11": 1,
+            "2": 23,
+            "3": 1,
+            "8": 1
+          },
+          "match": true,
+          "new_vm": {
+            "11": 1,
+            "2": 23,
+            "3": 1,
+            "8": 1
+          }
+        },
+        "largest_component_size": {
+          "fix1_t7": 11,
+          "match": true,
+          "new_vm": 11
+        },
+        "n_images_after": {
+          "fix1_t7": 2256,
+          "match": true,
+          "new_vm": 2256
+        },
+        "n_images_dropped": {
+          "fix1_t7": 42,
+          "match": true,
+          "new_vm": 42
+        },
+        "n_patients_dropped": {
+          "fix1_t7": 9,
+          "match": true,
+          "new_vm": 9
+        },
+        "n_patients_label_changed": {
+          "fix1_t7": 1,
+          "match": true,
+          "new_vm": 1
+        },
+        "n_positive_to_negative": {
+          "fix1_t7": 1,
+          "match": true,
+          "new_vm": 1
+        }
+      }
+    }
+  },
+  "hygiene_note": "Per-patient identifier/label rows stripped locally 2026-12-29 (audit B3); aggregate counts preserved.",
+  "metadata_bytes": 316209,
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "post_protocol_header": "POST-PROTOCOL ANALYSIS (added 2026-12-21 after external review; results seen; DEVIATIONS rows 7-8)",
+  "rule": "Same duplicate/collapse rule as fix1-t7: exact groups = equal file sha256; near pairs = 63-bit pHash Hamming <= T; collapse groups = connected components of the graph exact pairs union near pairs; per group keep one representative = lowest img_id in verbatim Unicode code point string order, drop the rest; patients left with no images are dropped; patient labels rebuilt any-positive from kept images. A label change is a remaining patient whose rebuilt label differs from the original cohort label; direction positive_to_negative (1->0) or negative_to_positive (0->1). Largest component = largest collapse group size at that threshold. Values are cross-checked against the fix1-t7 outputs.",
+  "sources": {
+    "fix1_t7_cells": {
+      "duplicate_collapsed__dinov2ref__t10__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/duplicate_collapsed__dinov2ref__t10__max.json",
+        "sha256": "e1ff3deced0c7e4f05dbcf9bd89d42ea171b29e983f19eecf404852c868ce236"
+      },
+      "duplicate_collapsed__dinov2ref__t6__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/duplicate_collapsed__dinov2ref__t6__max.json",
+        "sha256": "fca392cd2e19efeca81ddda26b626c5ac4badabfba9ded9250ebcae77ecc4daa"
+      },
+      "duplicate_collapsed__dinov2ref__t8__max": {
+        "local_path": "runs/paper0/fix1-t7/out/cells/duplicate_collapsed__dinov2ref__t8__max.json",
+        "sha256": "7ae72241ed5222365ec4b2a5398c50f6b1ebb332afa65dfa9885c12a76310eb7"
+      }
+    },
+    "fix1_t7_dup_summary": {
+      "local_path": "runs/paper0/fix1-t7/out/dup_summary.json",
+      "sha256": "8a06fd78559c6246b226caf8536484f9f05f8b8ed880db9ec2dde3429d864285"
+    },
+    "metadata_bytes": 316209,
+    "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527"
+  },
+  "status": "OK",
+  "t4_self_check": {
+    "all_true": true,
+    "checked": true,
+    "match": true,
+    "n_mismatches": 0,
+    "required": {
+      "exact_15_groups": true,
+      "exact_15_pairs": true,
+      "exact_30_images": true,
+      "n_images_unjoined_zero": true,
+      "near_26_groups": true,
+      "near_32_images_cross_patients": true,
+      "near_54_pairs": true,
+      "near_68_images": true,
+      "near_8_groups_cross_patients": true
+    }
+  },
+  "task": "p0-fix5c",
+  "thresholds": [
+    6,
+    8,
+    10
+  ]
+}

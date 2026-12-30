@@ -1,0 +1,6 @@
+protocol: paper0/PROTOCOL.md
+version: 1.0
+sha256: 8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa
+frozen_utc: 2026-12-20T13:44:44Z
+frozen_by: coordinator (Claude main session) after independent re-review FREEZE-READY
+external_registration: none at freeze (user decision 2026-12-20)

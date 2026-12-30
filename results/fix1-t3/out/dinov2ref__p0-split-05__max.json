@@ -1,0 +1,892 @@
+{
+  "alpha": 0.05,
+  "arm_counts": {
+    "A": {
+      "n_images": 2298,
+      "n_negative_patients": 730,
+      "n_patients": 1373,
+      "n_positive_patients": 643
+    },
+    "A_restricted": {
+      "n_images": 1478,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643
+    },
+    "B": {
+      "n_images": 1342,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643
+    },
+    "C": {
+      "n_images": 1342,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643
+    }
+  },
+  "arms": {
+    "A": {
+      "auprc": 0.9031638842830325,
+      "auprc_prevalence_baseline": 0.46831755280407866,
+      "auroc": 0.9135963697564925,
+      "calibration": {
+        "intercept": -0.29862724689009423,
+        "method": "logistic regression of patient label on logit(clip(score, 1e-6, 1-1e-6)); unpenalised intercept",
+        "n_patients": 1373,
+        "slope": 1.1737972661561813
+      },
+      "ci": null,
+      "ci_source": "nested_full_cohort_bootstrap (superseded)",
+      "edge_lambda_warnings": 0,
+      "lambda_by_fold": [
+        {
+          "edge": false,
+          "fold": 0,
+          "inner_auroc": 0.9055129618284321,
+          "inner_scores": [
+            0.8535042738798275,
+            0.852589227127859,
+            0.8570119792503615,
+            0.8683229258731051,
+            0.8916244216682736,
+            0.9055129618284321,
+            0.8948267975989608,
+            0.870566367541111,
+            0.8463321967566555,
+            0.8392971177151963,
+            0.8383761600112486
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1798,
+          "n_val_images": 500
+        },
+        {
+          "edge": false,
+          "fold": 1,
+          "inner_auroc": 0.9132117746129496,
+          "inner_scores": [
+            0.8470214012456108,
+            0.8470210895104011,
+            0.8513104101271547,
+            0.8614370244998936,
+            0.8910205919810066,
+            0.9132117746129496,
+            0.9016113800808682,
+            0.8753203598837518,
+            0.8485534239332837,
+            0.8415191189282294,
+            0.8406317126981805
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1839,
+          "n_val_images": 459
+        },
+        {
+          "edge": false,
+          "fold": 2,
+          "inner_auroc": 0.9103497831352162,
+          "inner_scores": [
+            0.8623467041282001,
+            0.8625549762360787,
+            0.8660836736624139,
+            0.8748769157233723,
+            0.8961918189280395,
+            0.9103497831352162,
+            0.9008350307562907,
+            0.876380739569716,
+            0.8576835412465333,
+            0.8521831730493148,
+            0.8516107150457544
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1829,
+          "n_val_images": 469
+        },
+        {
+          "edge": false,
+          "fold": 3,
+          "inner_auroc": 0.9060854237816447,
+          "inner_scores": [
+            0.8514073115998988,
+            0.8507889014248027,
+            0.8549520529535064,
+            0.8665034174481848,
+            0.8932128473916264,
+            0.9060854237816447,
+            0.8952542814098046,
+            0.8728350702914657,
+            0.8478944464772953,
+            0.8407171276720695,
+            0.8398926090059811
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1864,
+          "n_val_images": 434
+        },
+        {
+          "edge": false,
+          "fold": 4,
+          "inner_auroc": 0.9149782903334039,
+          "inner_scores": [
+            0.8601289611587908,
+            0.8591606533723011,
+            0.8634521386652069,
+            0.87537976280874,
+            0.9016461232370323,
+            0.9149782903334039,
+            0.902768396376351,
+            0.8818534816404136,
+            0.8629437034976807,
+            0.857070946204469,
+            0.8565307798262344
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1862,
+          "n_val_images": 436
+        }
+      ],
+      "n_images": 2298,
+      "n_negative_patients": 730,
+      "n_patients": 1373,
+      "n_positive_patients": 643,
+      "n_valid_boot": 0,
+      "prevalence": 0.46831755280407866,
+      "sensitivity_at_spec_0_90": {
+        "achieved_specificity": 0.8890410958904109,
+        "fn": 168,
+        "fp": 81,
+        "n_neg_patients": 730,
+        "n_pos_patients": 643,
+        "n_predicted_positive": 556,
+        "sensitivity": 0.7387247278382582,
+        "target_specificity": 0.9,
+        "threshold_by_fold": [
+          {
+            "fold": 0,
+            "threshold": 0.6497364310445981
+          },
+          {
+            "fold": 1,
+            "threshold": 0.6702854739756788
+          },
+          {
+            "fold": 2,
+            "threshold": 0.6774063479388789
+          },
+          {
+            "fold": 3,
+            "threshold": 0.664650055597708
+          },
+          {
+            "fold": 4,
+            "threshold": 0.6646718577548065
+          }
+        ],
+        "threshold_percentile": 90.0,
+        "threshold_rule": "per outer fold: 90th percentile (np.percentile linear) of negative training-fold patients' inner-CV out-of-fold patient scores under the same arm and pooling; predict positive iff score >= threshold; pooled OOF sensitivity and achieved specificity over all validation patients",
+        "tn": 649,
+        "tp": 475
+      },
+      "uses_A_fitted_models": false
+    },
+    "A_restricted": {
+      "auprc": 0.9486464868353344,
+      "auprc_prevalence_baseline": 0.8212005108556832,
+      "auroc": 0.8105754276827372,
+      "calibration": {
+        "intercept": 0.9930005590520204,
+        "method": "logistic regression of patient label on logit(clip(score, 1e-6, 1-1e-6)); unpenalised intercept",
+        "n_patients": 783,
+        "slope": 0.7748085284199729
+      },
+      "ci": null,
+      "ci_source": "paired_783_panel_bootstrap (superseded)",
+      "edge_lambda_warnings": 0,
+      "lambda_by_fold": [
+        {
+          "edge": false,
+          "fold": 0,
+          "inner_auroc": 0.9055129618284321,
+          "inner_scores": [
+            0.8535042738798275,
+            0.852589227127859,
+            0.8570119792503615,
+            0.8683229258731051,
+            0.8916244216682736,
+            0.9055129618284321,
+            0.8948267975989608,
+            0.870566367541111,
+            0.8463321967566555,
+            0.8392971177151963,
+            0.8383761600112486
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1798,
+          "n_val_images": 500
+        },
+        {
+          "edge": false,
+          "fold": 1,
+          "inner_auroc": 0.9132117746129496,
+          "inner_scores": [
+            0.8470214012456108,
+            0.8470210895104011,
+            0.8513104101271547,
+            0.8614370244998936,
+            0.8910205919810066,
+            0.9132117746129496,
+            0.9016113800808682,
+            0.8753203598837518,
+            0.8485534239332837,
+            0.8415191189282294,
+            0.8406317126981805
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1839,
+          "n_val_images": 459
+        },
+        {
+          "edge": false,
+          "fold": 2,
+          "inner_auroc": 0.9103497831352162,
+          "inner_scores": [
+            0.8623467041282001,
+            0.8625549762360787,
+            0.8660836736624139,
+            0.8748769157233723,
+            0.8961918189280395,
+            0.9103497831352162,
+            0.9008350307562907,
+            0.876380739569716,
+            0.8576835412465333,
+            0.8521831730493148,
+            0.8516107150457544
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1829,
+          "n_val_images": 469
+        },
+        {
+          "edge": false,
+          "fold": 3,
+          "inner_auroc": 0.9060854237816447,
+          "inner_scores": [
+            0.8514073115998988,
+            0.8507889014248027,
+            0.8549520529535064,
+            0.8665034174481848,
+            0.8932128473916264,
+            0.9060854237816447,
+            0.8952542814098046,
+            0.8728350702914657,
+            0.8478944464772953,
+            0.8407171276720695,
+            0.8398926090059811
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1864,
+          "n_val_images": 434
+        },
+        {
+          "edge": false,
+          "fold": 4,
+          "inner_auroc": 0.9149782903334039,
+          "inner_scores": [
+            0.8601289611587908,
+            0.8591606533723011,
+            0.8634521386652069,
+            0.87537976280874,
+            0.9016461232370323,
+            0.9149782903334039,
+            0.902768396376351,
+            0.8818534816404136,
+            0.8629437034976807,
+            0.857070946204469,
+            0.8565307798262344
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1862,
+          "n_val_images": 436
+        }
+      ],
+      "n_images": 1478,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643,
+      "n_valid_boot": 0,
+      "prevalence": 0.8212005108556832,
+      "sensitivity_at_spec_0_90": {
+        "achieved_specificity": 0.9214285714285714,
+        "fn": 323,
+        "fp": 11,
+        "n_neg_patients": 140,
+        "n_pos_patients": 643,
+        "n_predicted_positive": 331,
+        "sensitivity": 0.4976671850699845,
+        "target_specificity": 0.9,
+        "threshold_by_fold": [
+          {
+            "fold": 0,
+            "threshold": 0.875922471516121
+          },
+          {
+            "fold": 1,
+            "threshold": 0.8297790041545936
+          },
+          {
+            "fold": 2,
+            "threshold": 0.8366266179305155
+          },
+          {
+            "fold": 3,
+            "threshold": 0.8292379457986203
+          },
+          {
+            "fold": 4,
+            "threshold": 0.8743016648222629
+          }
+        ],
+        "threshold_percentile": 90.0,
+        "threshold_rule": "per outer fold: 90th percentile (np.percentile linear) of negative training-fold patients' inner-CV out-of-fold patient scores under the same arm and pooling; predict positive iff score >= threshold; pooled OOF sensitivity and achieved specificity over all validation patients",
+        "tn": 129,
+        "tp": 320
+      },
+      "uses_A_fitted_models": true
+    },
+    "B": {
+      "auprc": 0.9520431845278756,
+      "auprc_prevalence_baseline": 0.8212005108556832,
+      "auroc": 0.8210508775827595,
+      "calibration": {
+        "intercept": 1.0157640772400136,
+        "method": "logistic regression of patient label on logit(clip(score, 1e-6, 1-1e-6)); unpenalised intercept",
+        "n_patients": 783,
+        "slope": 0.8041647893733378
+      },
+      "ci": null,
+      "ci_source": "paired_783_panel_bootstrap (superseded)",
+      "edge_lambda_warnings": 0,
+      "lambda_by_fold": [
+        {
+          "edge": false,
+          "fold": 0,
+          "inner_auroc": 0.9055129618284321,
+          "inner_scores": [
+            0.8535042738798275,
+            0.852589227127859,
+            0.8570119792503615,
+            0.8683229258731051,
+            0.8916244216682736,
+            0.9055129618284321,
+            0.8948267975989608,
+            0.870566367541111,
+            0.8463321967566555,
+            0.8392971177151963,
+            0.8383761600112486
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1798,
+          "n_val_images": 500
+        },
+        {
+          "edge": false,
+          "fold": 1,
+          "inner_auroc": 0.9132117746129496,
+          "inner_scores": [
+            0.8470214012456108,
+            0.8470210895104011,
+            0.8513104101271547,
+            0.8614370244998936,
+            0.8910205919810066,
+            0.9132117746129496,
+            0.9016113800808682,
+            0.8753203598837518,
+            0.8485534239332837,
+            0.8415191189282294,
+            0.8406317126981805
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1839,
+          "n_val_images": 459
+        },
+        {
+          "edge": false,
+          "fold": 2,
+          "inner_auroc": 0.9103497831352162,
+          "inner_scores": [
+            0.8623467041282001,
+            0.8625549762360787,
+            0.8660836736624139,
+            0.8748769157233723,
+            0.8961918189280395,
+            0.9103497831352162,
+            0.9008350307562907,
+            0.876380739569716,
+            0.8576835412465333,
+            0.8521831730493148,
+            0.8516107150457544
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1829,
+          "n_val_images": 469
+        },
+        {
+          "edge": false,
+          "fold": 3,
+          "inner_auroc": 0.9060854237816447,
+          "inner_scores": [
+            0.8514073115998988,
+            0.8507889014248027,
+            0.8549520529535064,
+            0.8665034174481848,
+            0.8932128473916264,
+            0.9060854237816447,
+            0.8952542814098046,
+            0.8728350702914657,
+            0.8478944464772953,
+            0.8407171276720695,
+            0.8398926090059811
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1864,
+          "n_val_images": 434
+        },
+        {
+          "edge": false,
+          "fold": 4,
+          "inner_auroc": 0.9149782903334039,
+          "inner_scores": [
+            0.8601289611587908,
+            0.8591606533723011,
+            0.8634521386652069,
+            0.87537976280874,
+            0.9016461232370323,
+            0.9149782903334039,
+            0.902768396376351,
+            0.8818534816404136,
+            0.8629437034976807,
+            0.857070946204469,
+            0.8565307798262344
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1862,
+          "n_val_images": 436
+        }
+      ],
+      "n_images": 1342,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643,
+      "n_valid_boot": 0,
+      "prevalence": 0.8212005108556832,
+      "sensitivity_at_spec_0_90": {
+        "achieved_specificity": 0.9285714285714286,
+        "fn": 309,
+        "fp": 10,
+        "n_neg_patients": 140,
+        "n_pos_patients": 643,
+        "n_predicted_positive": 344,
+        "sensitivity": 0.5194401244167963,
+        "target_specificity": 0.9,
+        "threshold_by_fold": [
+          {
+            "fold": 0,
+            "threshold": 0.8638644589321984
+          },
+          {
+            "fold": 1,
+            "threshold": 0.8159416670092416
+          },
+          {
+            "fold": 2,
+            "threshold": 0.8220528701868979
+          },
+          {
+            "fold": 3,
+            "threshold": 0.8200758560834528
+          },
+          {
+            "fold": 4,
+            "threshold": 0.8704926768191633
+          }
+        ],
+        "threshold_percentile": 90.0,
+        "threshold_rule": "per outer fold: 90th percentile (np.percentile linear) of negative training-fold patients' inner-CV out-of-fold patient scores under the same arm and pooling; predict positive iff score >= threshold; pooled OOF sensitivity and achieved specificity over all validation patients",
+        "tn": 130,
+        "tp": 334
+      },
+      "uses_A_fitted_models": true
+    },
+    "C": {
+      "auprc": 0.9358903922403321,
+      "auprc_prevalence_baseline": 0.8212005108556832,
+      "auroc": 0.7994223505887579,
+      "calibration": {
+        "intercept": -0.6287726239296996,
+        "method": "logistic regression of patient label on logit(clip(score, 1e-6, 1-1e-6)); unpenalised intercept",
+        "n_patients": 783,
+        "slope": 1.3900432187400662
+      },
+      "ci": null,
+      "ci_source": "paired_783_panel_bootstrap (superseded)",
+      "edge_lambda_warnings": 0,
+      "lambda_by_fold": [
+        {
+          "edge": false,
+          "fold": 0,
+          "inner_auroc": 0.8157654963118834,
+          "inner_scores": [
+            0.7474759805751652,
+            0.7415948982939632,
+            0.743552318790162,
+            0.7508842535240746,
+            0.7609162523192143,
+            0.7985445868970044,
+            0.8157654963118834,
+            0.7809503758824329,
+            0.7500746497137749,
+            0.7453993468017468,
+            0.745200746391076
+          ],
+          "lambda": 1.0,
+          "lambda_index": 6,
+          "n_train_images": 1047,
+          "n_val_images": 295
+        },
+        {
+          "edge": false,
+          "fold": 1,
+          "inner_auroc": 0.8107846992758718,
+          "inner_scores": [
+            0.7372173571077053,
+            0.7407028833309899,
+            0.7418211517505625,
+            0.7433486097440944,
+            0.7555210383858266,
+            0.7908382179766593,
+            0.8107846992758718,
+            0.7798329408042743,
+            0.7500494322975253,
+            0.746333771266873,
+            0.7464018779879078
+          ],
+          "lambda": 1.0,
+          "lambda_index": 6,
+          "n_train_images": 1065,
+          "n_val_images": 277
+        },
+        {
+          "edge": false,
+          "fold": 2,
+          "inner_auroc": 0.8144240590615829,
+          "inner_scores": [
+            0.754030476793849,
+            0.7528498592848307,
+            0.7560892172961139,
+            0.7624984376952881,
+            0.77967409246258,
+            0.809518960991945,
+            0.8144240590615829,
+            0.7830863814436989,
+            0.7601641389653879,
+            0.7554642954113494,
+            0.7551238207293054
+          ],
+          "lambda": 1.0,
+          "lambda_index": 6,
+          "n_train_images": 1065,
+          "n_val_images": 277
+        },
+        {
+          "edge": false,
+          "fold": 3,
+          "inner_auroc": 0.7981128116787031,
+          "inner_scores": [
+            0.7353524812827138,
+            0.7323974690253761,
+            0.7339765675036993,
+            0.7379314914198636,
+            0.7522747852205216,
+            0.7809381832637646,
+            0.7981128116787031,
+            0.772418229201175,
+            0.7444024823869786,
+            0.73953267519159,
+            0.7388171116853287
+          ],
+          "lambda": 1.0,
+          "lambda_index": 6,
+          "n_train_images": 1092,
+          "n_val_images": 250
+        },
+        {
+          "edge": false,
+          "fold": 4,
+          "inner_auroc": 0.8311588103254771,
+          "inner_scores": [
+            0.7648736294569629,
+            0.7656749115082448,
+            0.7673692048692049,
+            0.7733801692135025,
+            0.7908518950185617,
+            0.8311588103254771,
+            0.8294861003194337,
+            0.7998143831477166,
+            0.7715806569973236,
+            0.7669375377708711,
+            0.7662064016230682
+          ],
+          "lambda": 0.1,
+          "lambda_index": 5,
+          "n_train_images": 1099,
+          "n_val_images": 243
+        }
+      ],
+      "n_images": 1342,
+      "n_negative_patients": 140,
+      "n_patients": 783,
+      "n_positive_patients": 643,
+      "n_valid_boot": 0,
+      "prevalence": 0.8212005108556832,
+      "sensitivity_at_spec_0_90": {
+        "achieved_specificity": 0.8785714285714286,
+        "fn": 304,
+        "fp": 17,
+        "n_neg_patients": 140,
+        "n_pos_patients": 643,
+        "n_predicted_positive": 356,
+        "sensitivity": 0.5272161741835147,
+        "target_specificity": 0.9,
+        "threshold_by_fold": [
+          {
+            "fold": 0,
+            "threshold": 0.8753712631986658
+          },
+          {
+            "fold": 1,
+            "threshold": 0.8807541136575769
+          },
+          {
+            "fold": 2,
+            "threshold": 0.8689166650500282
+          },
+          {
+            "fold": 3,
+            "threshold": 0.8840233227336669
+          },
+          {
+            "fold": 4,
+            "threshold": 0.930277924930549
+          }
+        ],
+        "threshold_percentile": 90.0,
+        "threshold_rule": "per outer fold: 90th percentile (np.percentile linear) of negative training-fold patients' inner-CV out-of-fold patient scores under the same arm and pooling; predict positive iff score >= threshold; pooled OOF sensitivity and achieved specificity over all validation patients",
+        "tn": 123,
+        "tp": 339
+      },
+      "uses_A_fitted_models": false
+    }
+  },
+  "backbone": "dinov2ref",
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "config_id": "dinov2ref__p0-split-05__max",
+  "data": {
+    "fold_sizes": [
+      500,
+      459,
+      469,
+      434,
+      436
+    ],
+    "fold_sizes_biopsied": [
+      295,
+      277,
+      277,
+      250,
+      243
+    ],
+    "n_biopsied_images": 1342,
+    "n_biopsied_patients": 783,
+    "n_images": 2298,
+    "n_images_A_restricted": 1478,
+    "n_negative_patients": 730,
+    "n_patient_label_changes_vs_all_images": 0,
+    "n_patients": 1373,
+    "n_positive_patients": 643,
+    "patients_crossing_outer_folds": 0
+  },
+  "elapsed_s": 40.97,
+  "feature_dim": 768,
+  "features_sha256": "becf7696a3b45ac25030a3654e0645bdbbe9d800e7361bdbac1c3f3311f37632",
+  "freeze_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+  "kernel": {
+    "kernel_slug": "rg-step0",
+    "kernel_version": 7
+  },
+  "kernel_slug": "rg-step0",
+  "kernel_version": 7,
+  "mechanism": {
+    "auc_pos_vs_all_neg": 0.9135963697564925,
+    "auc_pos_vs_removed_neg": 0.938042017028231,
+    "auc_pos_vs_retained_neg": 0.8105754276827372,
+    "by_negative_diagnosis": {
+      "ACK": {
+        "auc_pos_vs_removed": 0.9367272693908072,
+        "auc_pos_vs_retained": 0.7589926252947374,
+        "mean_score_removed": 0.23332254727626367,
+        "mean_score_retained": 0.5269770689772986,
+        "n_removed": 339,
+        "n_retained": 93
+      },
+      "NEV": {
+        "auc_pos_vs_removed": 0.9450690347013642,
+        "auc_pos_vs_retained": 0.9271273050433237,
+        "mean_score_removed": 0.21483778416321325,
+        "mean_score_retained": 0.25785401107158024,
+        "n_removed": 131,
+        "n_retained": 35
+      },
+      "SEK": {
+        "auc_pos_vs_removed": 0.934085018144116,
+        "auc_pos_vs_retained": 0.8703991705546915,
+        "mean_score_removed": 0.2425674766389797,
+        "mean_score_retained": 0.3532310938093088,
+        "n_removed": 120,
+        "n_retained": 12
+      }
+    },
+    "delta_select_estimate": 0.10302094207375528,
+    "delta_select_from_A_scores": 0.10302094207375534,
+    "fraction_removed": 0.8082191780821918,
+    "identity_applicable": true,
+    "identity_estimate": 0.10302094207375528,
+    "identity_residual": 5.551115123125783e-17,
+    "identity_tolerance": 1e-09,
+    "n_positives": 643,
+    "n_positives_retained": 643,
+    "n_removed_negatives": 590,
+    "n_retained_negatives": 140,
+    "n_total_negatives": 730,
+    "negative_patient_diagnosis_rule": "negative patient diagnosis = most frequent benign diagnostic among that patient's images; ties broken by lexicographically smallest diagnosis string"
+  },
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "method": {
+    "arms": {
+      "A": "train all images, evaluate all images, all patients",
+      "A_restricted": "A's fitted models, all images of the 783 biopsied-image patients",
+      "B": "A's fitted models, biopsied images only, the 783 biopsied-image patients",
+      "C": "refit on biopsied images only, evaluated on biopsied images of the 783 patients"
+    },
+    "auprc": "sklearn.metrics.average_precision_score on pooled OOF patient scores; prevalence stated as baseline",
+    "auroc": "sklearn.metrics.roc_auc_score on pooled OOF patient scores; 0.5 for one class",
+    "calibration": "logistic regression of patient label on logit(clip(score, 1e-6, 1-1e-6)); slope primary, intercept descriptive",
+    "ci_sources": {
+      "A": "nested full-cohort bootstrap",
+      "A_restricted": "paired 783-patient panel bootstrap",
+      "B": "paired 783-patient panel bootstrap",
+      "C": "paired 783-patient panel bootstrap"
+    },
+    "decomposition": "A - B = Delta_select + Delta_images checked to float tolerance 1e-12",
+    "fit": "L2 logistic regression, unpenalised intercept, mean(log(1+exp(z)) - y*z) + 0.5*lambda*||w||^2, L-BFGS-B maxiter=500 gtol=1e-06 ftol=1e-12",
+    "freeze_gate": "real-data runs require paper0/FREEZE.txt whose recorded sha256 equals sha256(PROTOCOL.md at run time); verified before kernel emit",
+    "image_positive_rule": "diagnostic in {BCC,SCC,MEL}",
+    "inner_fold_rule": "patient-grouped stratified, k=max(2,min(4,min(n_pos,n_neg))); within class order sha256('1:'+patient_id), round-robin to least-loaded fold",
+    "inner_fold_seed": 1,
+    "inner_folds_max": 4,
+    "lambda_grid": [
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "lambda_selection": "per outer fold inner-CV mean validation patient AUROC under the config pooling; argmax, first on ties; edge flag at index 0 or 10",
+    "n_folds": 5,
+    "outer_fold_rule": "int(sha256('p0-split-05|'+patient_id).hexdigest(), 16) % 5",
+    "patient_positive_rule": "any included image positive",
+    "patient_score_rule": "max image probability among the arm's included images",
+    "pooling": "max",
+    "primary_delta_select_bootstrap": {
+      "alpha": 0.05,
+      "ci": "np.percentile linear at alpha/2 and 1-alpha/2",
+      "cluster": "patient",
+      "n_boot": 2000,
+      "one_class_rule": "draw dropped when the full draw or the restricted draw lacks a class",
+      "scheme": "nested: draw the full cohort with replacement (multiplicity preserved); A term over all drawn copies, A-restricted term over drawn copies belonging to the 783-patient panel; both terms on the same draw",
+      "seed": 20261220
+    },
+    "protocol_ci": "the only protocol CI is protocol_bootstrap over the 10 p0-split partitions (seed 20261220, 5000 draws); the per-config nested/paired bootstrap is superseded and tagged superseded_not_protocol_ci",
+    "secondary_bootstrap": {
+      "alpha": 0.05,
+      "cluster": "patient",
+      "n_boot": 2000,
+      "scheme": "paired same-draw bootstrap on the 783-patient panel; A_restricted, B and C on the same draw",
+      "seed": 20261220
+    },
+    "sensitivity": "target specificity 0.90 fixed in code; threshold per outer fold = 90th percentile (np.percentile linear) of negative training-fold patients' inner-CV out-of-fold patient scores within the same arm and pooling; predict positive iff score >= threshold; pooled OOF sensitivity and achieved specificity reported",
+    "standardisation": "per fit on training rows; mu=mean; sd=std (ddof=0), 1 where sd < 1e-8",
+    "unit": "patient"
+  },
+  "n_boot": 2000,
+  "n_valid_boot": 0,
+  "n_valid_boot_panel": 0,
+  "per_config_bootstrap": false,
+  "pooling": "max",
+  "primary_delta_select": {
+    "ci": null,
+    "n_valid_boot": 0,
+    "point": 0.10302094207375534,
+    "protocol_ci_source": "protocol_bootstrap__<backbone>__<pooling>.json",
+    "superseded_not_protocol_ci": true
+  },
+  "protocol_sha256": "8cbe80aed184fbd8f96a51e520796d45076b5bcbf647dad98075d008c9a9f7aa",
+  "salt": "p0-split-05",
+  "secondary_deltas": {
+    "decomposition": {
+      "A_minus_B": 0.09254549217373298,
+      "abs_error": 0.0,
+      "delta_select_plus_delta_images": 0.09254549217373298,
+      "tolerance": 1e-12,
+      "within_tolerance": true
+    },
+    "delta_images": {
+      "ci": null,
+      "n_valid_boot": 0,
+      "point": -0.01047544990002236,
+      "superseded_not_protocol_ci": true
+    },
+    "delta_train": {
+      "ci": null,
+      "n_valid_boot": 0,
+      "point": 0.02162852699400164,
+      "superseded_not_protocol_ci": true
+    }
+  },
+  "seed": 20261220,
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "status": "OK",
+  "task": "p0-fix1-t3"
+}

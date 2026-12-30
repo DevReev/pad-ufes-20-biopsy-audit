@@ -1,0 +1,367 @@
+{
+  "counts": {
+    "confirm_type": {
+      "image_counts_all": {
+        "histopathology": 1961,
+        "serial imaging showing no change": 20513,
+        "single image expert consensus": 9757
+      },
+      "missing": 0
+    },
+    "feasibility_gate": {
+      "every_positive_image_biopsied": true,
+      "pass": true,
+      "positive_images_biopsied": 576,
+      "positive_images_not_biopsied": 0,
+      "positive_images_total": 576,
+      "positive_patients": 423,
+      "positive_patients_pass": true,
+      "removed_negative_patients": 1141,
+      "removed_negative_patients_pass": true,
+      "retained_negative_patients": 476,
+      "retained_negative_patients_pass": true,
+      "thresholds": {
+        "positive_patients": 200,
+        "removed_negative_patients": 100,
+        "retained_negative_patients": 100
+      }
+    },
+    "gate_pass": true,
+    "groups": {
+      "by_group": {
+        "positive": {
+          "biopsied_images": 1044,
+          "confirm_type_image_counts": {
+            "histopathology": 1044,
+            "serial imaging showing no change": 3842,
+            "single image expert consensus": 1826
+          },
+          "images": 6712,
+          "images_per_patient": {
+            "max": 115,
+            "mean": 15.8676,
+            "median": 12.0,
+            "min": 3,
+            "n_patients": 423,
+            "total_images": 6712
+          },
+          "licence_image_counts": {
+            "CC-BY": 2552,
+            "CC-BY-NC": 4160
+          },
+          "non_biopsied_images": 5668,
+          "patients": 423,
+          "source_image_counts": {
+            "Department of Dermatology, Hospital Clínic de Barcelona": 3237,
+            "Memorial Sloan Kettering Cancer Center": 2225,
+            "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera": 504,
+            "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre": 327,
+            "ViDIR Group, Department of Dermatology, Medical University of Vienna": 419
+          }
+        },
+        "removed_negative": {
+          "biopsied_images": 0,
+          "confirm_type_image_counts": {
+            "serial imaging showing no change": 12804,
+            "single image expert consensus": 2022
+          },
+          "images": 14826,
+          "images_per_patient": {
+            "max": 115,
+            "mean": 12.9939,
+            "median": 9.0,
+            "min": 3,
+            "n_patients": 1141,
+            "total_images": 14826
+          },
+          "licence_image_counts": {
+            "CC-BY": 7448,
+            "CC-BY-NC": 7378
+          },
+          "non_biopsied_images": 14826,
+          "patients": 1141,
+          "source_image_counts": {
+            "Department of Dermatology, Hospital Clínic de Barcelona": 2721,
+            "Memorial Sloan Kettering Cancer Center": 1978,
+            "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera": 1072,
+            "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre": 5470,
+            "ViDIR Group, Department of Dermatology, Medical University of Vienna": 3585
+          }
+        },
+        "retained_negative": {
+          "biopsied_images": 917,
+          "confirm_type_image_counts": {
+            "histopathology": 917,
+            "serial imaging showing no change": 3867,
+            "single image expert consensus": 5909
+          },
+          "images": 10693,
+          "images_per_patient": {
+            "max": 102,
+            "mean": 22.4643,
+            "median": 20.0,
+            "min": 2,
+            "n_patients": 476,
+            "total_images": 10693
+          },
+          "licence_image_counts": {
+            "CC-BY": 8665,
+            "CC-BY-NC": 2028
+          },
+          "non_biopsied_images": 9776,
+          "patients": 476,
+          "source_image_counts": {
+            "Department of Dermatology, Hospital Clínic de Barcelona": 1353,
+            "Memorial Sloan Kettering Cancer Center": 6430,
+            "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera": 305,
+            "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre": 2235,
+            "ViDIR Group, Department of Dermatology, Medical University of Vienna": 370
+          }
+        }
+      },
+      "images": {
+        "negative_total": 31655,
+        "positive": 576,
+        "removed_negative": 14826,
+        "retained_negative": 10693,
+        "total": 32231
+      },
+      "negative_patient_split": {
+        "all_images_biopsied": 12,
+        "any_image_biopsied": 476,
+        "mixed_biopsied_and_not": 464,
+        "no_image_biopsied": 1141
+      },
+      "patients": {
+        "negative_total": 1617,
+        "positive": 423,
+        "removed_negative": 1141,
+        "retained_negative": 476,
+        "total": 2040
+      }
+    },
+    "header": "REPLICATION ON ISIC 2020 (PROTOCOL-R1, locked 2026-12-29 before scoring; not registered)",
+    "images_per_patient_by_group": {
+      "positive": {
+        "max": 115,
+        "mean": 15.8676,
+        "median": 12.0,
+        "min": 3,
+        "n_patients": 423,
+        "total_images": 6712
+      },
+      "removed_negative": {
+        "max": 115,
+        "mean": 12.9939,
+        "median": 9.0,
+        "min": 3,
+        "n_patients": 1141,
+        "total_images": 14826
+      },
+      "retained_negative": {
+        "max": 102,
+        "mean": 22.4643,
+        "median": 20.0,
+        "min": 2,
+        "n_patients": 476,
+        "total_images": 10693
+      }
+    },
+    "indeterminate": {
+      "by_confirm_type": {
+        "histopathology": 3
+      },
+      "by_target": {
+        "0": 3
+      },
+      "diagnosis_1_indeterminate_images": 3,
+      "diagnosis_1_indeterminate_patients": 3,
+      "note": "followed official target; kept in cohort"
+    },
+    "licence": {
+      "image_counts": {
+        "CC-BY": 18665,
+        "CC-BY-NC": 13566
+      },
+      "patient_counts": {
+        "CC-BY": 811,
+        "CC-BY-NC": 1229
+      }
+    },
+    "missing_fields": {
+      "archive_patient_id_conflicts": 0,
+      "archive_patient_id_missing": 0,
+      "archive_row_missing": 0,
+      "attribution_missing": 0,
+      "confirm_type_missing": 0,
+      "diagnosis_1_missing": 0,
+      "licence_missing": 0
+    },
+    "protocol_sha256": "dd6d01a7522ef837273d5c8db2fa66c080b36aa7c66203e4f5891b18b1291b1b",
+    "source": {
+      "by_group": {
+        "Department of Dermatology, Hospital Clínic de Barcelona": {
+          "positive": 134,
+          "removed_negative": 172,
+          "retained_negative": 50
+        },
+        "Memorial Sloan Kettering Cancer Center": {
+          "positive": 148,
+          "removed_negative": 102,
+          "retained_negative": 257
+        },
+        "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera": {
+          "positive": 98,
+          "removed_negative": 272,
+          "retained_negative": 71
+        },
+        "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre": {
+          "positive": 9,
+          "removed_negative": 227,
+          "retained_negative": 68
+        },
+        "ViDIR Group, Department of Dermatology, Medical University of Vienna": {
+          "positive": 34,
+          "removed_negative": 368,
+          "retained_negative": 30
+        }
+      },
+      "image_counts": {
+        "Department of Dermatology, Hospital Clínic de Barcelona": 7311,
+        "Memorial Sloan Kettering Cancer Center": 10633,
+        "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera": 1881,
+        "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre": 8032,
+        "ViDIR Group, Department of Dermatology, Medical University of Vienna": 4374
+      },
+      "patient_counts": {
+        "Department of Dermatology, Hospital Clínic de Barcelona": 356,
+        "Memorial Sloan Kettering Cancer Center": 507,
+        "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera": 441,
+        "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre": 304,
+        "ViDIR Group, Department of Dermatology, Medical University of Vienna": 432
+      }
+    },
+    "source_by_biopsy_status": {
+      "Department of Dermatology, Hospital Clínic de Barcelona": {
+        "biopsied_images": 451,
+        "negative_images": 7132,
+        "non_biopsied_images": 6860,
+        "positive_images": 179
+      },
+      "Memorial Sloan Kettering Cancer Center": {
+        "biopsied_images": 961,
+        "negative_images": 10422,
+        "non_biopsied_images": 9672,
+        "positive_images": 211
+      },
+      "Sydney Melanoma Diagnostic Center at Royal Prince Alfred Hospital, Pascale Guitera": {
+        "biopsied_images": 321,
+        "negative_images": 1747,
+        "non_biopsied_images": 1560,
+        "positive_images": 134
+      },
+      "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre": {
+        "biopsied_images": 143,
+        "negative_images": 8023,
+        "non_biopsied_images": 7889,
+        "positive_images": 9
+      },
+      "ViDIR Group, Department of Dermatology, Medical University of Vienna": {
+        "biopsied_images": 85,
+        "negative_images": 4331,
+        "non_biopsied_images": 4289,
+        "positive_images": 43
+      }
+    },
+    "stamp": "RESEARCH ONLY - NON-COMMERCIAL (part of ISIC 2020 is CC BY-NC)"
+  },
+  "header": "REPLICATION ON ISIC 2020 (PROTOCOL-R1, locked 2026-12-29 before scoring; not registered)",
+  "protocol_sha256": "dd6d01a7522ef837273d5c8db2fa66c080b36aa7c66203e4f5891b18b1291b1b",
+  "source": {
+    "archive_api": {
+      "api": {
+        "endpoint": "https://api.isic-archive.com/api/v2/images/search/?collections=70",
+        "first_top_keys": [
+          "attribution",
+          "copyright_license",
+          "files",
+          "isic_id",
+          "metadata",
+          "public"
+        ],
+        "flattened_metadata_keys": [
+          "acquisition_day",
+          "age_approx",
+          "anatom_site_1",
+          "concomitant_biopsy",
+          "diagnosis_1",
+          "diagnosis_confirm_type",
+          "image_manipulation",
+          "image_type",
+          "lesion_id",
+          "patient_id",
+          "pixels_x",
+          "pixels_y",
+          "sex"
+        ],
+        "n_complete_records": 33126,
+        "n_records": 33126,
+        "pages": 332,
+        "reported_total": 33126
+      },
+      "common_isic_ids_api_csv": 33126,
+      "csv": {
+        "bytes": 7829945,
+        "n_cols": 30,
+        "n_records": 33126,
+        "status": 200
+      },
+      "mode": "api_v2_images_search_cursor",
+      "n_records": 33126
+    },
+    "counts_selfcheck": {
+      "n_checked": 12,
+      "n_rows": 32231,
+      "ok": true,
+      "problems": []
+    },
+    "duplicates": {
+      "bytes": 11500,
+      "sha256": "ddfd6c2d42430bd3581f3b2116bdb1433462a7109c715a02bf7f51115fcfabce",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2020/ISIC_2020_Training_Duplicates.csv"
+    },
+    "groundtruth_v2": {
+      "bytes": 2387418,
+      "sha256": "a1c7c97c59e5f49232dfe3b6f6817efaaee5dbf9bcb4ce584c1889e641be5c4e",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2020/ISIC_2020_Training_GroundTruth_v2.csv"
+    },
+    "plan": {
+      "after_sealed_images": 32656,
+      "after_sealed_patients": 2040,
+      "collapse_rule": "official duplicates pairs restricted to the permitted bed -> connected components; keep the image with minimum sha256('p0-r1a-dup|'+image_name)",
+      "duplicate_groups_collapsed": 425,
+      "duplicate_groups_size_histogram": {
+        "2": 425
+      },
+      "duplicate_images_removed": 425,
+      "duplicate_pairs_both_in_plan": 425,
+      "duplicate_pairs_touching_plan": 425,
+      "kept_images": 32231,
+      "kept_patients": 2040,
+      "official_duplicate_pairs": 425,
+      "raw_images": 33126,
+      "raw_patients": 2056,
+      "sealed_overlap_asserted_zero": true,
+      "sealed_overlap_images_excluded": 470,
+      "sealed_overlap_patients_excluded": 16,
+      "sealed_patients_after_exclusion": 0
+    },
+    "sealed_manifest": {
+      "bytes": 11491,
+      "n_hashes": 121,
+      "sha256": "d9c51034748d296e01bcfeabcec9ddb00bb7e182edbf22a8e155f2229e66eb15"
+    }
+  },
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL (part of ISIC 2020 is CC BY-NC)",
+  "task": "p0-r1a"
+}

@@ -1,0 +1,226 @@
+{
+  "accelerator": "GPU",
+  "aggregate_only_assertion": "passed",
+  "banner": "EXPLORATORY - DEV DATA, SEEN - NOT A CERTIFICATE",
+  "batch_size": 32,
+  "batches": {
+    "max_batch_s": 4.394,
+    "mean_batch_s": 0.6547,
+    "n_batches_computed": 72,
+    "n_batches_skipped": 0,
+    "n_batches_total": 72,
+    "n_corrupt_checkpoints": 0
+  },
+  "columns_read": [
+    "img_id"
+  ],
+  "dataset": {
+    "created": true,
+    "private_metadata": true,
+    "publish": {
+      "action": "create",
+      "created": true,
+      "dataset_ref": "p0author/p0-rob-feat-clip",
+      "ok": true,
+      "private_metadata": true,
+      "returncode": 0,
+      "staged_files": [
+        "features_clip.npz",
+        "features_clip_manifest.json"
+      ],
+      "stderr_tail": "",
+      "stdout_tail": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)\nYour private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/p0author/p0-rob-feat-clip\n",
+      "ts_utc": "2026-12-20T14:26:20Z",
+      "version": 1
+    },
+    "publish_s": 8.731,
+    "slug": "p0author/p0-rob-feat-clip",
+    "verified_private": true,
+    "verified_utc": "2026-12-20T14:28:11Z",
+    "version": 1
+  },
+  "device": "cuda",
+  "device_count": 2,
+  "dim": 768,
+  "embed_dtype": "float32",
+  "embed_shape": [
+    2298,
+    768
+  ],
+  "embedding_note": "CLIPVisionModel.pooler_output: ViT-B/16 image-encoder pooled output (768-d hidden size; post-LayerNorm CLS token). The 512-d text projection is intentionally NOT applied: it maps into the shared text-image contrastive space for text alignment and is not part of the image encoder.",
+  "encode_s": 372.526,
+  "eval_mode": true,
+  "feature_file": {
+    "bytes": 7070290,
+    "name": "features_clip.npz",
+    "sha256": "2b21d9ba31dc6417a46cd3f2ca743a75518271a353dcd0af61c0148a28efd934"
+  },
+  "feature_npz_members": [
+    "banner",
+    "dim",
+    "embed",
+    "gpu_type",
+    "hf_revision",
+    "library_versions",
+    "model_id",
+    "n_done",
+    "n_failed",
+    "n_images",
+    "pooling",
+    "preprocessing",
+    "row_order",
+    "stamp",
+    "task",
+    "weight_sha256"
+  ],
+  "feature_reload_ok": true,
+  "finished_utc": "2026-12-20T14:26:20Z",
+  "finite": true,
+  "gpu_type": "Tesla T4",
+  "hf_revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "kernel_slug": "hd-canary",
+  "kernel_version": 19,
+  "labels_read": false,
+  "library_versions": {
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.1.3",
+    "pillow": "13.0.0",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "metadata_bytes": 316209,
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "model_id": "openai/clip-vit-base-patch16",
+  "model_licence": "MIT",
+  "n_done": 2298,
+  "n_duplicate_image_keys": 0,
+  "n_failed": 0,
+  "n_images": 2298,
+  "n_images_unique_keys": 2298,
+  "n_metadata_rows": 2298,
+  "n_metadata_without_image": 0,
+  "n_unjoined": 0,
+  "no_grad": true,
+  "pip_installed": false,
+  "platform": "Kaggle GPU",
+  "pooling": "pooler_output",
+  "preprocessing": {
+    "config_verbatim": {
+      "crop_size": {
+        "height": 224,
+        "width": 224
+      },
+      "do_center_crop": true,
+      "do_convert_rgb": true,
+      "do_normalize": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_processor_type": "CLIPImageProcessor",
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "resample": 3,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "shortest_edge": 224
+      }
+    },
+    "resolved": {
+      "crop_size": "SizeDict(height=224, width=224, longest_edge=None, shortest_edge=None, max_height=None, max_width=None, min_pixels=None, max_pixels=None)",
+      "do_center_crop": true,
+      "do_convert_rgb": true,
+      "do_normalize": true,
+      "do_pad": null,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "pad_size": null,
+      "processor_class": "CLIPImageProcessor",
+      "resample": 3,
+      "resample_name": null,
+      "rescale_factor": 0.00392156862745098,
+      "resize_longest_edge": null,
+      "resize_shortest_edge": null,
+      "return_tensors": null,
+      "size": "SizeDict(height=None, width=None, longest_edge=None, shortest_edge=224, max_height=None, max_width=None, min_pixels=None, max_pixels=None)"
+    }
+  },
+  "preprocessing_checks": {
+    "center_crop_224": false,
+    "resize_shortest_edge_224": false,
+    "size_present": true
+  },
+  "projection": {
+    "at_batches_computed": 3,
+    "avg_batch_s": 1.89,
+    "checked": true,
+    "elapsed_s": 61.72,
+    "over_cap": false,
+    "projected_total_s": 252.129,
+    "remaining_batches": 69,
+    "reserve_s": 60.0,
+    "wall_cap_s": 1080.0
+  },
+  "row_order": "metadata.csv data-row order (2298 data rows; 1:1 join by normalised img_id key: basename, lowercase, trailing image extension stripped)",
+  "stamp": "RESEARCH ONLY - NON-COMMERCIAL - NEVER SHIPPED",
+  "status": "COMPLETE",
+  "synthetic_resume_proof": {
+    "batch_size": 4,
+    "checkpoints_after_kill": 1,
+    "detail": {
+      "exact_match": true,
+      "ref_embed_sha256": "6693ed7755c78b84b93ed4fffc80d198fc5230bbc89c931b7be8db893bc6c16b",
+      "resumed_embed_sha256": "6693ed7755c78b84b93ed4fffc80d198fc5230bbc89c931b7be8db893bc6c16b"
+    },
+    "exact_match": true,
+    "kill_rc": 137,
+    "method": "subprocess force-kill (os._exit(137)) after batch 1, restart",
+    "n_images": 10,
+    "no_final_after_kill": true,
+    "ok": true,
+    "reference_embed_sha256": "6693ed7755c78b84b93ed4fffc80d198fc5230bbc89c931b7be8db893bc6c16b",
+    "reference_n_done": 10,
+    "resumed_batches_computed": 2,
+    "resumed_batches_skipped": 1,
+    "resumed_embed_sha256": "6693ed7755c78b84b93ed4fffc80d198fc5230bbc89c931b7be8db893bc6c16b",
+    "resumed_n_done": 10
+  },
+  "task": "p0-rob-t1",
+  "timing": {
+    "elapsed_s": 422.715,
+    "encode_s": 372.526,
+    "finished_utc": "2026-12-20T14:26:20Z",
+    "publish_s": 8.731,
+    "setup_s": 41.397,
+    "started_utc": "2026-12-20T14:19:17Z",
+    "wall_cap_s": 1080.0,
+    "wall_over_cap": false
+  },
+  "torch_manual_seed": 0,
+  "wall_cap_s": 1080.0,
+  "weight_files": [
+    {
+      "bytes": 598641023,
+      "name": "pytorch_model.bin",
+      "sha256": "ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0"
+    }
+  ],
+  "weight_sha256": "ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0"
+}

@@ -1,0 +1,3 @@
+# Figure 4 caption
+
+**Figure 4. ISIC 2020 replication: gap in AUROC on PAD-UFES-20 and ISIC 2020.** Panel A: PAD-UFES-20; panel B: ISIC 2020. Points: gap in AUROC (all patients minus biopsied patients, those with at least one biopsied image), mean over ten patient-level partitions, 95% confidence intervals; DINOv2, CLIP and ConvNeXt, maximum or mean pooling. Arm A (blue circles): trained on everyone. Arm S (green diamonds): same number of negative patients as C, drawn from everyone. Arm S-img (orange triangles): as S, also approximately matched on images from negative patients. Arm C (vermilion squares): trained on biopsied images only. Arm S-img: ISIC 2020 only.
